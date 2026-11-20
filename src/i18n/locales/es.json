@@ -159,5 +159,126 @@
     "days_one": "{{count}} día antes",
     "days_many": "{{count}} días antes",
     "days_other": "{{count}} días antes"
+  },
+  "goals": {
+    "subtitle": "Metas a largo plazo divididas en proyectos y tareas",
+    "newGoal": "Nueva meta",
+    "loadFailed": "No se pudieron cargar tus metas.",
+    "saveFailed": "No se pudo guardar el cambio. Inténtalo de nuevo.",
+    "emptyTitle": "Aún no tienes metas",
+    "emptyText": "Añade una meta, divídela en proyectos y tareas, y el asistente conectará tus días con ella.",
+    "emptyTab": {
+      "active": "No hay metas activas.",
+      "paused": "No hay metas en pausa.",
+      "done": "Aún no hay metas completadas.",
+      "dropped": "No hay metas descartadas."
+    },
+    "tab": {
+      "active": "Activas",
+      "paused": "En pausa",
+      "done": "Completadas",
+      "dropped": "Descartadas"
+    },
+    "status": {
+      "active": "Activa",
+      "paused": "En pausa",
+      "done": "Completada",
+      "dropped": "Descartada"
+    },
+    "pace": {
+      "ahead": "Adelantada",
+      "onTrack": "En plazo",
+      "behind": "Atrasada",
+      "overdue": "Vencida"
+    },
+    "details": "Detalles",
+    "breakdown": "Desglose: proyectos → tareas",
+    "noProjects": "Aún no hay proyectos. Añade el primero abajo.",
+    "addProject": "Añadir proyecto",
+    "addTask": "Añadir tarea",
+    "projects_one": "{{count}} proyecto",
+    "projects_many": "{{count}} proyectos",
+    "projects_other": "{{count}} proyectos",
+    "tasks_one": "{{count}} tarea",
+    "tasks_many": "{{count}} tareas",
+    "tasks_other": "{{count}} tareas",
+    "daysLeft_one": "Queda {{count}} día",
+    "daysLeft_many": "Quedan {{count}} días",
+    "daysLeft_other": "Quedan {{count}} días",
+    "overdueBy_one": "{{count}} día de retraso",
+    "overdueBy_many": "{{count}} días de retraso",
+    "overdueBy_other": "{{count}} días de retraso",
+    "dueToday": "Vence hoy",
+    "completedOf": "{{done}}/{{total}} hechas",
+    "doneOn": "Hecha el {{date}}",
+    "dueOn": "Vence el {{date}}",
+    "menu": {
+      "label": "Más acciones",
+      "edit": "Editar",
+      "complete": "Marcar como completada",
+      "pause": "Pausar",
+      "resume": "Reanudar",
+      "reopen": "Reabrir",
+      "drop": "Descartar",
+      "delete": "Eliminar"
+    },
+    "form": {
+      "new": {
+        "goal": "Nueva meta",
+        "project": "Nuevo proyecto",
+        "task": "Nueva tarea"
+      },
+      "edit": {
+        "goal": "Editar meta",
+        "project": "Editar proyecto",
+        "task": "Editar tarea"
+      },
+      "placeholder": {
+        "goal": "p. ej. Lanzar mi proyecto personal antes de diciembre",
+        "project": "Nombre del proyecto",
+        "task": "¿Qué hay que hacer?"
+      },
+      "deadline": "Fecha límite",
+      "save": "Guardar",
+      "create": "Crear"
+    },
+    "delete": {
+      "title": {
+        "goal": "¿Eliminar esta meta?",
+        "project": "¿Eliminar este proyecto?",
+        "task": "¿Eliminar esta tarea?"
+      },
+      "text": "«{{title}}» se eliminará para siempre.",
+      "children_one": "También se eliminará {{count}} elemento anidado.",
+      "children_many": "También se eliminarán {{count}} elementos anidados.",
+      "children_other": "También se eliminarán {{count}} elementos anidados.",
+      "confirm": "Eliminar"
+    },
+    "assistant": {
+      "title": "Pregunta al asistente sobre esta meta",
+      "titleAll": "Pregunta al asistente sobre tus metas",
+      "target": "Meta: {{title}}",
+      "suggested": "Acciones sugeridas",
+      "breakDown": "Dividir en pasos",
+      "breakDownHint": "Divide el trabajo en pasos pequeños y concretos",
+      "findTime": "Buscar tiempo esta semana",
+      "findTimeHint": "Busca huecos libres en tu calendario",
+      "blocking": "¿Qué me está frenando?",
+      "blockingHint": "Detecta riesgos y dependencias",
+      "setGoal": "Ayúdame a fijar una meta",
+      "setGoalHint": "Convierte una idea en una meta con fecha",
+      "review": "Revisar mis metas",
+      "reviewHint": "Revisa el progreso y las prioridades",
+      "placeholder": "Pregunta sobre esta meta…",
+      "failed": "No se pudo iniciar el chat. Inténtalo de nuevo."
+    },
+    "prompt": {
+      "breakDown": "Ayúdame a dividir mi meta «{{title}}» en proyectos y tareas concretas de unos 45 minutos.",
+      "findTime": "Busca tiempo en mi calendario esta semana para trabajar en mi meta «{{title}}».",
+      "blocking": "¿Qué podría estar frenando mi meta «{{title}}»? Señala riesgos y dependencias.",
+      "setGoal": "Ayúdame a fijar una nueva meta: pregúntame qué quiero lograr y propón una fecha y los primeros pasos.",
+      "review": "Revisa mis metas: qué va según lo previsto, qué se está atrasando y en qué debería centrarme esta semana.",
+      "custom": "Sobre mi meta «{{title}}»: {{question}}"
+    }
   }
 }

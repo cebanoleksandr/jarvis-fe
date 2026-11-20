@@ -1,11 +1,11 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 
 import { ChatComposer } from '../components/chat/ChatComposer';
 import { ChatEmptyState } from '../components/chat/ChatEmptyState';
-import { ChatView, type ChatLocationState } from '../components/chat/ChatView';
-import { useCreateConversation } from '../queries';
+import { ChatView } from '../components/chat/ChatView';
+import { useStartChat } from '../components/chat/useStartChat';
 import { colors } from '../theme';
 
 /**
@@ -23,15 +23,7 @@ export default function ChatPage() {
 }
 
 function NewChat() {
-  const navigate = useNavigate();
-  const create = useCreateConversation();
-
-  const start = async (text: string) => {
-    const conversation = await create.mutateAsync();
-    navigate(`/chat/${conversation.id}`, {
-      state: { initialMessage: text } satisfies ChatLocationState,
-    });
-  };
+  const { start, isPending } = useStartChat();
 
   return (
     <Box
@@ -47,7 +39,7 @@ function NewChat() {
       </Box>
       <ChatComposer
         onSend={(text) => void start(text)}
-        disabled={create.isPending}
+        disabled={isPending}
         autoFocus
       />
     </Box>

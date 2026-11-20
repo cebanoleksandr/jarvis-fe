@@ -166,5 +166,131 @@
     "days_few": "{{count}} dni wcześniej",
     "days_many": "{{count}} dni wcześniej",
     "days_other": "{{count}} dnia wcześniej"
+  },
+  "goals": {
+    "subtitle": "Cele długoterminowe podzielone na projekty i zadania",
+    "newGoal": "Nowy cel",
+    "loadFailed": "Nie udało się wczytać celów.",
+    "saveFailed": "Nie udało się zapisać zmian. Spróbuj ponownie.",
+    "emptyTitle": "Nie masz jeszcze celów",
+    "emptyText": "Dodaj cel, podziel go na projekty i zadania, a asystent połączy z nim Twoje dni.",
+    "emptyTab": {
+      "active": "Brak aktywnych celów.",
+      "paused": "Brak wstrzymanych celów.",
+      "done": "Brak ukończonych celów.",
+      "dropped": "Brak porzuconych celów."
+    },
+    "tab": {
+      "active": "Aktywne",
+      "paused": "Wstrzymane",
+      "done": "Ukończone",
+      "dropped": "Porzucone"
+    },
+    "status": {
+      "active": "Aktywny",
+      "paused": "Wstrzymany",
+      "done": "Ukończony",
+      "dropped": "Porzucony"
+    },
+    "pace": {
+      "ahead": "Przed czasem",
+      "onTrack": "Zgodnie z planem",
+      "behind": "Opóźniony",
+      "overdue": "Po terminie"
+    },
+    "details": "Szczegóły",
+    "breakdown": "Podział: projekty → zadania",
+    "noProjects": "Brak projektów. Dodaj pierwszy poniżej.",
+    "addProject": "Dodaj projekt",
+    "addTask": "Dodaj zadanie",
+    "projects_one": "{{count}} projekt",
+    "projects_few": "{{count}} projekty",
+    "projects_many": "{{count}} projektów",
+    "projects_other": "{{count}} projektu",
+    "tasks_one": "{{count}} zadanie",
+    "tasks_few": "{{count}} zadania",
+    "tasks_many": "{{count}} zadań",
+    "tasks_other": "{{count}} zadania",
+    "daysLeft_one": "Został {{count}} dzień",
+    "daysLeft_few": "Zostały {{count}} dni",
+    "daysLeft_many": "Zostało {{count}} dni",
+    "daysLeft_other": "Zostało {{count}} dnia",
+    "overdueBy_one": "{{count}} dzień po terminie",
+    "overdueBy_few": "{{count}} dni po terminie",
+    "overdueBy_many": "{{count}} dni po terminie",
+    "overdueBy_other": "{{count}} dnia po terminie",
+    "dueToday": "Termin dzisiaj",
+    "completedOf": "Gotowe {{done}}/{{total}}",
+    "doneOn": "Gotowe {{date}}",
+    "dueOn": "Do {{date}}",
+    "menu": {
+      "label": "Więcej działań",
+      "edit": "Edytuj",
+      "complete": "Oznacz jako ukończony",
+      "pause": "Wstrzymaj",
+      "resume": "Wznów",
+      "reopen": "Otwórz ponownie",
+      "drop": "Porzuć",
+      "delete": "Usuń"
+    },
+    "form": {
+      "new": {
+        "goal": "Nowy cel",
+        "project": "Nowy projekt",
+        "task": "Nowe zadanie"
+      },
+      "edit": {
+        "goal": "Edytuj cel",
+        "project": "Edytuj projekt",
+        "task": "Edytuj zadanie"
+      },
+      "placeholder": {
+        "goal": "Np. uruchomić własny projekt do grudnia",
+        "project": "Nazwa projektu",
+        "task": "Co trzeba zrobić?"
+      },
+      "deadline": "Termin",
+      "save": "Zapisz",
+      "create": "Utwórz"
+    },
+    "delete": {
+      "title": {
+        "goal": "Usunąć ten cel?",
+        "project": "Usunąć ten projekt?",
+        "task": "Usunąć to zadanie?"
+      },
+      "text": "„{{title}}” zostanie trwale usunięte.",
+      "children_one": "Usunięty zostanie też {{count}} zagnieżdżony element.",
+      "children_few": "Usunięte zostaną też {{count}} zagnieżdżone elementy.",
+      "children_many": "Usuniętych zostanie też {{count}} zagnieżdżonych elementów.",
+      "children_other": "Usunięte zostanie też {{count}} zagnieżdżonego elementu.",
+      "confirm": "Usuń"
+    },
+    "assistant": {
+      "title": "Zapytaj asystenta o ten cel",
+      "titleAll": "Zapytaj asystenta o cele",
+      "target": "Cel: {{title}}",
+      "suggested": "Proponowane działania",
+      "breakDown": "Podziel na kroki",
+      "breakDownHint": "Rozbij pracę na małe, konkretne kroki",
+      "findTime": "Znajdź czas w tym tygodniu",
+      "findTimeHint": "Poszukaj wolnych okien w kalendarzu",
+      "blocking": "Co mnie blokuje?",
+      "blockingHint": "Znajdź ryzyka i zależności",
+      "setGoal": "Pomóż mi wyznaczyć cel",
+      "setGoalHint": "Zamień pomysł w cel z terminem",
+      "review": "Przejrzyj moje cele",
+      "reviewHint": "Sprawdź postępy i priorytety",
+      "placeholder": "Zapytaj o ten cel…",
+      "failed": "Nie udało się rozpocząć czatu. Spróbuj ponownie."
+    },
+    "prompt": {
+      "breakDown": "Pomóż mi podzielić mój cel „{{title}}” na projekty i konkretne zadania po około 45 minut.",
+      "findTime": "Znajdź w moim kalendarzu czas w tym tygodniu na pracę nad celem „{{title}}”.",
+      "blocking": "Co może blokować postępy w moim celu „{{title}}”? Wskaż ryzyka i zależności.",
+      "setGoal": "Pomóż mi wyznaczyć nowy cel: zapytaj, co chcę osiągnąć, i zaproponuj termin oraz pierwsze kroki.",
+      "review": "Przejrzyj moje cele: co idzie zgodnie z planem, co jest opóźnione i na czym skupić się w tym tygodniu?",
+      "custom": "O moim celu „{{title}}”: {{question}}"
+    }
   }
 }

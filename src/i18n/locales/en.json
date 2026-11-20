@@ -152,5 +152,121 @@
     "hours_other": "{{count}} hours before",
     "days_one": "{{count}} day before",
     "days_other": "{{count}} days before"
+  },
+  "goals": {
+    "subtitle": "Long-term goals broken into projects and tasks",
+    "newGoal": "New goal",
+    "loadFailed": "Couldn't load your goals.",
+    "saveFailed": "Couldn't save the change. Please try again.",
+    "emptyTitle": "No goals yet",
+    "emptyText": "Add a goal, split it into projects and tasks, and the assistant will connect your days to it.",
+    "emptyTab": {
+      "active": "No active goals.",
+      "paused": "No paused goals.",
+      "done": "No completed goals yet.",
+      "dropped": "No dropped goals."
+    },
+    "tab": {
+      "active": "Active",
+      "paused": "Paused",
+      "done": "Completed",
+      "dropped": "Dropped"
+    },
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "done": "Completed",
+      "dropped": "Dropped"
+    },
+    "pace": {
+      "ahead": "Ahead",
+      "onTrack": "On track",
+      "behind": "Behind",
+      "overdue": "Overdue"
+    },
+    "details": "Details",
+    "breakdown": "Breakdown: projects → tasks",
+    "noProjects": "No projects yet. Add the first one below.",
+    "addProject": "Add project",
+    "addTask": "Add task",
+    "projects_one": "{{count}} project",
+    "projects_other": "{{count}} projects",
+    "tasks_one": "{{count}} task",
+    "tasks_other": "{{count}} tasks",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "overdueBy_one": "{{count}} day overdue",
+    "overdueBy_other": "{{count}} days overdue",
+    "dueToday": "Due today",
+    "completedOf": "{{done}}/{{total}} done",
+    "doneOn": "Done {{date}}",
+    "dueOn": "Due {{date}}",
+    "menu": {
+      "label": "More actions",
+      "edit": "Edit",
+      "complete": "Mark complete",
+      "pause": "Pause",
+      "resume": "Resume",
+      "reopen": "Reopen",
+      "drop": "Drop",
+      "delete": "Delete"
+    },
+    "form": {
+      "new": {
+        "goal": "New goal",
+        "project": "New project",
+        "task": "New task"
+      },
+      "edit": {
+        "goal": "Edit goal",
+        "project": "Edit project",
+        "task": "Edit task"
+      },
+      "placeholder": {
+        "goal": "e.g. Launch my side project by December",
+        "project": "Project name",
+        "task": "What needs to be done?"
+      },
+      "deadline": "Deadline",
+      "save": "Save",
+      "create": "Create"
+    },
+    "delete": {
+      "title": {
+        "goal": "Delete this goal?",
+        "project": "Delete this project?",
+        "task": "Delete this task?"
+      },
+      "text": "“{{title}}” will be deleted permanently.",
+      "children_one": "Its {{count}} nested item will be deleted too.",
+      "children_other": "Its {{count}} nested items will be deleted too.",
+      "confirm": "Delete"
+    },
+    "assistant": {
+      "title": "Ask the assistant about this goal",
+      "titleAll": "Ask the assistant about your goals",
+      "target": "Target: {{title}}",
+      "suggested": "Suggested actions",
+      "breakDown": "Break it down",
+      "breakDownHint": "Split open work into small, concrete steps",
+      "findTime": "Find time this week",
+      "findTimeHint": "Look for free slots in your calendar",
+      "blocking": "What's blocking me?",
+      "blockingHint": "Find risks and dependencies",
+      "setGoal": "Help me set a goal",
+      "setGoalHint": "Turn an idea into a goal with a deadline",
+      "review": "Review my goals",
+      "reviewHint": "Check progress and priorities",
+      "placeholder": "Ask about this goal…",
+      "failed": "Couldn't start a chat. Please try again."
+    },
+    "prompt": {
+      "breakDown": "Help me break my goal “{{title}}” down into projects and concrete tasks of about 45 minutes each.",
+      "findTime": "Find time in my calendar this week to work on my goal “{{title}}”.",
+      "blocking": "What could be blocking progress on my goal “{{title}}”? Point out risks and dependencies.",
+      "setGoal": "Help me set a new goal: ask me what I want to achieve and suggest a deadline and first steps.",
+      "review": "Review my goals: where am I on track, what is falling behind and what should I focus on this week?",
+      "custom": "About my goal “{{title}}”: {{question}}"
+    }
   }
 }
