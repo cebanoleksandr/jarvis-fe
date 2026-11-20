@@ -23,6 +23,7 @@ import {
   useConversations,
   useCreateConversation,
   useCurrentUser,
+  useCalendarEvents,
   useGoals,
   useMemories,
 } from '../../queries';
@@ -65,6 +66,8 @@ export function Sidebar({ onNavigate }: SidebarProps) {
   const createConversation = useCreateConversation();
   const { data: goals } = useGoals();
   const { data: memories } = useMemories();
+  const { data: events } = useCalendarEvents();
+  const todayEvents = events?.events.filter((e) => !e.allDay).length;
 
   const activeGoals = goals?.filter(
     (g) => !g.parentId && g.status === 'active',
@@ -72,7 +75,15 @@ export function Sidebar({ onNavigate }: SidebarProps) {
 
   const nav: NavItem[] = [
     { to: '/chat', label: t('nav.chat'), Icon: ChatBubbleOutlineOutlinedIcon },
-    { to: '/today', label: t('nav.today'), Icon: CalendarTodayOutlinedIcon },
+    {
+      to: '/today',
+      label: t('nav.today'),
+      Icon: CalendarTodayOutlinedIcon,
+      badge:
+        todayEvents !== undefined
+          ? t('sidebar.events', { count: todayEvents })
+          : undefined,
+    },
     {
       to: '/goals',
       label: t('nav.goals'),

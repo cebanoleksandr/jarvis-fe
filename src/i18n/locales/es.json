@@ -23,7 +23,10 @@
     "notes_other": "{{count}} notas",
     "accountMenu": "Menú de la cuenta",
     "settings": "Ajustes",
-    "logout": "Cerrar sesión"
+    "logout": "Cerrar sesión",
+    "events_one": "{{count}} evento",
+    "events_many": "{{count}} eventos",
+    "events_other": "{{count}} eventos"
   },
   "header": {
     "openNavigation": "Abrir navegación",
@@ -279,6 +282,112 @@
       "setGoal": "Ayúdame a fijar una nueva meta: pregúntame qué quiero lograr y propón una fecha y los primeros pasos.",
       "review": "Revisa mis metas: qué va según lo previsto, qué se está atrasando y en qué debería centrarme esta semana.",
       "custom": "Sobre mi meta «{{title}}»: {{question}}"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Buenos días, {{name}}",
+      "afternoon": "Buenas tardes, {{name}}",
+      "evening": "Buenas noches, {{name}}",
+      "night": "Buenas noches, {{name}}"
+    },
+    "greetingAnon": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches",
+      "night": "Buenas noches"
+    },
+    "week": "Semana {{n}}",
+    "eventsCount_one": "{{count}} evento",
+    "eventsCount_many": "{{count}} eventos",
+    "eventsCount_other": "{{count}} eventos",
+    "freeAhead": "{{duration}} libres por delante",
+    "duration": {
+      "h": "{{h}} h",
+      "m": "{{m}} min",
+      "hm": "{{h}} h {{m}} min"
+    },
+    "brief": {
+      "label": "Resumen del día",
+      "loading": "Revisando tu calendario…",
+      "noCalendar": "Tu calendario no está disponible ahora, pero tus prioridades están abajo.",
+      "summary_one": "Hoy tienes {{count}} evento y {{free}} de tiempo libre por delante.",
+      "summary_many": "Hoy tienes {{count}} eventos y {{free}} de tiempo libre por delante.",
+      "summary_other": "Hoy tienes {{count}} eventos y {{free}} de tiempo libre por delante.",
+      "longest": "Tu hueco más largo es de {{from}} a {{to}}.",
+      "open": "Abrir el resumen matutino",
+      "generate": "Preparar el resumen matutino"
+    },
+    "briefFailed": "No se pudo iniciar el resumen. Inténtalo de nuevo.",
+    "saveFailed": "No se pudo guardar el ajuste. Inténtalo de nuevo.",
+    "googleFailed": "No se pudieron cargar los datos de Google.",
+    "reconnect": "Iniciar sesión",
+    "schedule": "Agenda",
+    "googleCalendar": "Google Calendar",
+    "allDay": "Todo el día",
+    "noEvents": "Hoy no hay eventos.",
+    "now": "Ahora {{time}}",
+    "untitled": "(Sin título)",
+    "inProgress": "Ahora",
+    "overlap": "Solapamiento",
+    "free": "Libre · {{duration}}",
+    "freeHint": "Hueco libre en tu calendario",
+    "plan": "Planificar",
+    "priorities": "Prioridades de hoy",
+    "completedOf": "{{done}} de {{total}} hechas",
+    "noPriorities": "Hoy no vence nada.",
+    "undated_one": "+ {{count}} tarea abierta sin fecha",
+    "undated_many": "+ {{count}} tareas abiertas sin fecha",
+    "undated_other": "+ {{count}} tareas abiertas sin fecha",
+    "planDay": "Planificar mi día",
+    "googleTasks": "Google Tasks",
+    "openInChat": "Abrir en el chat",
+    "status": {
+      "done": "Hecha",
+      "overdue": "Vencida",
+      "dueToday": "Vence hoy"
+    },
+    "notesTitle": "Notas del asistente",
+    "notes": {
+      "upNext": "A continuación",
+      "upNextText": "«{{title}}» empieza en {{duration}}.",
+      "prepare": "Prepararme",
+      "conflict": "Conflicto",
+      "conflictText": "«{{a}}» se solapa con «{{b}}» a las {{time}}.",
+      "resolve": "Resolver en el chat",
+      "overdue": "Vencidas",
+      "overdueText_one": "{{count}} tarea ha pasado su fecha.",
+      "overdueText_many": "{{count}} tareas han pasado su fecha.",
+      "overdueText_other": "{{count}} tareas han pasado su fecha.",
+      "reschedule": "Reprogramar",
+      "focus": "Tiempo de concentración",
+      "focusText": "Tienes {{duration}} libres de {{from}} a {{to}}. ¿Lo reservas antes de que se llene?",
+      "block": "Reservar tiempo",
+      "heavy": "Día intenso",
+      "heavyText": "Hoy tienes {{duration}} de reuniones. Deja espacio para descansos.",
+      "clear": "Todo en orden",
+      "doneText": "No quedan más eventos hoy.",
+      "emptyText": "Tu calendario está vacío hoy.",
+      "nothing": "Ahora mismo nada requiere tu atención."
+    },
+    "evening": {
+      "title": "Revisión de la noche",
+      "daily": "Diaria",
+      "text": "A las {{time}} el asistente te preguntará qué tal fue el día y te recordará lo previsto para mañana.",
+      "off": "Desactivada. Actívala para recibir un breve repaso cada noche.",
+      "changeTime": "Hora de la revisión",
+      "changeTimeAt": "Cambiar hora ({{time}})",
+      "active": "Activa",
+      "paused": "Inactiva"
+    },
+    "prompt": {
+      "planFree": "Hoy tengo tiempo libre de {{from}} a {{to}}. Ayúdame a decidir cómo aprovecharlo mejor.",
+      "planDay": "Ayúdame a planificar el resto del día: revisa mi calendario y las tareas de hoy y propón un orden.",
+      "task": "Ayúdame a empezar la tarea «{{title}}».",
+      "prepare": "Ayúdame a prepararme para «{{title}}» hoy a las {{time}}.",
+      "conflict": "«{{a}}» y «{{b}}» se solapan hoy a las {{time}}. Ayúdame a resolver el conflicto.",
+      "overdue": "Tengo tareas vencidas. Ayúdame a reprogramarlas de forma realista.",
+      "focus": "Reserva hoy de {{from}} a {{to}} como tiempo de concentración para mi prioridad principal."
     }
   }
 }

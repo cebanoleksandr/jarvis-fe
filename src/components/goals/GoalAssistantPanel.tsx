@@ -18,7 +18,7 @@ import TimelineOutlinedIcon from '@mui/icons-material/TimelineOutlined';
 import { colors, fonts, radius } from '../../theme';
 import { StatusDot } from '../ui/StatusDot';
 import { useStartChat } from '../chat/useStartChat';
-import { fade, rise } from './motion';
+import { fade, rise } from '../ui/motion';
 import type { GoalNode } from './tree';
 
 interface Suggestion {

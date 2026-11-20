@@ -21,7 +21,9 @@
     "notes_other": "{{count}} notes",
     "accountMenu": "Account menu",
     "settings": "Settings",
-    "logout": "Log out"
+    "logout": "Log out",
+    "events_one": "{{count}} event",
+    "events_other": "{{count}} events"
   },
   "header": {
     "openNavigation": "Open navigation",
@@ -267,6 +269,108 @@
       "setGoal": "Help me set a new goal: ask me what I want to achieve and suggest a deadline and first steps.",
       "review": "Review my goals: where am I on track, what is falling behind and what should I focus on this week?",
       "custom": "About my goal “{{title}}”: {{question}}"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}",
+      "night": "Good night, {{name}}"
+    },
+    "greetingAnon": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Good night"
+    },
+    "week": "Week {{n}}",
+    "eventsCount_one": "{{count}} event",
+    "eventsCount_other": "{{count}} events",
+    "freeAhead": "{{duration}} free ahead",
+    "duration": {
+      "h": "{{h}}h",
+      "m": "{{m}}m",
+      "hm": "{{h}}h {{m}}m"
+    },
+    "brief": {
+      "label": "Day brief",
+      "loading": "Looking at your calendar…",
+      "noCalendar": "Your calendar isn't available right now, but your priorities are below.",
+      "summary_one": "{{count}} event today, {{free}} of free time ahead.",
+      "summary_other": "{{count}} events today, {{free}} of free time ahead.",
+      "longest": "Your longest window is {{from}}–{{to}}.",
+      "open": "Open morning brief",
+      "generate": "Generate morning brief"
+    },
+    "briefFailed": "Couldn't start the briefing. Please try again.",
+    "saveFailed": "Couldn't save the setting. Please try again.",
+    "googleFailed": "Couldn't load data from Google.",
+    "reconnect": "Sign in",
+    "schedule": "Schedule",
+    "googleCalendar": "Google Calendar",
+    "allDay": "All day",
+    "noEvents": "No events today.",
+    "now": "Now {{time}}",
+    "untitled": "(No title)",
+    "inProgress": "Now",
+    "overlap": "Overlap",
+    "free": "Free · {{duration}}",
+    "freeHint": "Open window in your calendar",
+    "plan": "Plan",
+    "priorities": "Today's priorities",
+    "completedOf": "{{done}} of {{total}} done",
+    "noPriorities": "Nothing is due today.",
+    "undated_one": "+ {{count}} open task without a due date",
+    "undated_other": "+ {{count}} open tasks without a due date",
+    "planDay": "Plan my day",
+    "googleTasks": "Google Tasks",
+    "openInChat": "Open in chat",
+    "status": {
+      "done": "Done",
+      "overdue": "Overdue",
+      "dueToday": "Due today"
+    },
+    "notesTitle": "Assistant notes",
+    "notes": {
+      "upNext": "Up next",
+      "upNextText": "“{{title}}” starts in {{duration}}.",
+      "prepare": "Prepare",
+      "conflict": "Conflict",
+      "conflictText": "“{{a}}” overlaps “{{b}}” at {{time}}.",
+      "resolve": "Resolve in chat",
+      "overdue": "Overdue",
+      "overdueText_one": "{{count}} task is past its due date.",
+      "overdueText_other": "{{count}} tasks are past their due date.",
+      "reschedule": "Reschedule",
+      "focus": "Focus time",
+      "focusText": "You have {{duration}} free from {{from}} to {{to}}. Block it before it fills up?",
+      "block": "Block focus time",
+      "heavy": "Busy day",
+      "heavyText": "{{duration}} of meetings today. Leave room for breaks.",
+      "clear": "All clear",
+      "doneText": "No more events today.",
+      "emptyText": "Your calendar is empty today.",
+      "nothing": "Nothing needs your attention right now."
+    },
+    "evening": {
+      "title": "Evening check-in",
+      "daily": "Daily",
+      "text": "At {{time}} the assistant will ask how your day went and look ahead to tomorrow.",
+      "off": "Turned off. Switch it on to get a short review every evening.",
+      "changeTime": "Check-in time",
+      "changeTimeAt": "Change time ({{time}})",
+      "active": "On",
+      "paused": "Off"
+    },
+    "prompt": {
+      "planFree": "I have free time today from {{from}} to {{to}}. Help me decide how to use it best.",
+      "planDay": "Help me plan the rest of my day: look at my calendar and today's tasks and suggest an order.",
+      "task": "Help me get started on the task “{{title}}”.",
+      "prepare": "Help me prepare for “{{title}}” at {{time}} today.",
+      "conflict": "“{{a}}” and “{{b}}” overlap at {{time}} today. Help me resolve the conflict.",
+      "overdue": "I have overdue tasks. Help me reschedule them realistically.",
+      "focus": "Block {{from}}–{{to}} today as focus time for my top priority."
     }
   }
 }

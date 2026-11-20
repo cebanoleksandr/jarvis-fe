@@ -25,7 +25,11 @@
     "notes_other": "{{count}} notatki",
     "accountMenu": "Menu konta",
     "settings": "Ustawienia",
-    "logout": "Wyloguj się"
+    "logout": "Wyloguj się",
+    "events_one": "{{count}} wydarzenie",
+    "events_few": "{{count}} wydarzenia",
+    "events_many": "{{count}} wydarzeń",
+    "events_other": "{{count}} wydarzenia"
   },
   "header": {
     "openNavigation": "Otwórz nawigację",
@@ -291,6 +295,116 @@
       "setGoal": "Pomóż mi wyznaczyć nowy cel: zapytaj, co chcę osiągnąć, i zaproponuj termin oraz pierwsze kroki.",
       "review": "Przejrzyj moje cele: co idzie zgodnie z planem, co jest opóźnione i na czym skupić się w tym tygodniu?",
       "custom": "O moim celu „{{title}}”: {{question}}"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Dzień dobry, {{name}}",
+      "afternoon": "Dzień dobry, {{name}}",
+      "evening": "Dobry wieczór, {{name}}",
+      "night": "Dobranoc, {{name}}"
+    },
+    "greetingAnon": {
+      "morning": "Dzień dobry",
+      "afternoon": "Dzień dobry",
+      "evening": "Dobry wieczór",
+      "night": "Dobranoc"
+    },
+    "week": "Tydzień {{n}}",
+    "eventsCount_one": "{{count}} wydarzenie",
+    "eventsCount_few": "{{count}} wydarzenia",
+    "eventsCount_many": "{{count}} wydarzeń",
+    "eventsCount_other": "{{count}} wydarzenia",
+    "freeAhead": "Wolne: {{duration}}",
+    "duration": {
+      "h": "{{h}} godz.",
+      "m": "{{m}} min",
+      "hm": "{{h}} godz. {{m}} min"
+    },
+    "brief": {
+      "label": "Podsumowanie dnia",
+      "loading": "Sprawdzam Twój kalendarz…",
+      "noCalendar": "Kalendarz jest teraz niedostępny, ale priorytety są poniżej.",
+      "summary_one": "Dziś {{count}} wydarzenie, przed Tobą {{free}} wolnego czasu.",
+      "summary_few": "Dziś {{count}} wydarzenia, przed Tobą {{free}} wolnego czasu.",
+      "summary_many": "Dziś {{count}} wydarzeń, przed Tobą {{free}} wolnego czasu.",
+      "summary_other": "Dziś {{count}} wydarzenia, przed Tobą {{free}} wolnego czasu.",
+      "longest": "Najdłuższe okno: {{from}}–{{to}}.",
+      "open": "Otwórz poranne podsumowanie",
+      "generate": "Przygotuj poranne podsumowanie"
+    },
+    "briefFailed": "Nie udało się uruchomić podsumowania. Spróbuj ponownie.",
+    "saveFailed": "Nie udało się zapisać ustawienia. Spróbuj ponownie.",
+    "googleFailed": "Nie udało się wczytać danych z Google.",
+    "reconnect": "Zaloguj się",
+    "schedule": "Harmonogram",
+    "googleCalendar": "Kalendarz Google",
+    "allDay": "Cały dzień",
+    "noEvents": "Dziś brak wydarzeń.",
+    "now": "Teraz {{time}}",
+    "untitled": "(Bez tytułu)",
+    "inProgress": "Teraz",
+    "overlap": "Kolizja",
+    "free": "Wolne · {{duration}}",
+    "freeHint": "Wolne okno w kalendarzu",
+    "plan": "Zaplanuj",
+    "priorities": "Priorytety na dziś",
+    "completedOf": "Gotowe {{done}} z {{total}}",
+    "noPriorities": "Na dziś nic nie zaplanowano.",
+    "undated_one": "+ {{count}} otwarte zadanie bez terminu",
+    "undated_few": "+ {{count}} otwarte zadania bez terminu",
+    "undated_many": "+ {{count}} otwartych zadań bez terminu",
+    "undated_other": "+ {{count}} otwartego zadania bez terminu",
+    "planDay": "Zaplanuj mój dzień",
+    "googleTasks": "Zadania Google",
+    "openInChat": "Omów w czacie",
+    "status": {
+      "done": "Gotowe",
+      "overdue": "Po terminie",
+      "dueToday": "Na dziś"
+    },
+    "notesTitle": "Notatki asystenta",
+    "notes": {
+      "upNext": "Wkrótce",
+      "upNextText": "„{{title}}” zaczyna się za {{duration}}.",
+      "prepare": "Przygotuj się",
+      "conflict": "Kolizja",
+      "conflictText": "„{{a}}” nakłada się na „{{b}}” o {{time}}.",
+      "resolve": "Rozwiąż w czacie",
+      "overdue": "Po terminie",
+      "overdueText_one": "{{count}} zadanie jest po terminie.",
+      "overdueText_few": "{{count}} zadania są po terminie.",
+      "overdueText_many": "{{count}} zadań jest po terminie.",
+      "overdueText_other": "{{count}} zadania jest po terminie.",
+      "reschedule": "Przełóż",
+      "focus": "Czas na skupienie",
+      "focusText": "Od {{from}} do {{to}} masz {{duration}} wolnego. Zarezerwować, zanim się zapełni?",
+      "block": "Zarezerwuj czas",
+      "heavy": "Pracowity dzień",
+      "heavyText": "Dziś {{duration}} spotkań. Zostaw miejsce na przerwy.",
+      "clear": "Wszystko w porządku",
+      "doneText": "Dziś nie ma już wydarzeń.",
+      "emptyText": "Dziś kalendarz jest pusty.",
+      "nothing": "Nic teraz nie wymaga Twojej uwagi."
+    },
+    "evening": {
+      "title": "Wieczorne podsumowanie",
+      "daily": "Codziennie",
+      "text": "O {{time}} asystent zapyta, jak minął dzień, i przypomni, co jest zaplanowane na jutro.",
+      "off": "Wyłączone. Włącz, aby co wieczór dostawać krótkie podsumowanie dnia.",
+      "changeTime": "Godzina podsumowania",
+      "changeTimeAt": "Zmień godzinę ({{time}})",
+      "active": "Wł.",
+      "paused": "Wył."
+    },
+    "prompt": {
+      "planFree": "Mam dziś wolne od {{from}} do {{to}}. Pomóż mi zdecydować, jak najlepiej wykorzystać ten czas.",
+      "planDay": "Pomóż mi zaplanować resztę dnia: sprawdź mój kalendarz i dzisiejsze zadania i zaproponuj kolejność.",
+      "task": "Pomóż mi zacząć zadanie „{{title}}”.",
+      "prepare": "Pomóż mi przygotować się do „{{title}}” dziś o {{time}}.",
+      "conflict": "„{{a}}” i „{{b}}” nakładają się dziś o {{time}}. Pomóż mi rozwiązać kolizję.",
+      "overdue": "Mam zadania po terminie. Pomóż mi realistycznie je przełożyć.",
+      "focus": "Zarezerwuj dziś {{from}}–{{to}} jako czas na skupienie nad głównym priorytetem."
     }
   }
 }

@@ -23,7 +23,7 @@ import { dayKey } from '../chat/format';
 import type { GoalKind } from './GoalFormPopup';
 import { InlineAdd } from './InlineAdd';
 import { ItemMenu, type MenuAction } from './ItemMenu';
-import { expand } from './motion';
+import { expand } from '../ui/motion';
 import { ProgressRing } from './ProgressRing';
 import {
   daysBetween,

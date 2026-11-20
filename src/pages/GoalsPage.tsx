@@ -19,7 +19,7 @@ import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import { DeleteGoalPopup } from '../components/goals/DeleteGoalPopup';
 import { GoalAssistantPanel } from '../components/goals/GoalAssistantPanel';
 import { GoalCard, type GoalHandlers } from '../components/goals/GoalCard';
-import { fade, rise, smooth } from '../components/goals/motion';
+import { fade, rise, smooth } from '../components/ui/motion';
 import {
   GoalFormPopup,
   type GoalFormValues,
