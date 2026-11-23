@@ -21,6 +21,18 @@ export function useConversations() {
   });
 }
 
+export function useRenameConversation() {
+  return useMutation({
+    mutationFn: ({ id, title }: { id: string; title: string }) =>
+      chatService.renameConversation(id, title),
+    onMutate: ({ id, title }) =>
+      patchCache<Conversation[]>(queryKeys.conversations, (old) =>
+        old.map((c) => (c.id === id ? { ...c, title, customTitle: true } : c)),
+      ),
+    onError: (_err, _vars, snapshot) => rollback(snapshot),
+  });
+}
+
 /** Clears the "unread" mark of a briefing; the list order does not change. */
 export function useMarkConversationRead() {
   return useMutation({

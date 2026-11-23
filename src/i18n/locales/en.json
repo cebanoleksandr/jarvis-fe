@@ -24,7 +24,13 @@
     "settings": "Settings",
     "logout": "Log out",
     "events_one": "{{count}} event",
-    "events_other": "{{count}} events"
+    "events_other": "{{count}} events",
+    "chatMenu": "Actions for “{{title}}”",
+    "renameChat": "Rename",
+    "deleteChat": "Delete",
+    "deleteChatTitle": "Delete this chat?",
+    "deleteChatText": "“{{title}}” and all its messages will be deleted permanently.",
+    "chatActionFailed": "Couldn't update the chat. Please try again."
   },
   "header": {
     "openNavigation": "Open navigation",

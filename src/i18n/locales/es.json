@@ -27,7 +27,13 @@
     "logout": "Cerrar sesión",
     "events_one": "{{count}} evento",
     "events_many": "{{count}} eventos",
-    "events_other": "{{count}} eventos"
+    "events_other": "{{count}} eventos",
+    "chatMenu": "Acciones de «{{title}}»",
+    "renameChat": "Cambiar nombre",
+    "deleteChat": "Eliminar",
+    "deleteChatTitle": "¿Eliminar este chat?",
+    "deleteChatText": "«{{title}}» y todos sus mensajes se eliminarán para siempre.",
+    "chatActionFailed": "No se pudo actualizar el chat. Inténtalo de nuevo."
   },
   "header": {
     "openNavigation": "Abrir navegación",

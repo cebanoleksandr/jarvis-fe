@@ -30,7 +30,13 @@
     "events_one": "{{count}} подія",
     "events_few": "{{count}} події",
     "events_many": "{{count}} подій",
-    "events_other": "{{count}} події"
+    "events_other": "{{count}} події",
+    "chatMenu": "Дії з «{{title}}»",
+    "renameChat": "Перейменувати",
+    "deleteChat": "Видалити",
+    "deleteChatTitle": "Видалити чат?",
+    "deleteChatText": "«{{title}}» і всі його повідомлення буде видалено назавжди.",
+    "chatActionFailed": "Не вдалося змінити чат. Спробуйте ще раз."
   },
   "header": {
     "openNavigation": "Відкрити навігацію",

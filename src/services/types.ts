@@ -84,6 +84,8 @@ export type ConversationKind = 'chat' | BriefingKind;
 export interface Conversation {
   id: string;
   title: string | null;
+  /** Renamed by the user: show `title` even for a briefing. */
+  customTitle: boolean;
   kind: ConversationKind;
   /** When the user opened it; null for a briefing nobody has seen yet. */
   readAt: string | null;

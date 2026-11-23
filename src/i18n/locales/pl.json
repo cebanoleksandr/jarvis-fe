@@ -30,7 +30,13 @@
     "events_one": "{{count}} wydarzenie",
     "events_few": "{{count}} wydarzenia",
     "events_many": "{{count}} wydarzeń",
-    "events_other": "{{count}} wydarzenia"
+    "events_other": "{{count}} wydarzenia",
+    "chatMenu": "Działania dla „{{title}}”",
+    "renameChat": "Zmień nazwę",
+    "deleteChat": "Usuń",
+    "deleteChatTitle": "Usunąć ten czat?",
+    "deleteChatText": "„{{title}}” i wszystkie jego wiadomości zostaną trwale usunięte.",
+    "chatActionFailed": "Nie udało się zmienić czatu. Spróbuj ponownie."
   },
   "header": {
     "openNavigation": "Otwórz nawigację",

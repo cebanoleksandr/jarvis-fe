@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NavLink, useMatch, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -20,7 +20,6 @@ import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 
 import { APP_NAME, APP_VERSION } from '../../constants';
 import {
-  useConversations,
   useCreateConversation,
   useCurrentUser,
   useCalendarEvents,
@@ -30,9 +29,8 @@ import {
 import { colors, fonts, palette } from '../../theme';
 import { Kbd } from '../ui/Kbd';
 import { UserAvatar } from '../ui/UserAvatar';
-import { BriefingIcon } from '../chat/BriefingIcon';
-import { conversationTitle, isUnreadBriefing } from '../chat/conversationTitle';
 import LogoutPopup from '../popups/LogoutPopup';
+import { Recents } from './Recents';
 import { StatusDot } from '../ui/StatusDot';
 
 export const SIDEBAR_WIDTH = 260;
@@ -318,115 +316,6 @@ function NavRow({
             {badge}
           </Box>
         )}
-      </Box>
-    </Box>
-  );
-}
-
-function Recents({ onNavigate }: { onNavigate?: () => void }) {
-  const { t, i18n } = useTranslation();
-  const { data: conversations } = useConversations();
-  const { data: user } = useCurrentUser();
-  const activeId = useMatch('/chat/:conversationId')?.params.conversationId;
-
-  if (!conversations?.length) return null;
-
-  return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 1,
-        pt: 1,
-        minHeight: 0,
-      }}
-    >
-      <Box
-        component="span"
-        sx={{
-          ...monoLabel,
-          px: 0.5,
-          fontWeight: 600,
-          letterSpacing: '0.5px',
-          textTransform: 'uppercase',
-          color: colors.textSecondary,
-        }}
-      >
-        {t('sidebar.recents')}
-      </Box>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 0.5,
-          overflowY: 'auto',
-          minHeight: 0,
-          pr: 0.5,
-        }}
-      >
-        {conversations.map((c) => {
-          const active = c.id === activeId;
-          const label = conversationTitle(c, t, i18n.language, user?.timezone);
-          const unread = isUnreadBriefing(c) && !active;
-          return (
-            <Box
-              key={c.id}
-              component={NavLink}
-              to={`/chat/${c.id}`}
-              onClick={onNavigate}
-              title={label}
-              aria-label={unread ? `${label} · ${t('briefing.new')}` : label}
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 0.75,
-                flexShrink: 0,
-                px: 1,
-                py: '6px',
-                borderRadius: '8px',
-                borderLeft: '2px solid transparent',
-                textDecoration: 'none',
-                fontWeight: 500,
-                fontSize: 12,
-                lineHeight: '16px',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-                color: alpha(colors.textSecondary, 0.8),
-                '&:hover': {
-                  bgcolor: alpha(colors.surfaceContainerLow, 0.6),
-                  color: colors.text,
-                },
-                ...(unread && { color: colors.textStrong, fontWeight: 600 }),
-                ...(active && {
-                  pl: '10px',
-                  borderLeftColor: colors.accentText,
-                  bgcolor: alpha(colors.surfaceContainerLow, 0.6),
-                  color: colors.text,
-                }),
-              }}
-            >
-              {c.kind !== 'chat' && (
-                <BriefingIcon
-                  kind={c.kind}
-                  color={unread ? colors.accentText : undefined}
-                />
-              )}
-              <Box
-                component="span"
-                sx={{
-                  flex: 1,
-                  minWidth: 0,
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                }}
-              >
-                {label}
-              </Box>
-              {unread && <StatusDot color={colors.accent} size={6} glow />}
-            </Box>
-          );
-        })}
       </Box>
     </Box>
   );

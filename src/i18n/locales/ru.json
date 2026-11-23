@@ -30,7 +30,13 @@
     "events_one": "{{count}} событие",
     "events_few": "{{count}} события",
     "events_many": "{{count}} событий",
-    "events_other": "{{count}} события"
+    "events_other": "{{count}} события",
+    "chatMenu": "Действия с «{{title}}»",
+    "renameChat": "Переименовать",
+    "deleteChat": "Удалить",
+    "deleteChatTitle": "Удалить чат?",
+    "deleteChatText": "«{{title}}» и все его сообщения будут удалены навсегда.",
+    "chatActionFailed": "Не удалось изменить чат. Попробуйте ещё раз."
   },
   "header": {
     "openNavigation": "Открыть навигацию",

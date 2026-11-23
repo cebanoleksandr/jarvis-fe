@@ -12,6 +12,11 @@ export const chatService = {
     return (await api.get<Conversation[]>('/conversations')).data;
   },
 
+  async renameConversation(id: string, title: string): Promise<Conversation> {
+    return (await api.patch<Conversation>(`/conversations/${id}`, { title }))
+      .data;
+  },
+
   /** Marks a conversation as seen (keeps the first time it was read). */
   async markRead(id: string): Promise<void> {
     await api.post(`/conversations/${id}/read`);

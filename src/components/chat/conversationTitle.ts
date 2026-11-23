@@ -8,12 +8,13 @@ import type { Conversation } from '../../services';
  * "Morning briefing · Nov 23".
  */
 export function conversationTitle(
-  c: Pick<Conversation, 'kind' | 'title' | 'createdAt'>,
+  c: Pick<Conversation, 'kind' | 'title' | 'customTitle' | 'createdAt'>,
   t: TFunction,
   language: string,
   timeZone?: string,
 ): string {
-  if (c.kind === 'chat') return c.title ?? t('sidebar.untitledChat');
+  if (c.kind === 'chat' || (c.customTitle && c.title))
+    return c.title ?? t('sidebar.untitledChat');
   const opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' };
   let day: string;
   try {
