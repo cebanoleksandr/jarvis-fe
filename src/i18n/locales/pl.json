@@ -406,5 +406,129 @@
       "overdue": "Mam zadania po terminie. Pomóż mi realistycznie je przełożyć.",
       "focus": "Zarezerwuj dziś {{from}}–{{to}} jako czas na skupienie nad głównym priorytetem."
     }
+  },
+  "memoryTabs": {
+    "profile": "Profil",
+    "memory": "Pamięć",
+    "connections": "Połączenia",
+    "notifications": "Powiadomienia",
+    "privacy": "Prywatność"
+  },
+  "memory": {
+    "subtitle": "Co asystent o Tobie wie, z jakich usług korzysta i jak obchodzi się z danymi.",
+    "search": "Szukaj w pamięci…",
+    "add": "Dodaj",
+    "all": "Wszystkie",
+    "category": {
+      "schedule": "Praca i plan",
+      "preferences": "Preferencje",
+      "people": "Ludzie",
+      "directive": "Reguła",
+      "technical": "Techniczne",
+      "other": "Inne"
+    },
+    "addedOn": "Dodano {{date}}",
+    "editedOn": "Zmieniono {{date}}",
+    "ruleBadge": "Uwzględniane przy planowaniu",
+    "emptyTitle": "Nic jeszcze nie zapamiętano",
+    "emptyText": "Dodaj fakty, nawyki i reguły o sobie. Asystent widzi je w każdej rozmowie.",
+    "noMatches": "Brak wyników.",
+    "loadFailed": "Nie udało się wczytać pamięci.",
+    "saveFailed": "Nie udało się zapisać zmian. Spróbuj ponownie.",
+    "delete": {
+      "title": "Zapomnieć tę notatkę?",
+      "confirm": "Zapomnij"
+    },
+    "form": {
+      "title": "Dodaj do pamięci",
+      "editTitle": "Edytuj notatkę",
+      "subtitle": "Używane w każdej rozmowie z asystentem",
+      "question": "Co asystent ma zapamiętać?",
+      "hint": "Nawyk, preferencja, fakt o pracy lub reguła planowania.",
+      "placeholder": "Np. piątkowe popołudnia zostaw wolne; odpowiadaj krótko, w punktach.",
+      "category": "Kategoria",
+      "ruleHint": "Reguły to stałe preferencje: asystent bierze je pod uwagę, gdy planuje i proponuje wydarzenia, chyba że poprosisz inaczej. Zmiany nadal wymagają Twojego potwierdzenia.",
+      "footer": "Przechowywane na Twoim koncie. Możesz je zmienić lub usunąć w każdej chwili.",
+      "add": "Zapisz w pamięci",
+      "save": "Zapisz"
+    },
+    "governance": {
+      "title": "Twoje dane",
+      "text": "Pobierz wszystko, co asystent o Tobie przechowuje, lub usuń wszystkie notatki. Cele i czaty pozostaną.",
+      "purge": "Zapomnij wszystkie notatki",
+      "purgeTitle": "Zapomnieć wszystkie notatki?",
+      "purgeText_one": "{{count}} notatka zostanie trwale usunięta.",
+      "purgeText_few": "{{count}} notatki zostaną trwale usunięte.",
+      "purgeText_many": "{{count}} notatek zostanie trwale usuniętych.",
+      "purgeText_other": "{{count}} notatki zostanie trwale usunięte."
+    }
+  },
+  "connections": {
+    "title": "Połączenia",
+    "subtitle": "Usługi, które asystent odczytuje i za Twoją zgodą zmienia.",
+    "active_one": "{{count}} aktywne",
+    "active_few": "{{count}} aktywne",
+    "active_many": "{{count}} aktywnych",
+    "active_other": "{{count}} aktywnego",
+    "calendarOn": "Połączono · odczyt i tworzenie wydarzeń",
+    "tasksOn": "Połączono · odczyt i tworzenie zadań",
+    "off": "Nie połączono",
+    "later": "W planach",
+    "soon": "Wkrótce",
+    "since": "Połączono od {{date}}",
+    "disconnect": "Odłącz Google",
+    "connect": "Połącz z Google",
+    "confirmTitle": "Odłączyć Google?",
+    "confirmText": "Dostęp do Kalendarza i Zadań zostanie cofnięty, a zapisane tokeny usunięte. Aby połączyć ponownie, zaloguj się przez Google.",
+    "disconnectFailed": "Nie udało się odłączyć Google. Spróbuj ponownie."
+  },
+  "profile": {
+    "basics": "O Tobie",
+    "name": "Imię",
+    "email": "E-mail",
+    "timezone": "Strefa czasowa",
+    "timezoneHint": "Używana dla planu dnia i godzin podsumowań.",
+    "about": "O mnie",
+    "aboutPlaceholder": "Rola, rodzina, rutyna, co jest dla Ciebie ważne…",
+    "aboutHint": "Asystent czyta to w każdej rozmowie.",
+    "preferences": "Preferencje",
+    "preferencesHint": "Krótkie pary nazwa–wartość, np. „godziny pracy” → „9–18”.",
+    "prefKey": "Nazwa",
+    "prefValue": "Wartość",
+    "addPreference": "Dodaj preferencję",
+    "save": "Zapisz zmiany",
+    "saved": "Zapisano",
+    "saveFailed": "Nie udało się zapisać profilu."
+  },
+  "notifications": {
+    "intro": "Asystent pisze te wiadomości w nowym czacie o wybranej godzinie, w Twojej strefie czasowej.",
+    "morning": "Poranne podsumowanie",
+    "morningText": "Dzień w skrócie: wydarzenia, priorytety i wolny czas.",
+    "eveningText": "Krótkie podsumowanie dnia i spojrzenie na jutro.",
+    "weekly": "Przegląd tygodnia",
+    "weeklyText": "Postępy w celach i sugestie na kolejny tydzień.",
+    "time": "Godzina",
+    "day": "Dzień",
+    "runNow": "Uruchom teraz"
+  },
+  "privacy": {
+    "storedTitle": "Co jest przechowywane",
+    "stored": {
+      "profile": "Twój profil, cele i notatki pamięci.",
+      "chats": "Czaty z asystentem i zatwierdzone przez Ciebie działania.",
+      "tokens": "Tokeny dostępu Google, zaszyfrowane. Nie trafiają do eksportu.",
+      "google": "Dane Kalendarza i Zadań są odczytywane na żądanie i nie są zapisywane."
+    },
+    "exportTitle": "Eksport danych",
+    "exportText": "Plik JSON ze wszystkim powyżej oprócz tokenów.",
+    "export": "Pobierz eksport",
+    "exportFailed": "Nie udało się przygotować eksportu.",
+    "deleteTitle": "Usuwanie konta",
+    "deleteText": "Trwale usuwa konto i wszystkie dane oraz cofa dostęp do Google. Nie można tego cofnąć.",
+    "delete": "Usuń konto",
+    "confirmTitle": "Usunąć konto?",
+    "confirmText": "Wpisz {{email}}, aby potwierdzić. Wszystkie dane zostaną usunięte.",
+    "typeEmail": "Twój e-mail",
+    "deleteFailed": "Nie udało się usunąć konta."
   }
 }

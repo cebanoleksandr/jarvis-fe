@@ -18,6 +18,7 @@ export {
   useCreateMemory,
   useUpdateMemory,
   useDeleteMemory,
+  useDeleteAllMemories,
 } from './memories';
 export {
   useNotificationSettings,

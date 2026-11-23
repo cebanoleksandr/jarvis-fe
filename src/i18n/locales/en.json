@@ -372,5 +372,125 @@
       "overdue": "I have overdue tasks. Help me reschedule them realistically.",
       "focus": "Block {{from}}–{{to}} today as focus time for my top priority."
     }
+  },
+  "memoryTabs": {
+    "profile": "Profile",
+    "memory": "Memory",
+    "connections": "Connections",
+    "notifications": "Notifications",
+    "privacy": "Privacy"
+  },
+  "memory": {
+    "subtitle": "What the assistant knows about you, the services it uses and how your data is handled.",
+    "search": "Search memory…",
+    "add": "Add memory",
+    "all": "All",
+    "category": {
+      "schedule": "Work & schedule",
+      "preferences": "Preferences",
+      "people": "People",
+      "directive": "Rule",
+      "technical": "Technical",
+      "other": "Other"
+    },
+    "addedOn": "Added {{date}}",
+    "editedOn": "Edited {{date}}",
+    "ruleBadge": "Respected when planning",
+    "emptyTitle": "Nothing remembered yet",
+    "emptyText": "Add facts, habits and rules about yourself. The assistant sees them in every conversation.",
+    "noMatches": "No notes match your search.",
+    "loadFailed": "Couldn't load your memory.",
+    "saveFailed": "Couldn't save the change. Please try again.",
+    "delete": {
+      "title": "Forget this note?",
+      "confirm": "Forget"
+    },
+    "form": {
+      "title": "Add to memory",
+      "editTitle": "Edit memory",
+      "subtitle": "Used in every conversation with the assistant",
+      "question": "What should the assistant remember?",
+      "hint": "A habit, preference, fact about your work, or a rule for planning.",
+      "placeholder": "e.g. Keep Friday afternoons free for reviews; prefer short bullet-point answers.",
+      "category": "Category",
+      "ruleHint": "Rules are standing preferences: the assistant respects them when it plans and proposes events, unless you ask otherwise. Changes still need your confirmation.",
+      "footer": "Stored in your account. You can edit or delete it any time.",
+      "add": "Save to memory",
+      "save": "Save"
+    },
+    "governance": {
+      "title": "Your data",
+      "text": "Download everything the assistant stores about you, or erase all memory notes. Goals and chats are not affected.",
+      "purge": "Forget all notes",
+      "purgeTitle": "Forget all notes?",
+      "purgeText_one": "{{count}} note will be deleted permanently. The assistant will no longer know it.",
+      "purgeText_other": "{{count}} notes will be deleted permanently. The assistant will no longer know them."
+    }
+  },
+  "connections": {
+    "title": "Connections",
+    "subtitle": "Services the assistant can read and, with your confirmation, change.",
+    "active_one": "{{count}} active",
+    "active_other": "{{count}} active",
+    "calendarOn": "Connected · read & create events",
+    "tasksOn": "Connected · read & create tasks",
+    "off": "Not connected",
+    "later": "Planned",
+    "soon": "Coming soon",
+    "since": "Connected since {{date}}",
+    "disconnect": "Disconnect Google",
+    "connect": "Connect Google",
+    "confirmTitle": "Disconnect Google?",
+    "confirmText": "Access to Calendar and Tasks will be revoked and the stored tokens deleted. Sign in with Google again to reconnect.",
+    "disconnectFailed": "Couldn't disconnect Google. Please try again."
+  },
+  "profile": {
+    "basics": "About you",
+    "name": "Name",
+    "email": "Email",
+    "timezone": "Time zone",
+    "timezoneHint": "Used for your schedule and briefing times.",
+    "about": "About me",
+    "aboutPlaceholder": "Role, family, routines, what matters to you…",
+    "aboutHint": "The assistant reads this in every conversation.",
+    "preferences": "Preferences",
+    "preferencesHint": "Short key–value pairs, e.g. \"work hours\" → \"9–18\".",
+    "prefKey": "Name",
+    "prefValue": "Value",
+    "addPreference": "Add preference",
+    "save": "Save changes",
+    "saved": "Saved",
+    "saveFailed": "Couldn't save the profile."
+  },
+  "notifications": {
+    "intro": "The assistant writes these messages in a new chat at the time you choose, in your time zone.",
+    "morning": "Morning briefing",
+    "morningText": "Your day at a glance: events, priorities and free time.",
+    "eveningText": "A short review of the day and a look at tomorrow.",
+    "weekly": "Weekly review",
+    "weeklyText": "Progress on your goals and suggestions for the coming week.",
+    "time": "Time",
+    "day": "Day",
+    "runNow": "Run now"
+  },
+  "privacy": {
+    "storedTitle": "What is stored",
+    "stored": {
+      "profile": "Your profile, goals and memory notes.",
+      "chats": "Chats with the assistant and the actions you approved.",
+      "tokens": "Google access tokens, encrypted. They are never included in exports.",
+      "google": "Calendar and Tasks data is read on demand and not stored."
+    },
+    "exportTitle": "Export your data",
+    "exportText": "A JSON file with everything above except the tokens.",
+    "export": "Download export",
+    "exportFailed": "Couldn't prepare the export.",
+    "deleteTitle": "Delete account",
+    "deleteText": "Removes your account and all data for good and revokes Google access. This cannot be undone.",
+    "delete": "Delete account",
+    "confirmTitle": "Delete your account?",
+    "confirmText": "Type {{email}} to confirm. All your data will be erased.",
+    "typeEmail": "Your email",
+    "deleteFailed": "Couldn't delete the account."
   }
 }

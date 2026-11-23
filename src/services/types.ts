@@ -44,10 +44,28 @@ export interface GoalCreate {
 
 export type GoalUpdate = Partial<GoalCreate>;
 
+export const MEMORY_CATEGORIES = [
+  'schedule',
+  'preferences',
+  'people',
+  'directive',
+  'technical',
+  'other',
+] as const;
+export type MemoryCategory = (typeof MEMORY_CATEGORIES)[number];
+
 export interface Memory {
   id: string;
   text: string;
+  /** `directive` = a standing rule the assistant respects when planning. */
+  category: MemoryCategory;
   createdAt: string;
+  updatedAt: string;
+}
+
+export interface MemoryInput {
+  text: string;
+  category?: MemoryCategory;
 }
 
 export const BRIEFING_KINDS = ['morning', 'evening', 'weekly'] as const;

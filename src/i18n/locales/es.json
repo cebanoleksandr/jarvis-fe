@@ -389,5 +389,127 @@
       "overdue": "Tengo tareas vencidas. Ayúdame a reprogramarlas de forma realista.",
       "focus": "Reserva hoy de {{from}} a {{to}} como tiempo de concentración para mi prioridad principal."
     }
+  },
+  "memoryTabs": {
+    "profile": "Perfil",
+    "memory": "Memoria",
+    "connections": "Conexiones",
+    "notifications": "Notificaciones",
+    "privacy": "Privacidad"
+  },
+  "memory": {
+    "subtitle": "Lo que el asistente sabe de ti, los servicios que usa y cómo trata tus datos.",
+    "search": "Buscar en la memoria…",
+    "add": "Añadir",
+    "all": "Todas",
+    "category": {
+      "schedule": "Trabajo y agenda",
+      "preferences": "Preferencias",
+      "people": "Personas",
+      "directive": "Regla",
+      "technical": "Técnico",
+      "other": "Otros"
+    },
+    "addedOn": "Añadida el {{date}}",
+    "editedOn": "Editada el {{date}}",
+    "ruleBadge": "Se respeta al planificar",
+    "emptyTitle": "Todavía no hay nada guardado",
+    "emptyText": "Añade datos, hábitos y reglas sobre ti. El asistente los ve en cada conversación.",
+    "noMatches": "Ninguna nota coincide.",
+    "loadFailed": "No se pudo cargar la memoria.",
+    "saveFailed": "No se pudo guardar el cambio. Inténtalo de nuevo.",
+    "delete": {
+      "title": "¿Olvidar esta nota?",
+      "confirm": "Olvidar"
+    },
+    "form": {
+      "title": "Añadir a la memoria",
+      "editTitle": "Editar nota",
+      "subtitle": "Se usa en cada conversación con el asistente",
+      "question": "¿Qué debe recordar el asistente?",
+      "hint": "Un hábito, una preferencia, un dato sobre tu trabajo o una regla para planificar.",
+      "placeholder": "p. ej. Deja libres los viernes por la tarde; responde en listas breves.",
+      "category": "Categoría",
+      "ruleHint": "Las reglas son preferencias permanentes: el asistente las respeta al planificar y proponer eventos, salvo que pidas otra cosa. Los cambios siguen necesitando tu confirmación.",
+      "footer": "Se guarda en tu cuenta. Puedes editarla o borrarla cuando quieras.",
+      "add": "Guardar en memoria",
+      "save": "Guardar"
+    },
+    "governance": {
+      "title": "Tus datos",
+      "text": "Descarga todo lo que el asistente guarda sobre ti o borra todas las notas de memoria. Las metas y los chats no se ven afectados.",
+      "purge": "Olvidar todas las notas",
+      "purgeTitle": "¿Olvidar todas las notas?",
+      "purgeText_one": "Se eliminará {{count}} nota para siempre.",
+      "purgeText_many": "Se eliminarán {{count}} notas para siempre.",
+      "purgeText_other": "Se eliminarán {{count}} notas para siempre."
+    }
+  },
+  "connections": {
+    "title": "Conexiones",
+    "subtitle": "Servicios que el asistente puede leer y, con tu confirmación, modificar.",
+    "active_one": "{{count}} activa",
+    "active_many": "{{count}} activas",
+    "active_other": "{{count}} activas",
+    "calendarOn": "Conectado · leer y crear eventos",
+    "tasksOn": "Conectado · leer y crear tareas",
+    "off": "No conectado",
+    "later": "Previsto",
+    "soon": "Próximamente",
+    "since": "Conectado desde el {{date}}",
+    "disconnect": "Desconectar Google",
+    "connect": "Conectar Google",
+    "confirmTitle": "¿Desconectar Google?",
+    "confirmText": "Se revocará el acceso a Calendar y Tasks y se borrarán los tokens guardados. Inicia sesión con Google para volver a conectar.",
+    "disconnectFailed": "No se pudo desconectar Google. Inténtalo de nuevo."
+  },
+  "profile": {
+    "basics": "Sobre ti",
+    "name": "Nombre",
+    "email": "Correo",
+    "timezone": "Zona horaria",
+    "timezoneHint": "Se usa para tu agenda y la hora de los resúmenes.",
+    "about": "Sobre mí",
+    "aboutPlaceholder": "Puesto, familia, rutinas, lo que te importa…",
+    "aboutHint": "El asistente lo lee en cada conversación.",
+    "preferences": "Preferencias",
+    "preferencesHint": "Pares breves nombre–valor, p. ej. «horario» → «9–18».",
+    "prefKey": "Nombre",
+    "prefValue": "Valor",
+    "addPreference": "Añadir preferencia",
+    "save": "Guardar cambios",
+    "saved": "Guardado",
+    "saveFailed": "No se pudo guardar el perfil."
+  },
+  "notifications": {
+    "intro": "El asistente escribe estos mensajes en un chat nuevo a la hora que elijas, en tu zona horaria.",
+    "morning": "Resumen matutino",
+    "morningText": "Tu día de un vistazo: eventos, prioridades y tiempo libre.",
+    "eveningText": "Un breve repaso del día y un vistazo a mañana.",
+    "weekly": "Revisión semanal",
+    "weeklyText": "Avance de tus metas y sugerencias para la próxima semana.",
+    "time": "Hora",
+    "day": "Día",
+    "runNow": "Ejecutar ahora"
+  },
+  "privacy": {
+    "storedTitle": "Qué se guarda",
+    "stored": {
+      "profile": "Tu perfil, tus metas y tus notas de memoria.",
+      "chats": "Los chats con el asistente y las acciones que aprobaste.",
+      "tokens": "Los tokens de acceso de Google, cifrados. Nunca se incluyen en la exportación.",
+      "google": "Los datos de Calendar y Tasks se leen bajo demanda y no se guardan."
+    },
+    "exportTitle": "Exportar tus datos",
+    "exportText": "Un archivo JSON con todo lo anterior salvo los tokens.",
+    "export": "Descargar exportación",
+    "exportFailed": "No se pudo preparar la exportación.",
+    "deleteTitle": "Eliminar cuenta",
+    "deleteText": "Elimina tu cuenta y todos los datos para siempre y revoca el acceso a Google. No se puede deshacer.",
+    "delete": "Eliminar cuenta",
+    "confirmTitle": "¿Eliminar tu cuenta?",
+    "confirmText": "Escribe {{email}} para confirmar. Se borrarán todos tus datos.",
+    "typeEmail": "Tu correo",
+    "deleteFailed": "No se pudo eliminar la cuenta."
   }
 }
