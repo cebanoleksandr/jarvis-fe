@@ -9,7 +9,8 @@
     "chat": "Chat",
     "today": "Agenda de hoy",
     "goals": "Objetivos",
-    "memory": "Memoria y ajustes"
+    "memory": "Memoria y ajustes",
+    "notFound": "Página no encontrada"
   },
   "sidebar": {
     "newChat": "Nuevo chat",
@@ -511,5 +512,12 @@
     "confirmText": "Escribe {{email}} para confirmar. Se borrarán todos tus datos.",
     "typeEmail": "Tu correo",
     "deleteFailed": "No se pudo eliminar la cuenta."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta dirección no lleva a ninguna parte. Puede que el enlace esté desactualizado o mal escrito.",
+    "back": "Volver",
+    "home": "Abrir el chat",
+    "elsewhere": "O ve a"
   }
 }

@@ -9,7 +9,8 @@
     "chat": "Czat",
     "today": "Plan na dziś",
     "goals": "Cele",
-    "memory": "Pamięć i ustawienia"
+    "memory": "Pamięć i ustawienia",
+    "notFound": "Nie znaleziono strony"
   },
   "sidebar": {
     "newChat": "Nowy czat",
@@ -530,5 +531,12 @@
     "confirmText": "Wpisz {{email}}, aby potwierdzić. Wszystkie dane zostaną usunięte.",
     "typeEmail": "Twój e-mail",
     "deleteFailed": "Nie udało się usunąć konta."
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "text": "Pod tym adresem nic nie ma. Link może być nieaktualny lub zawierać literówkę.",
+    "back": "Wstecz",
+    "home": "Otwórz czat",
+    "elsewhere": "Lub przejdź do"
   }
 }

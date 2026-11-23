@@ -11,6 +11,7 @@ import ChatPage from '../pages/ChatPage';
 import GoalsPage from '../pages/GoalsPage';
 import LoginPage from '../pages/LoginPage';
 import MemoryPage from '../pages/MemoryPage';
+import NotFoundPage from '../pages/NotFoundPage';
 import TodayPage from '../pages/TodayPage';
 
 // Auth guards live in the layouts (via useCurrentUser), so a 401 at any
@@ -46,13 +47,19 @@ export const routes: RouteObject[] = [
         Component: MemoryPage,
         handle: { title: 'memory' } satisfies RouteHandle,
       },
+      // Unknown addresses render inside the app shell (signed-in users only;
+      // the layout sends everyone else to /login).
+      {
+        path: '*',
+        Component: NotFoundPage,
+        handle: { title: 'notFound' } satisfies RouteHandle,
+      },
     ],
   },
   {
     Component: AuthLayout,
     children: [{ path: 'login', Component: LoginPage }],
   },
-  { path: '*', element: <Navigate to="/" replace /> },
 ];
 
 export const router = createBrowserRouter(routes);

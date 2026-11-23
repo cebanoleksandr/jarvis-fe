@@ -9,7 +9,8 @@
     "chat": "Chat",
     "today": "Today's Agenda",
     "goals": "Goals",
-    "memory": "Memory & Settings"
+    "memory": "Memory & Settings",
+    "notFound": "Page not found"
   },
   "sidebar": {
     "newChat": "New chat",
@@ -492,5 +493,12 @@
     "confirmText": "Type {{email}} to confirm. All your data will be erased.",
     "typeEmail": "Your email",
     "deleteFailed": "Couldn't delete the account."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address doesn't lead anywhere. The link may be outdated or mistyped.",
+    "back": "Go back",
+    "home": "Open chat",
+    "elsewhere": "Or go to"
   }
 }
