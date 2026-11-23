@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, useMatch, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -45,6 +45,9 @@ export function Recents({ onNavigate }: { onNavigate?: () => void }) {
     null,
   );
   const [editingId, setEditingId] = useState<string | null>(null);
+  // Rename starts once the menu has closed: while it closes, MUI moves focus
+  // around, which would blur (and so end) a field opened right away.
+  const pendingRename = useRef<string | null>(null);
   const [toDelete, setToDelete] = useState<Conversation | null>(null);
 
   if (!conversations?.length) return null;
@@ -255,10 +258,20 @@ export function Recents({ onNavigate }: { onNavigate?: () => void }) {
         onClose={() => setMenu(null)}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+        // The ⋯ button is replaced by the field, so there is nothing to return focus to.
+        disableRestoreFocus
+        slotProps={{
+          transition: {
+            onExited: () => {
+              if (pendingRename.current) setEditingId(pendingRename.current);
+              pendingRename.current = null;
+            },
+          },
+        }}
       >
         <MenuItem
           onClick={() => {
-            setEditingId(menu!.id);
+            pendingRename.current = menu!.id;
             setMenu(null);
           }}
         >
