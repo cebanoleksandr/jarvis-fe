@@ -29,6 +29,7 @@ import {
 } from '../../queries';
 import { colors, fonts, palette } from '../../theme';
 import { Kbd } from '../ui/Kbd';
+import { UserAvatar } from '../ui/UserAvatar';
 import LogoutPopup from '../popups/LogoutPopup';
 import { StatusDot } from '../ui/StatusDot';
 
@@ -404,12 +405,6 @@ function Recents({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function initials(name: string | null, email: string) {
-  const source = name?.trim() || email;
-  const parts = source.split(/[\s@._-]+/).filter(Boolean);
-  return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')).toUpperCase() || '?';
-}
-
 function ProfileCard() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -443,25 +438,11 @@ function ProfileCard() {
             minWidth: 0,
           }}
         >
-          <Box
-            sx={{
-              width: 32,
-              height: 32,
-              flexShrink: 0,
-              display: 'grid',
-              placeItems: 'center',
-              borderRadius: '8px',
-              bgcolor: colors.surfaceContainerHigh,
-              border: `1px solid ${alpha(CYAN, 0.3)}`,
-              fontFamily: fonts.mono,
-              fontWeight: 600,
-              fontSize: 11,
-              letterSpacing: '0.44px',
-              color: colors.accentText,
-            }}
-          >
-            {initials(user.name, user.email)}
-          </Box>
+          <UserAvatar
+            name={user.name}
+            email={user.email}
+            src={user.avatarUrl}
+          />
           <Box sx={{ minWidth: 0 }}>
             <Box
               sx={{

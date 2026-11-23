@@ -6,6 +6,8 @@ export interface User {
   name: string | null;
   /** IANA zone, e.g. Europe/Kyiv. */
   timezone: string;
+  /** Google profile photo (https), or null if the account has none. */
+  avatarUrl: string | null;
 }
 
 export interface Profile {
