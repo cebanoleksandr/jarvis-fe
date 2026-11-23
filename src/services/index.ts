@@ -10,5 +10,10 @@ export { memoriesService } from './memories.service';
 export { notificationsService } from './notifications.service';
 export { pendingActionsService } from './pending-actions.service';
 export { profileService } from './profile.service';
-export { BRIEFING_KINDS, GOAL_STATUSES, MEMORY_CATEGORIES } from './types';
+export {
+  BRIEFING_KINDS,
+  GOAL_STATUSES,
+  LANGUAGE_CODES,
+  MEMORY_CATEGORIES,
+} from './types';
 export type * from './types';

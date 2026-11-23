@@ -9,11 +9,31 @@ import {
 import { patchCache, queryClient, rollback } from './query-client';
 import { queryKeys } from './keys';
 
-/** Most recently updated first. */
+/**
+ * Most recently updated first. Refreshed every minute so briefings written
+ * by the scheduler show up without a reload.
+ */
 export function useConversations() {
   return useQuery({
     queryKey: queryKeys.conversations,
     queryFn: chatService.listConversations,
+    refetchInterval: 60_000,
+  });
+}
+
+/** Clears the "unread" mark of a briefing; the list order does not change. */
+export function useMarkConversationRead() {
+  return useMutation({
+    mutationFn: (id: string) => chatService.markRead(id),
+    onMutate: (id) =>
+      patchCache<Conversation[]>(queryKeys.conversations, (old) =>
+        old.map((c) =>
+          c.id === id && !c.readAt
+            ? { ...c, readAt: new Date().toISOString() }
+            : c,
+        ),
+      ),
+    onError: (_err, _id, snapshot) => rollback(snapshot),
   });
 }
 

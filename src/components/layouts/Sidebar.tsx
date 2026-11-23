@@ -30,6 +30,8 @@ import {
 import { colors, fonts, palette } from '../../theme';
 import { Kbd } from '../ui/Kbd';
 import { UserAvatar } from '../ui/UserAvatar';
+import { BriefingIcon } from '../chat/BriefingIcon';
+import { conversationTitle, isUnreadBriefing } from '../chat/conversationTitle';
 import LogoutPopup from '../popups/LogoutPopup';
 import { StatusDot } from '../ui/StatusDot';
 
@@ -322,8 +324,9 @@ function NavRow({
 }
 
 function Recents({ onNavigate }: { onNavigate?: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: conversations } = useConversations();
+  const { data: user } = useCurrentUser();
   const activeId = useMatch('/chat/:conversationId')?.params.conversationId;
 
   if (!conversations?.length) return null;
@@ -363,14 +366,20 @@ function Recents({ onNavigate }: { onNavigate?: () => void }) {
       >
         {conversations.map((c) => {
           const active = c.id === activeId;
+          const label = conversationTitle(c, t, i18n.language, user?.timezone);
+          const unread = isUnreadBriefing(c) && !active;
           return (
             <Box
               key={c.id}
               component={NavLink}
               to={`/chat/${c.id}`}
               onClick={onNavigate}
-              title={c.title ?? undefined}
+              title={label}
+              aria-label={unread ? `${label} · ${t('briefing.new')}` : label}
               sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 0.75,
                 flexShrink: 0,
                 px: 1,
                 py: '6px',
@@ -388,6 +397,7 @@ function Recents({ onNavigate }: { onNavigate?: () => void }) {
                   bgcolor: alpha(colors.surfaceContainerLow, 0.6),
                   color: colors.text,
                 },
+                ...(unread && { color: colors.textStrong, fontWeight: 600 }),
                 ...(active && {
                   pl: '10px',
                   borderLeftColor: colors.accentText,
@@ -396,7 +406,24 @@ function Recents({ onNavigate }: { onNavigate?: () => void }) {
                 }),
               }}
             >
-              {c.title ?? t('sidebar.untitledChat')}
+              {c.kind !== 'chat' && (
+                <BriefingIcon
+                  kind={c.kind}
+                  color={unread ? colors.accentText : undefined}
+                />
+              )}
+              <Box
+                component="span"
+                sx={{
+                  flex: 1,
+                  minWidth: 0,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                {label}
+              </Box>
+              {unread && <StatusDot color={colors.accent} size={6} glow />}
             </Box>
           );
         })}

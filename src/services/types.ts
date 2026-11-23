@@ -10,10 +10,15 @@ export interface User {
   avatarUrl: string | null;
 }
 
+export const LANGUAGE_CODES = ['uk', 'en', 'pl', 'es', 'ru'] as const;
+export type LanguageCode = (typeof LANGUAGE_CODES)[number];
+
 export interface Profile {
   name: string | null;
   email: string;
   timezone: string;
+  /** UI language; briefings are written in it. Null until first synced. */
+  language: LanguageCode | null;
   about: string;
   preferences: Record<string, string>;
 }
@@ -80,6 +85,8 @@ export interface Conversation {
   id: string;
   title: string | null;
   kind: ConversationKind;
+  /** When the user opened it; null for a briefing nobody has seen yet. */
+  readAt: string | null;
   createdAt: string;
   updatedAt: string;
 }

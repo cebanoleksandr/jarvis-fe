@@ -538,5 +538,13 @@
     "back": "Wstecz",
     "home": "Otwórz czat",
     "elsewhere": "Lub przejdź do"
+  },
+  "briefing": {
+    "morning": "Poranne podsumowanie",
+    "evening": "Wieczorne podsumowanie",
+    "weekly": "Przegląd tygodnia",
+    "new": "Nowe podsumowanie",
+    "open": "Otwórz",
+    "dismiss": "Zamknij"
   }
 }

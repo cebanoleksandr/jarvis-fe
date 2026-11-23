@@ -12,6 +12,8 @@ import { colors } from '../../theme';
 import { Header } from './Header';
 import { Sidebar, SIDEBAR_WIDTH } from './Sidebar';
 import CustomAlert from '../ui/CustomAlert';
+import { BriefingNotifier } from '../business/BriefingNotifier';
+import { LanguageSync } from '../business/LanguageSync';
 
 /**
  * App shell for signed-in pages: sidebar on the left, header and the page on
@@ -60,6 +62,8 @@ export default function MainLayout() {
       </Box>
 
       <CustomAlert />
+      <BriefingNotifier />
+      <LanguageSync />
     </Box>
   );
 }

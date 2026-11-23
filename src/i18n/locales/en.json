@@ -500,5 +500,13 @@
     "back": "Go back",
     "home": "Open chat",
     "elsewhere": "Or go to"
+  },
+  "briefing": {
+    "morning": "Morning briefing",
+    "evening": "Evening check-in",
+    "weekly": "Weekly review",
+    "new": "New briefing",
+    "open": "Open",
+    "dismiss": "Dismiss"
   }
 }

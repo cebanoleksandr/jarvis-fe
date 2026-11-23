@@ -519,5 +519,13 @@
     "back": "Volver",
     "home": "Abrir el chat",
     "elsewhere": "O ve a"
+  },
+  "briefing": {
+    "morning": "Resumen matutino",
+    "evening": "Revisión de la noche",
+    "weekly": "Revisión semanal",
+    "new": "Nuevo resumen",
+    "open": "Abrir",
+    "dismiss": "Cerrar"
   }
 }

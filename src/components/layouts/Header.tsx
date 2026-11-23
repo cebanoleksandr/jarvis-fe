@@ -7,7 +7,8 @@ import { alpha } from '@mui/material/styles';
 import MenuIcon from '@mui/icons-material/Menu';
 
 import { APP_NAME } from '../../constants';
-import { useConversations } from '../../queries';
+import { useConversations, useCurrentUser } from '../../queries';
+import { conversationTitle } from '../chat/conversationTitle';
 import { colors } from '../../theme';
 import type en from '../../i18n/locales/en.json';
 import { LanguageSwitcher } from '../business/LanguageSwitcher';
@@ -26,7 +27,8 @@ interface HeaderProps {
 }
 
 export function Header({ onMenuClick }: HeaderProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { data: user } = useCurrentUser();
   const title = useMatches()
     .map((m) => (m.handle as RouteHandle | undefined)?.title)
     .filter(Boolean)
@@ -34,9 +36,11 @@ export function Header({ onMenuClick }: HeaderProps) {
   // In a conversation the breadcrumb shows its title instead of "Chat".
   const chatId = useMatch('/chat/:conversationId')?.params.conversationId;
   const { data: conversations } = useConversations();
+  const chat = chatId ? conversations?.find((c) => c.id === chatId) : undefined;
   const chatTitle = chatId
-    ? (conversations?.find((c) => c.id === chatId)?.title ??
-      t('sidebar.untitledChat'))
+    ? chat
+      ? conversationTitle(chat, t, i18n.language, user?.timezone)
+      : t('sidebar.untitledChat')
     : null;
 
   return (

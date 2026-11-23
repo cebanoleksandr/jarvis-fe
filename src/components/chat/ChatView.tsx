@@ -11,6 +11,7 @@ import {
   useChatStream,
   useConversations,
   useCurrentUser,
+  useMarkConversationRead,
   useMessages,
   usePendingActions,
 } from '../../queries';
@@ -46,6 +47,13 @@ export function ChatView({ conversationId }: { conversationId: string }) {
   const { state, send, confirm, cancel, abort } = useChatStream(conversationId);
 
   const turns = useMemo(() => buildTurns(messages.data ?? []), [messages.data]);
+
+  // Opening a briefing clears its "new" mark.
+  const { mutate: markRead } = useMarkConversationRead();
+  const unread = conversation !== undefined && !conversation.readAt;
+  useEffect(() => {
+    if (unread) markRead(conversationId);
+  }, [unread, conversationId, markRead]);
 
   // Cards hang under the assistant message that proposed them; cards whose
   // message is not loaded yet (mid-stream) go under the live reply.

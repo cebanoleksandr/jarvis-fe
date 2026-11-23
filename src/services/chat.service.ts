@@ -12,6 +12,11 @@ export const chatService = {
     return (await api.get<Conversation[]>('/conversations')).data;
   },
 
+  /** Marks a conversation as seen (keeps the first time it was read). */
+  async markRead(id: string): Promise<void> {
+    await api.post(`/conversations/${id}/read`);
+  },
+
   async deleteConversation(id: string): Promise<void> {
     await api.delete(`/conversations/${id}`);
   },

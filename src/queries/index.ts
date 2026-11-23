@@ -6,6 +6,7 @@ export {
   useConversations,
   useCreateConversation,
   useDeleteConversation,
+  useMarkConversationRead,
   useMessages,
   usePendingActions,
   useUndoAction,
