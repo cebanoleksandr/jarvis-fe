@@ -1,6 +1,7 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -254,68 +255,129 @@ function NavRow({
 }) {
   const { to, label, Icon, badge } = item;
   return (
+    <NavLink to={to} onClick={onNavigate} style={{ textDecoration: 'none' }}>
+      {({ isActive }) => (
+        <Box
+          sx={{
+            position: 'relative',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 1,
+            p: 1,
+            borderRadius: '8px',
+            border: '1px solid transparent',
+            color: isActive ? colors.accentText : colors.textSecondary,
+            transition: 'background-color 150ms, color 200ms',
+            ...(!isActive && {
+              '&:hover': {
+                bgcolor: alpha(colors.surfaceContainer, 0.7),
+                color: colors.text,
+              },
+            }),
+          }}
+        >
+          {/* One highlight that glides to the active item instead of jumping. */}
+          {isActive && (
+            <motion.span
+              layoutId="sidebar-nav-active"
+              transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+              style={{
+                position: 'absolute',
+                inset: -1,
+                borderRadius: 8,
+                background: alpha(CYAN, 0.1),
+                border: `1px solid ${alpha(CYAN, 0.25)}`,
+                boxShadow: `0 0 10px ${alpha(CYAN, 0.35)}`,
+              }}
+            />
+          )}
+          <Box
+            sx={{
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1,
+            }}
+          >
+            <Icon sx={{ fontSize: 16 }} />
+            <BoldStableLabel bold={isActive}>{label}</BoldStableLabel>
+          </Box>
+          <Box
+            sx={{
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            {/* Always in the layout; only fades, so the badge never shifts. */}
+            <Box
+              component="span"
+              sx={{
+                display: 'inline-flex',
+                opacity: isActive ? 1 : 0,
+                transform: isActive ? 'scale(1)' : 'scale(0.4)',
+                transition: 'opacity 200ms, transform 200ms',
+              }}
+            >
+              <StatusDot color={CYAN} glow />
+            </Box>
+            {badge && (
+              <Box
+                component="span"
+                sx={{
+                  ...monoLabel,
+                  px: '6px',
+                  py: '2px',
+                  borderRadius: '4px',
+                  bgcolor: isActive
+                    ? alpha(CYAN, 0.2)
+                    : colors.surfaceContainerHigh,
+                  color: isActive ? colors.accentText : colors.textSecondary,
+                  transition: 'background-color 200ms, color 200ms',
+                }}
+              >
+                {badge}
+              </Box>
+            )}
+          </Box>
+        </Box>
+      )}
+    </NavLink>
+  );
+}
+
+/**
+ * Text that turns semibold without changing width: an invisible bold copy
+ * reserves the space, so nothing next to it moves.
+ */
+function BoldStableLabel({
+  bold,
+  children,
+}: {
+  bold: boolean;
+  children: string;
+}) {
+  return (
     <Box
-      component={NavLink}
-      to={to}
-      onClick={onNavigate}
+      component="span"
       sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 1,
-        p: 1,
-        borderRadius: '8px',
-        border: '1px solid transparent',
-        textDecoration: 'none',
-        color: colors.textSecondary,
-        transition: 'background-color 150ms, color 150ms',
-        '& .nav-label': { fontWeight: 500 },
-        '& .nav-badge': {
-          bgcolor: colors.surfaceContainerHigh,
-          color: colors.textSecondary,
-        },
-        '& .nav-dot': { display: 'none' },
-        '&:hover': {
-          bgcolor: alpha(colors.surfaceContainer, 0.7),
-          color: colors.text,
-        },
-        '&.active': {
-          bgcolor: alpha(CYAN, 0.1),
-          borderColor: alpha(CYAN, 0.25),
-          boxShadow: `0 0 10px ${alpha(CYAN, 0.35)}`,
-          color: colors.accentText,
-          '& .nav-label': { fontWeight: 600 },
-          '& .nav-badge': {
-            bgcolor: alpha(CYAN, 0.2),
-            color: colors.accentText,
-          },
-          '& .nav-dot': { display: 'inline-block' },
-        },
+        display: 'inline-grid',
+        fontSize: 12,
+        lineHeight: '16px',
+        '& > span': { gridArea: '1 / 1' },
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-        <Icon sx={{ fontSize: 16 }} />
-        <Box
-          component="span"
-          className="nav-label"
-          sx={{ fontSize: 12, lineHeight: '16px' }}
-        >
-          {label}
-        </Box>
+      <Box component="span" sx={{ fontWeight: bold ? 600 : 500 }}>
+        {children}
       </Box>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-        <Box className="nav-dot" component="span">
-          <StatusDot color={CYAN} glow />
-        </Box>
-        {badge && (
-          <Box
-            component="span"
-            className="nav-badge"
-            sx={{ ...monoLabel, px: '6px', py: '2px', borderRadius: '4px' }}
-          >
-            {badge}
-          </Box>
-        )}
+      <Box
+        component="span"
+        aria-hidden
+        sx={{ fontWeight: 600, visibility: 'hidden' }}
+      >
+        {children}
       </Box>
     </Box>
   );

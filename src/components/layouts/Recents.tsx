@@ -357,7 +357,7 @@ function Row({
             display: 'flex',
             alignItems: 'center',
             gap: 0.75,
-            pl: active ? '10px' : 1,
+            pl: 1,
             pr: 3.5,
             py: '6px',
             color: 'inherit',
