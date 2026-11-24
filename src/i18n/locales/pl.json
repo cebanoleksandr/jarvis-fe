@@ -36,7 +36,11 @@
     "deleteChat": "Usuń",
     "deleteChatTitle": "Usunąć ten czat?",
     "deleteChatText": "„{{title}}” i wszystkie jego wiadomości zostaną trwale usunięte.",
-    "chatActionFailed": "Nie udało się zmienić czatu. Spróbuj ponownie."
+    "chatActionFailed": "Nie udało się zmienić czatu. Spróbuj ponownie.",
+    "pinned": "Przypięte",
+    "pinChat": "Przypnij",
+    "unpinChat": "Odepnij",
+    "pinLimit": "Możesz przypiąć do 10 czatów. Najpierw odepnij jeden."
   },
   "header": {
     "openNavigation": "Otwórz nawigację",

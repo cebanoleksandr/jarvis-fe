@@ -13,14 +13,16 @@ import { alpha } from '@mui/material/styles';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import PushPinIcon from '@mui/icons-material/PushPin';
+import PushPinOutlinedIcon from '@mui/icons-material/PushPinOutlined';
 
 import {
   useConversations,
   useCurrentUser,
   useDeleteConversation,
-  useRenameConversation,
+  useUpdateConversation,
 } from '../../queries';
-import type { Conversation } from '../../services';
+import { ApiError, type Conversation } from '../../services';
 import { setAlertAC } from '../../store/alertSlice';
 import { useAppDispatch } from '../../store/hooks';
 import { colors, fonts } from '../../theme';
@@ -30,14 +32,32 @@ import ConfirmPopup from '../popups/ConfirmPopup';
 import { StatusDot } from '../ui/StatusDot';
 import { expand } from '../ui/motion';
 
-/** Recent conversations with rename and delete in a per-row menu. */
+const sectionLabel = {
+  fontFamily: fonts.mono,
+  fontSize: 10,
+  lineHeight: '12px',
+  px: 0.5,
+  fontWeight: 600,
+  letterSpacing: '0.5px',
+  textTransform: 'uppercase',
+  color: colors.textSecondary,
+} as const;
+
+type Item =
+  | { type: 'header'; key: string; label: string; pinned: boolean }
+  | { type: 'chat'; key: string; chat: Conversation };
+
+/**
+ * Pinned chats on top, then recent ones. Each row has a menu to pin,
+ * rename or delete; rows glide between the two blocks when (un)pinned.
+ */
 export function Recents({ onNavigate }: { onNavigate?: () => void }) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { data: conversations } = useConversations();
   const { data: user } = useCurrentUser();
-  const rename = useRenameConversation();
+  const update = useUpdateConversation();
   const remove = useDeleteConversation();
   const activeId = useMatch('/chat/:conversationId')?.params.conversationId;
 
@@ -54,15 +74,29 @@ export function Recents({ onNavigate }: { onNavigate?: () => void }) {
 
   const labelOf = (c: Conversation) =>
     conversationTitle(c, t, i18n.language, user?.timezone);
-  const failed = () =>
-    dispatch(setAlertAC({ text: 'sidebar.chatActionFailed', mode: 'error' }));
+  const failed = (err?: unknown) =>
+    dispatch(
+      setAlertAC({
+        text:
+          err instanceof ApiError && err.status === 400
+            ? 'sidebar.pinLimit'
+            : 'sidebar.chatActionFailed',
+        mode: 'error',
+      }),
+    );
 
   const saveTitle = (c: Conversation, value: string) => {
     setEditingId(null);
     const title = value.trim().slice(0, 200);
     if (!title || title === labelOf(c)) return;
-    rename.mutate({ id: c.id, title }, { onError: failed });
+    update.mutate({ id: c.id, patch: { title } }, { onError: failed });
   };
+
+  const togglePin = (c: Conversation) =>
+    update.mutate(
+      { id: c.id, patch: { pinned: !c.pinnedAt } },
+      { onError: failed },
+    );
 
   const confirmDelete = () => {
     if (!toDelete) return;
@@ -70,34 +104,41 @@ export function Recents({ onNavigate }: { onNavigate?: () => void }) {
     setToDelete(null);
     // Leave the conversation before it disappears under us.
     if (id === activeId) navigate('/chat', { replace: true });
-    remove.mutate(id, { onError: failed });
+    remove.mutate(id, { onError: () => failed() });
   };
 
+  const pinned = conversations.filter((c) => c.pinnedAt);
+  const recent = conversations.filter((c) => !c.pinnedAt);
+  const items: Item[] = [
+    ...(pinned.length
+      ? [
+          {
+            type: 'header',
+            key: 'h-pinned',
+            label: t('sidebar.pinned'),
+            pinned: true,
+          } as const,
+        ]
+      : []),
+    ...pinned.map((chat) => ({ type: 'chat' as const, key: chat.id, chat })),
+    ...(recent.length
+      ? [
+          {
+            type: 'header',
+            key: 'h-recent',
+            label: t('sidebar.recents'),
+            pinned: false,
+          } as const,
+        ]
+      : []),
+    ...recent.map((chat) => ({ type: 'chat' as const, key: chat.id, chat })),
+  ];
+  const menuChat = menu
+    ? conversations.find((c) => c.id === menu.id)
+    : undefined;
+
   return (
-    <Box
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 1,
-        pt: 1,
-        minHeight: 0,
-      }}
-    >
-      <Box
-        component="span"
-        sx={{
-          fontFamily: fonts.mono,
-          fontSize: 10,
-          lineHeight: '12px',
-          px: 0.5,
-          fontWeight: 600,
-          letterSpacing: '0.5px',
-          textTransform: 'uppercase',
-          color: colors.textSecondary,
-        }}
-      >
-        {t('sidebar.recents')}
-      </Box>
+    <Box sx={{ display: 'flex', flexDirection: 'column', pt: 1, minHeight: 0 }}>
       <Box
         sx={{
           display: 'flex',
@@ -108,147 +149,53 @@ export function Recents({ onNavigate }: { onNavigate?: () => void }) {
         }}
       >
         <AnimatePresence initial={false}>
-          {conversations.map((c) => {
-            const active = c.id === activeId;
-            const label = labelOf(c);
-            const unread = isUnreadBriefing(c) && !active;
-            const menuOpen = menu?.id === c.id;
-            return (
-              <motion.div
-                key={c.id}
-                variants={expand}
-                initial="hidden"
-                animate="shown"
-                exit="exit"
-              >
+          {items.map((item, i) => (
+            <motion.div
+              key={item.key}
+              layout="position"
+              variants={expand}
+              initial="hidden"
+              animate="shown"
+              exit="exit"
+              transition={{
+                layout: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+              }}
+            >
+              {item.type === 'header' ? (
                 <Box
+                  component="span"
                   sx={{
-                    position: 'relative',
-                    mb: 0.5,
-                    borderRadius: '8px',
-                    borderLeft: '2px solid transparent',
-                    color: alpha(colors.textSecondary, 0.8),
-                    transition: 'background-color 150ms, color 150ms',
-                    '&:hover, &:focus-within': {
-                      bgcolor: alpha(colors.surfaceContainerLow, 0.6),
-                      color: colors.text,
-                    },
-                    '&:hover .chat-menu, &:focus-within .chat-menu': {
-                      opacity: 1,
-                    },
-                    ...(unread && { color: colors.textStrong }),
-                    ...(active && {
-                      borderLeftColor: colors.accentText,
-                      bgcolor: alpha(colors.surfaceContainerLow, 0.6),
-                      color: colors.text,
-                    }),
+                    ...sectionLabel,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                    pt: i === 0 ? 0 : 1.5,
+                    pb: 1,
                   }}
                 >
-                  {editingId === c.id ? (
-                    <InputBase
-                      autoFocus
-                      defaultValue={label}
-                      onFocus={(e) => e.currentTarget.select()}
-                      onBlur={(e) => saveTitle(c, e.currentTarget.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter')
-                          saveTitle(c, e.currentTarget.value);
-                        if (e.key === 'Escape') setEditingId(null);
-                      }}
-                      inputProps={{
-                        maxLength: 200,
-                        'aria-label': t('sidebar.renameChat'),
-                      }}
-                      sx={{
-                        width: '100%',
-                        px: 1,
-                        py: '3px',
-                        fontSize: 12,
-                        color: colors.textStrong,
-                        borderRadius: '8px',
-                        boxShadow: `inset 0 0 0 1px ${alpha(colors.accent, 0.5)}`,
-                      }}
+                  {item.pinned && (
+                    <PushPinIcon
+                      sx={{ fontSize: 11, transform: 'rotate(45deg)' }}
                     />
-                  ) : (
-                    <Box
-                      component={NavLink}
-                      to={`/chat/${c.id}`}
-                      onClick={onNavigate}
-                      onDoubleClick={(e: React.MouseEvent) => {
-                        e.preventDefault();
-                        setEditingId(c.id);
-                      }}
-                      title={label}
-                      aria-label={
-                        unread ? `${label} · ${t('briefing.new')}` : label
-                      }
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 0.75,
-                        pl: active ? '10px' : 1,
-                        pr: 3.5,
-                        py: '6px',
-                        color: 'inherit',
-                        textDecoration: 'none',
-                        fontWeight: unread ? 600 : 500,
-                        fontSize: 12,
-                        lineHeight: '16px',
-                        whiteSpace: 'nowrap',
-                        outline: 'none',
-                      }}
-                    >
-                      {c.kind !== 'chat' && (
-                        <BriefingIcon
-                          kind={c.kind}
-                          color={unread ? colors.accentText : undefined}
-                        />
-                      )}
-                      <Box
-                        component="span"
-                        sx={{
-                          flex: 1,
-                          minWidth: 0,
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}
-                      >
-                        {label}
-                      </Box>
-                      {unread && (
-                        <StatusDot color={colors.accent} size={6} glow />
-                      )}
-                    </Box>
                   )}
-                  {editingId !== c.id && (
-                    <IconButton
-                      className="chat-menu"
-                      size="small"
-                      aria-label={t('sidebar.chatMenu', { title: label })}
-                      aria-haspopup="menu"
-                      onClick={(e) =>
-                        setMenu({ anchor: e.currentTarget, id: c.id })
-                      }
-                      sx={{
-                        position: 'absolute',
-                        right: 2,
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        p: 0.25,
-                        color: colors.textSecondary,
-                        opacity: menuOpen || active ? 1 : 0,
-                        transition: 'opacity 150ms',
-                        // Touch screens have no hover.
-                        '@media (hover: none)': { opacity: 1 },
-                      }}
-                    >
-                      <MoreHorizIcon sx={{ fontSize: 16 }} />
-                    </IconButton>
-                  )}
+                  {item.label}
                 </Box>
-              </motion.div>
-            );
-          })}
+              ) : (
+                <Row
+                  chat={item.chat}
+                  label={labelOf(item.chat)}
+                  active={item.chat.id === activeId}
+                  menuOpen={menu?.id === item.chat.id}
+                  editing={editingId === item.chat.id}
+                  onNavigate={onNavigate}
+                  onStartEdit={() => setEditingId(item.chat.id)}
+                  onSave={(v) => saveTitle(item.chat, v)}
+                  onCancelEdit={() => setEditingId(null)}
+                  onOpenMenu={(anchor) => setMenu({ anchor, id: item.chat.id })}
+                />
+              )}
+            </motion.div>
+          ))}
         </AnimatePresence>
       </Box>
 
@@ -271,6 +218,21 @@ export function Recents({ onNavigate }: { onNavigate?: () => void }) {
       >
         <MenuItem
           onClick={() => {
+            if (menuChat) togglePin(menuChat);
+            setMenu(null);
+          }}
+        >
+          <ListItemIcon>
+            {menuChat?.pinnedAt ? (
+              <PushPinIcon fontSize="small" />
+            ) : (
+              <PushPinOutlinedIcon fontSize="small" />
+            )}
+          </ListItemIcon>
+          {t(menuChat?.pinnedAt ? 'sidebar.unpinChat' : 'sidebar.pinChat')}
+        </MenuItem>
+        <MenuItem
+          onClick={() => {
             pendingRename.current = menu!.id;
             setMenu(null);
           }}
@@ -282,7 +244,7 @@ export function Recents({ onNavigate }: { onNavigate?: () => void }) {
         </MenuItem>
         <MenuItem
           onClick={() => {
-            setToDelete(conversations.find((c) => c.id === menu!.id) ?? null);
+            setToDelete(menuChat ?? null);
             setMenu(null);
           }}
           sx={{ color: colors.error }}
@@ -307,6 +269,149 @@ export function Recents({ onNavigate }: { onNavigate?: () => void }) {
         confirmLabel={t('sidebar.deleteChat')}
         danger
       />
+    </Box>
+  );
+}
+
+function Row({
+  chat,
+  label,
+  active,
+  menuOpen,
+  editing,
+  onNavigate,
+  onStartEdit,
+  onSave,
+  onCancelEdit,
+  onOpenMenu,
+}: {
+  chat: Conversation;
+  label: string;
+  active: boolean;
+  menuOpen: boolean;
+  editing: boolean;
+  onNavigate?: () => void;
+  onStartEdit: () => void;
+  onSave: (value: string) => void;
+  onCancelEdit: () => void;
+  onOpenMenu: (anchor: HTMLElement) => void;
+}) {
+  const { t } = useTranslation();
+  const unread = isUnreadBriefing(chat) && !active;
+
+  return (
+    <Box
+      sx={{
+        position: 'relative',
+        mb: 0.5,
+        borderRadius: '8px',
+        borderLeft: '2px solid transparent',
+        color: alpha(colors.textSecondary, 0.8),
+        transition: 'background-color 150ms, color 150ms',
+        '&:hover, &:focus-within': {
+          bgcolor: alpha(colors.surfaceContainerLow, 0.6),
+          color: colors.text,
+        },
+        '&:hover .chat-menu, &:focus-within .chat-menu': { opacity: 1 },
+        ...(unread && { color: colors.textStrong }),
+        ...(active && {
+          borderLeftColor: colors.accentText,
+          bgcolor: alpha(colors.surfaceContainerLow, 0.6),
+          color: colors.text,
+        }),
+      }}
+    >
+      {editing ? (
+        <InputBase
+          autoFocus
+          defaultValue={label}
+          onFocus={(e) => e.currentTarget.select()}
+          onBlur={(e) => onSave(e.currentTarget.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') onSave(e.currentTarget.value);
+            if (e.key === 'Escape') onCancelEdit();
+          }}
+          inputProps={{ maxLength: 200, 'aria-label': t('sidebar.renameChat') }}
+          sx={{
+            width: '100%',
+            px: 1,
+            py: '3px',
+            fontSize: 12,
+            color: colors.textStrong,
+            borderRadius: '8px',
+            boxShadow: `inset 0 0 0 1px ${alpha(colors.accent, 0.5)}`,
+          }}
+        />
+      ) : (
+        <Box
+          component={NavLink}
+          to={`/chat/${chat.id}`}
+          onClick={onNavigate}
+          onDoubleClick={(e: React.MouseEvent) => {
+            e.preventDefault();
+            onStartEdit();
+          }}
+          title={label}
+          aria-label={unread ? `${label} · ${t('briefing.new')}` : label}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 0.75,
+            pl: active ? '10px' : 1,
+            pr: 3.5,
+            py: '6px',
+            color: 'inherit',
+            textDecoration: 'none',
+            fontWeight: unread ? 600 : 500,
+            fontSize: 12,
+            lineHeight: '16px',
+            whiteSpace: 'nowrap',
+            outline: 'none',
+          }}
+        >
+          {chat.kind !== 'chat' && (
+            <BriefingIcon
+              kind={chat.kind}
+              color={unread ? colors.accentText : undefined}
+            />
+          )}
+          <Box
+            component="span"
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {label}
+          </Box>
+          {unread && <StatusDot color={colors.accent} size={6} glow />}
+        </Box>
+      )}
+      {!editing && (
+        <IconButton
+          className="chat-menu"
+          size="small"
+          aria-label={t('sidebar.chatMenu', { title: label })}
+          aria-haspopup="menu"
+          onClick={(e) => onOpenMenu(e.currentTarget)}
+          sx={{
+            position: 'absolute',
+            right: 2,
+            top: '50%',
+            transform: 'translateY(-50%)',
+            p: 0.25,
+            color: colors.textSecondary,
+            opacity: menuOpen || active ? 1 : 0,
+            transition: 'opacity 150ms',
+            // Touch screens have no hover.
+            '@media (hover: none)': { opacity: 1 },
+          }}
+        >
+          <MoreHorizIcon sx={{ fontSize: 16 }} />
+        </IconButton>
+      )}
     </Box>
   );
 }

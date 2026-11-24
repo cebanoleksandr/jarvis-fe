@@ -30,7 +30,11 @@
     "deleteChat": "Delete",
     "deleteChatTitle": "Delete this chat?",
     "deleteChatText": "“{{title}}” and all its messages will be deleted permanently.",
-    "chatActionFailed": "Couldn't update the chat. Please try again."
+    "chatActionFailed": "Couldn't update the chat. Please try again.",
+    "pinned": "Pinned",
+    "pinChat": "Pin",
+    "unpinChat": "Unpin",
+    "pinLimit": "You can pin up to 10 chats. Unpin one first."
   },
   "header": {
     "openNavigation": "Open navigation",

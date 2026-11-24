@@ -87,10 +87,17 @@ export interface Conversation {
   /** Renamed by the user: show `title` even for a briefing. */
   customTitle: boolean;
   kind: ConversationKind;
+  /** Pinned to the top of the sidebar since then; null when not pinned. */
+  pinnedAt: string | null;
   /** When the user opened it; null for a briefing nobody has seen yet. */
   readAt: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface ConversationUpdate {
+  title?: string;
+  pinned?: boolean;
 }
 
 export interface TextBlock {

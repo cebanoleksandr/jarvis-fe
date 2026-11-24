@@ -33,7 +33,11 @@
     "deleteChat": "Eliminar",
     "deleteChatTitle": "¿Eliminar este chat?",
     "deleteChatText": "«{{title}}» y todos sus mensajes se eliminarán para siempre.",
-    "chatActionFailed": "No se pudo actualizar el chat. Inténtalo de nuevo."
+    "chatActionFailed": "No se pudo actualizar el chat. Inténtalo de nuevo.",
+    "pinned": "Fijados",
+    "pinChat": "Fijar",
+    "unpinChat": "Desfijar",
+    "pinLimit": "Puedes fijar hasta 10 chats. Desfija uno primero."
   },
   "header": {
     "openNavigation": "Abrir navegación",

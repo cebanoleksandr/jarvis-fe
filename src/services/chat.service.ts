@@ -1,20 +1,28 @@
 import { api } from './api';
 import { streamAgent } from './sse';
-import type { AgentEvent, Conversation, Message } from './types';
+import type {
+  AgentEvent,
+  Conversation,
+  ConversationUpdate,
+  Message,
+} from './types';
 
 export const chatService = {
   async createConversation(): Promise<Conversation> {
     return (await api.post<Conversation>('/conversations')).data;
   },
 
-  /** Most recently updated first (up to 100). */
+  /** Pinned first, then most recently updated (up to 100). */
   async listConversations(): Promise<Conversation[]> {
     return (await api.get<Conversation[]>('/conversations')).data;
   },
 
-  async renameConversation(id: string, title: string): Promise<Conversation> {
-    return (await api.patch<Conversation>(`/conversations/${id}`, { title }))
-      .data;
+  /** Rename and/or pin; neither changes the conversation's activity time. */
+  async updateConversation(
+    id: string,
+    patch: ConversationUpdate,
+  ): Promise<Conversation> {
+    return (await api.patch<Conversation>(`/conversations/${id}`, patch)).data;
   },
 
   /** Marks a conversation as seen (keeps the first time it was read). */

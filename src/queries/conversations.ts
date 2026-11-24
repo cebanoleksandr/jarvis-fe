@@ -4,6 +4,7 @@ import {
   chatService,
   pendingActionsService,
   type Conversation,
+  type ConversationUpdate,
   type PendingAction,
 } from '../services';
 import { patchCache, queryClient, rollback } from './query-client';
@@ -21,15 +22,47 @@ export function useConversations() {
   });
 }
 
-export function useRenameConversation() {
+/** Same order as the backend: pinned (newest pin first), then by activity. */
+export function sortConversations(list: Conversation[]): Conversation[] {
+  const time = (s: string | null) => (s ? Date.parse(s) : 0);
+  return [...list].sort(
+    (a, b) =>
+      Number(!!b.pinnedAt) - Number(!!a.pinnedAt) ||
+      time(b.pinnedAt) - time(a.pinnedAt) ||
+      time(b.updatedAt) - time(a.updatedAt),
+  );
+}
+
+/** Rename and/or pin. Applied to the list at once, rolled back on error. */
+export function useUpdateConversation() {
   return useMutation({
-    mutationFn: ({ id, title }: { id: string; title: string }) =>
-      chatService.renameConversation(id, title),
-    onMutate: ({ id, title }) =>
+    mutationFn: ({ id, patch }: { id: string; patch: ConversationUpdate }) =>
+      chatService.updateConversation(id, patch),
+    onMutate: ({ id, patch }) =>
       patchCache<Conversation[]>(queryKeys.conversations, (old) =>
-        old.map((c) => (c.id === id ? { ...c, title, customTitle: true } : c)),
+        sortConversations(
+          old.map((c) => {
+            if (c.id !== id) return c;
+            const next = { ...c };
+            if (patch.title !== undefined)
+              Object.assign(next, { title: patch.title, customTitle: true });
+            if (patch.pinned !== undefined && patch.pinned !== !!c.pinnedAt)
+              next.pinnedAt = patch.pinned ? new Date().toISOString() : null;
+            return next;
+          }),
+        ),
       ),
     onError: (_err, _vars, snapshot) => rollback(snapshot),
+    onSuccess: (conversation) =>
+      queryClient.setQueryData<Conversation[]>(
+        queryKeys.conversations,
+        (old) =>
+          old
+            ? sortConversations(
+                old.map((c) => (c.id === conversation.id ? conversation : c)),
+              )
+            : old,
+      ),
   });
 }
 
