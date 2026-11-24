@@ -133,7 +133,15 @@
     "endDate": "Дата завершення",
     "endTime": "Час завершення",
     "allDay": "Увесь день",
-    "reminder": "Нагадування"
+    "reminder": "Нагадування",
+    "event": "Подія",
+    "task": "Задача",
+    "status": "Статус",
+    "noDue": "Без терміну"
+  },
+  "taskState": {
+    "open": "Відкрита",
+    "done": "Виконана"
   },
   "timeline": {
     "title": "{{day}} · {{from}} – {{to}}",
@@ -164,7 +172,12 @@
   },
   "toolTitle": {
     "create_event": "Створити подію в календарі",
-    "create_task": "Створити задачу"
+    "create_task": "Створити задачу",
+    "update_event": "Змінити подію в календарі",
+    "delete_event": "Видалити подію з календаря",
+    "update_task": "Змінити задачу",
+    "complete_task": "Виконати задачу",
+    "delete_task": "Видалити задачу"
   },
   "reminder": {
     "default": "Як у календарі",

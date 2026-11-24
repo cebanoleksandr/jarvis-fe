@@ -127,7 +127,15 @@
     "endDate": "End date",
     "endTime": "End time",
     "allDay": "All day",
-    "reminder": "Reminder"
+    "reminder": "Reminder",
+    "event": "Event",
+    "task": "Task",
+    "status": "Status",
+    "noDue": "No due date"
+  },
+  "taskState": {
+    "open": "Open",
+    "done": "Done"
   },
   "timeline": {
     "title": "{{day}} · {{from}} – {{to}}",
@@ -154,7 +162,12 @@
   },
   "toolTitle": {
     "create_event": "Create calendar event",
-    "create_task": "Create task"
+    "create_task": "Create task",
+    "update_event": "Change calendar event",
+    "delete_event": "Delete calendar event",
+    "update_task": "Change task",
+    "complete_task": "Complete task",
+    "delete_task": "Delete task"
   },
   "reminder": {
     "default": "Calendar default",

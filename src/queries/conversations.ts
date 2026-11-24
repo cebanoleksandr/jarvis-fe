@@ -9,6 +9,7 @@ import {
 } from '../services';
 import { patchCache, queryClient, rollback } from './query-client';
 import { queryKeys } from './keys';
+import { refreshGoogleData } from './google';
 
 /**
  * Most recently updated first. Refreshed every minute so briefings written
@@ -143,14 +144,16 @@ export function usePendingActions(conversationId: string | undefined) {
   });
 }
 
-/** Undo on a resolved card: deletes what the action created in Google. */
+/** Undo on a resolved card: reverts in Google what the action did. */
 export function useUndoAction(conversationId: string) {
   return useMutation({
     mutationFn: (actionId: string) => pendingActionsService.undo(actionId),
-    onSuccess: (action) =>
+    onSuccess: (action) => {
       queryClient.setQueryData<PendingAction[]>(
         queryKeys.pendingActions(conversationId),
         (old) => old?.map((a) => (a.id === action.id ? action : a)),
-      ),
+      );
+      refreshGoogleData();
+    },
   });
 }

@@ -7,6 +7,7 @@ import ButtonBase from '@mui/material/ButtonBase';
 import CircularProgress from '@mui/material/CircularProgress';
 import { alpha } from '@mui/material/styles';
 import CheckIcon from '@mui/icons-material/Check';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
 import NotesOutlinedIcon from '@mui/icons-material/NotesOutlined';
@@ -26,16 +27,31 @@ import { StatusDot } from '../ui/StatusDot';
 import { ActionEditPopup } from './ActionEditPopup';
 import { ActionTimeline } from './ActionTimeline';
 import {
+  type EventArgs,
   eventArgs,
+  eventBefore,
+  eventChange,
+  formatClock,
   formatDay,
   formatEventWhen,
   formatReminder,
   isAllDay,
   taskArgs,
+  taskBefore,
+  taskChange,
 } from './actionArgs';
 import { formatTime } from './format';
 
 const CYAN = palette.primary.base;
+
+const UNDOABLE_TOOLS = new Set([
+  'create_event',
+  'update_event',
+  'delete_event',
+  'create_task',
+  'update_task',
+  'delete_task',
+]);
 
 const mono = {
   fontFamily: fonts.mono,
@@ -57,6 +73,199 @@ interface Field {
 const icon = (Icon: typeof ShortTextIcon) => (
   <Icon sx={{ fontSize: 14, color: colors.accentText }} />
 );
+
+/** `old → new`, or just `new` when nothing to compare with or unchanged. */
+const change = (from: string | undefined, to: string) =>
+  from === undefined || from === to ? to : `${from} → ${to}`;
+
+/** Drops the undefined entries of a field list. */
+const present = (fields: (Field | false | undefined)[]) =>
+  fields.filter((f): f is Field => Boolean(f));
+
+/**
+ * update_* / delete_*: the item as the server loaded it from Google, and for
+ * updates what changes. Null when the tool is not one of these, or the data
+ * is incomplete (then the backend summary is shown instead).
+ */
+function describeChange(
+  action: PendingAction,
+  t: TFunction,
+  language: string,
+): { title: string; fields: Field[] } | null {
+  const when = (e: Parameters<typeof formatEventWhen>[0]) =>
+    formatEventWhen(e, language);
+  // Moved within one day: `Tue, Nov 24 · 09:30 – 10:00 → 11:00 – 11:30`.
+  const whenChange = (from: EventArgs, to: EventArgs) => {
+    const sameDay =
+      !isAllDay(from) &&
+      !isAllDay(to) &&
+      [from.start, from.end, to.end].every(
+        (s) => s.slice(0, 10) === to.start.slice(0, 10),
+      );
+    if (!sameDay) return change(when(from), when(to));
+    const clock = (a: EventArgs) =>
+      `${formatClock(a.start.slice(11, 16), language)} – ${formatClock(a.end.slice(11, 16), language)}`;
+    return `${formatDay(to.start.slice(0, 10), language)} · ${change(clock(from), clock(to))}`;
+  };
+  const day = (d: string | null | undefined) =>
+    d ? formatDay(d, language) : t('field.noDue');
+  const state = (s: 'needsAction' | 'completed') =>
+    t(s === 'completed' ? 'taskState.done' : 'taskState.open');
+
+  if (action.tool === 'delete_event') {
+    const e = eventBefore(action);
+    if (!e) return null;
+    return {
+      title: t('toolTitle.delete_event'),
+      fields: present([
+        {
+          key: 'title',
+          label: t('field.title'),
+          value: e.title,
+          icon: icon(ShortTextIcon),
+        },
+        {
+          key: 'when',
+          label: t('field.when'),
+          value: when(e),
+          icon: icon(EventOutlinedIcon),
+        },
+        e.location !== undefined && {
+          key: 'location',
+          label: t('field.location'),
+          value: e.location,
+          icon: icon(PlaceOutlinedIcon),
+        },
+      ]),
+    };
+  }
+
+  if (action.tool === 'update_event') {
+    const e = eventBefore(action);
+    const c = eventChange(action);
+    if (!e || !c) return null;
+    return {
+      title: t('toolTitle.update_event'),
+      fields: present([
+        {
+          key: 'event',
+          label: t('field.event'),
+          value: e.title,
+          icon: icon(EventOutlinedIcon),
+        },
+        c.title !== undefined && {
+          key: 'title',
+          label: t('field.title'),
+          value: change(e.title, c.title),
+          icon: icon(ShortTextIcon),
+          wide: true,
+        },
+        c.start !== undefined &&
+          c.end !== undefined && {
+            key: 'when',
+            label: t('field.when'),
+            value: whenChange(e, { title: '', start: c.start, end: c.end }),
+            icon: icon(ScheduleOutlinedIcon),
+            wide: true,
+          },
+        c.location !== undefined && {
+          key: 'location',
+          label: t('field.location'),
+          value: change(e.location ?? '—', c.location || '—'),
+          icon: icon(PlaceOutlinedIcon),
+          wide: true,
+        },
+        c.reminderMinutes !== undefined && {
+          key: 'reminder',
+          label: t('field.reminder'),
+          value: formatReminder(c.reminderMinutes, t),
+          icon: icon(NotificationsNoneOutlinedIcon),
+        },
+        c.description !== undefined && {
+          key: 'description',
+          label: t('field.description'),
+          value: c.description || '—',
+          icon: icon(NotesOutlinedIcon),
+          wide: true,
+        },
+      ]),
+    };
+  }
+
+  if (action.tool === 'delete_task') {
+    const k = taskBefore(action);
+    if (!k) return null;
+    return {
+      title: t('toolTitle.delete_task'),
+      fields: present([
+        {
+          key: 'title',
+          label: t('field.title'),
+          value: k.title,
+          icon: icon(ShortTextIcon),
+        },
+        k.due !== undefined && {
+          key: 'due',
+          label: t('field.due'),
+          value: day(k.due),
+          icon: icon(EventOutlinedIcon),
+        },
+      ]),
+    };
+  }
+
+  if (action.tool === 'update_task') {
+    const k = taskBefore(action);
+    const c = taskChange(action);
+    if (!k || !c) return null;
+    const onlyCompletes =
+      c.status === 'completed' &&
+      c.title === undefined &&
+      c.notes === undefined &&
+      c.due === undefined;
+    return {
+      title: t(
+        onlyCompletes ? 'toolTitle.complete_task' : 'toolTitle.update_task',
+      ),
+      fields: present([
+        {
+          key: 'task',
+          label: t('field.task'),
+          value: k.title,
+          icon: icon(ShortTextIcon),
+        },
+        c.title !== undefined && {
+          key: 'title',
+          label: t('field.title'),
+          value: change(k.title, c.title),
+          icon: icon(ShortTextIcon),
+          wide: true,
+        },
+        c.status !== undefined && {
+          key: 'status',
+          label: t('field.status'),
+          value: change(state(k.status), state(c.status)),
+          icon: icon(CheckCircleOutlineIcon),
+        },
+        c.due !== undefined && {
+          key: 'due',
+          label: t('field.due'),
+          value: change(day(k.due), day(c.due)),
+          icon: icon(EventOutlinedIcon),
+        },
+        c.notes !== undefined && {
+          key: 'notes',
+          label: t('field.notes'),
+          value: c.notes || '—',
+          icon: icon(NotesOutlinedIcon),
+          wide: true,
+        },
+      ]),
+    };
+  }
+
+  return null;
+}
 
 /**
  * Title and fields of the card. Known tools are shown from their arguments,
@@ -154,6 +363,9 @@ function describe(
       ],
     };
   }
+
+  const changed = describeChange(action, t, language);
+  if (changed) return changed;
 
   const details =
     action.summary?.details ??
@@ -476,10 +688,9 @@ function ResolvedAction({
           : action.status === 'undone'
             ? { color: colors.textMuted, label: t('action.undone') }
             : { color: colors.textMuted, label: t('action.cancelled') };
-  // The backend can revert what these tools created.
+  // The backend can revert what these tools did.
   const undoable =
-    action.status === 'executed' &&
-    (action.tool === 'create_event' || action.tool === 'create_task');
+    action.status === 'executed' && UNDOABLE_TOOLS.has(action.tool);
   const undoError =
     undo.error instanceof ApiError && undo.error.isGoogleReauthRequired
       ? t('action.reauth')
@@ -487,7 +698,7 @@ function ResolvedAction({
         ? t('action.undoFailed', { message: undo.error.message })
         : null;
 
-  // create_event / create_task return a link to the new item.
+  // create_* / update_* return a link to the item.
   const link =
     action.status === 'executed' &&
     action.result &&
@@ -595,7 +806,7 @@ function ResolvedAction({
                 '&:hover': { textDecoration: 'underline' },
               }}
             >
-              {action.tool === 'create_task'
+              {action.tool.endsWith('_task')
                 ? t('action.openInTasks')
                 : t('action.viewInCalendar')}
               <OpenInNewIcon sx={{ fontSize: 11 }} />

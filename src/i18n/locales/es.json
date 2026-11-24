@@ -130,7 +130,15 @@
     "endDate": "Fecha de fin",
     "endTime": "Hora de fin",
     "allDay": "Todo el día",
-    "reminder": "Recordatorio"
+    "reminder": "Recordatorio",
+    "event": "Evento",
+    "task": "Tarea",
+    "status": "Estado",
+    "noDue": "Sin fecha límite"
+  },
+  "taskState": {
+    "open": "Abierta",
+    "done": "Completada"
   },
   "timeline": {
     "title": "{{day}} · {{from}} – {{to}}",
@@ -159,7 +167,12 @@
   },
   "toolTitle": {
     "create_event": "Crear evento en el calendario",
-    "create_task": "Crear tarea"
+    "create_task": "Crear tarea",
+    "update_event": "Cambiar evento del calendario",
+    "delete_event": "Eliminar evento del calendario",
+    "update_task": "Cambiar tarea",
+    "complete_task": "Completar tarea",
+    "delete_task": "Eliminar tarea"
   },
   "reminder": {
     "default": "Predeterminado del calendario",

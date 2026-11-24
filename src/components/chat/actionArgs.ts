@@ -48,6 +48,98 @@ export function taskArgs(action: PendingAction): TaskArgs | null {
   return { title: title as string, due: str(due), notes: str(notes) };
 }
 
+/** update_event: only the fields that change; start and end come together. */
+export interface EventChange {
+  eventId: string;
+  title?: string;
+  start?: string;
+  end?: string;
+  location?: string;
+  description?: string;
+  reminderMinutes?: number;
+}
+
+/** update_task: `due: null` removes the due date. */
+export interface TaskChange {
+  taskId: string;
+  title?: string;
+  notes?: string;
+  due?: string | null;
+  status?: 'needsAction' | 'completed';
+}
+
+export interface TaskBefore extends TaskArgs {
+  status: 'needsAction' | 'completed';
+}
+
+export function eventChange(action: PendingAction): EventChange | null {
+  if (action.tool !== 'update_event' || !str(action.args.eventId)) return null;
+  const a = action.args;
+  return {
+    eventId: a.eventId as string,
+    title: str(a.title),
+    start: str(a.start),
+    end: str(a.end),
+    location: str(a.location),
+    description: str(a.description),
+    reminderMinutes:
+      typeof a.reminderMinutes === 'number' ? a.reminderMinutes : undefined,
+  };
+}
+
+export function taskChange(action: PendingAction): TaskChange | null {
+  if (action.tool !== 'update_task' || !str(action.args.taskId)) return null;
+  const a = action.args;
+  return {
+    taskId: a.taskId as string,
+    title: str(a.title),
+    notes: str(a.notes),
+    due: a.due === null ? null : str(a.due),
+    status:
+      a.status === 'completed' || a.status === 'needsAction'
+        ? a.status
+        : undefined,
+  };
+}
+
+/** `2026-11-24T09:30:00+02:00` -> `2026-11-24T09:30`; dates stay as they are. */
+const wall = (s: string) => (s.length > 10 ? s.slice(0, 16) : s);
+
+/**
+ * The event update_event / delete_event act on, as loaded by the server.
+ * Returned in the create_event shape: wall-clock times, inclusive all-day end.
+ */
+export function eventBefore(action: PendingAction): EventArgs | null {
+  const b = action.summary?.before as Record<string, unknown> | undefined;
+  if (!b || !str(b.title) || !str(b.start) || !str(b.end)) return null;
+  const allDay = b.allDay === true;
+  return {
+    title: b.title as string,
+    start: wall(b.start as string),
+    // Google's all-day end is the day after the last one.
+    end: allDay ? addDay(b.end as string, -1) : wall(b.end as string),
+    location: str(b.location),
+    description: str(b.description),
+  };
+}
+
+export function taskBefore(action: PendingAction): TaskBefore | null {
+  const b = action.summary?.before as Record<string, unknown> | undefined;
+  if (!b || !str(b.title)) return null;
+  return {
+    title: b.title as string,
+    due: str(b.due),
+    notes: str(b.notes),
+    status: b.status === 'completed' ? 'completed' : 'needsAction',
+  };
+}
+
+function addDay(date: string, days: number) {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
 export const isAllDay = (args: EventArgs) => args.start.length === 10;
 
 /** `HH:MM` -> minutes since midnight. */

@@ -9,6 +9,7 @@ import {
 } from '../services';
 import { queryClient } from './query-client';
 import { queryKeys } from './keys';
+import { refreshGoogleData } from './google';
 
 export interface StreamToolCall {
   id: string;
@@ -120,8 +121,11 @@ export function useChatStream(conversationId: string | undefined) {
               }));
               break;
             case 'action_required':
+              upsertPendingAction(convId, ev.data);
+              break;
             case 'action_resolved':
               upsertPendingAction(convId, ev.data);
+              if (ev.data.status === 'executed') refreshGoogleData();
               break;
             case 'done':
               update((s) => ({ ...s, stopReason: ev.data.stopReason }));

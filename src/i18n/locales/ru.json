@@ -133,7 +133,15 @@
     "endDate": "Дата окончания",
     "endTime": "Время окончания",
     "allDay": "Весь день",
-    "reminder": "Напоминание"
+    "reminder": "Напоминание",
+    "event": "Событие",
+    "task": "Задача",
+    "status": "Статус",
+    "noDue": "Без срока"
+  },
+  "taskState": {
+    "open": "Открыта",
+    "done": "Выполнена"
   },
   "timeline": {
     "title": "{{day}} · {{from}} – {{to}}",
@@ -164,7 +172,12 @@
   },
   "toolTitle": {
     "create_event": "Создать событие в календаре",
-    "create_task": "Создать задачу"
+    "create_task": "Создать задачу",
+    "update_event": "Изменить событие в календаре",
+    "delete_event": "Удалить событие из календаря",
+    "update_task": "Изменить задачу",
+    "complete_task": "Выполнить задачу",
+    "delete_task": "Удалить задачу"
   },
   "reminder": {
     "default": "Как в календаре",

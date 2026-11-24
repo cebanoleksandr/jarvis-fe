@@ -133,7 +133,15 @@
     "endDate": "Data zakończenia",
     "endTime": "Godzina zakończenia",
     "allDay": "Cały dzień",
-    "reminder": "Przypomnienie"
+    "reminder": "Przypomnienie",
+    "event": "Wydarzenie",
+    "task": "Zadanie",
+    "status": "Status",
+    "noDue": "Bez terminu"
+  },
+  "taskState": {
+    "open": "Otwarte",
+    "done": "Ukończone"
   },
   "timeline": {
     "title": "{{day}} · {{from}} – {{to}}",
@@ -164,7 +172,12 @@
   },
   "toolTitle": {
     "create_event": "Utwórz wydarzenie w kalendarzu",
-    "create_task": "Utwórz zadanie"
+    "create_task": "Utwórz zadanie",
+    "update_event": "Zmień wydarzenie w kalendarzu",
+    "delete_event": "Usuń wydarzenie z kalendarza",
+    "update_task": "Zmień zadanie",
+    "complete_task": "Ukończ zadanie",
+    "delete_task": "Usuń zadanie"
   },
   "reminder": {
     "default": "Domyślne kalendarza",

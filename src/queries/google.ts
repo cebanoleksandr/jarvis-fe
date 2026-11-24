@@ -55,3 +55,9 @@ export function useDisconnectGoogle() {
     },
   });
 }
+
+/** Events and tasks shown elsewhere (Today, sidebar) after the assistant changed them. */
+export function refreshGoogleData() {
+  void queryClient.invalidateQueries({ queryKey: queryKeys.calendar });
+  void queryClient.invalidateQueries({ queryKey: ['tasks'] });
+}

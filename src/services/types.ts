@@ -157,6 +157,11 @@ export type PendingActionStatus =
 export interface ActionSummary {
   title: string;
   details: Record<string, string>;
+  /**
+   * For update_* / delete_*: the item as the server loaded it from Google
+   * before asking (a CalendarEvent or GoogleTask), not as the model described it.
+   */
+  before?: unknown;
 }
 
 /** A mutating tool call waiting for (or already past) the user's decision. */
