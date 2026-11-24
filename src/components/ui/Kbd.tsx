@@ -20,6 +20,8 @@ export function Kbd({ children }: { children: ReactNode }) {
         lineHeight: '12px',
         letterSpacing: '0.6px',
         color: colors.textSecondary,
+        // Touch screens have no keyboard to press it on.
+        '@media (hover: none)': { display: 'none' },
       }}
     >
       {children}

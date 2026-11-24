@@ -394,7 +394,12 @@ function ProfileCard() {
 
   return (
     <Box
-      sx={{ borderTop: `1px solid ${colors.border}`, px: 2, pt: '17px', pb: 2 }}
+      sx={{
+        borderTop: `1px solid ${colors.border}`,
+        px: 2,
+        pt: '17px',
+        pb: 'calc(16px + env(safe-area-inset-bottom))',
+      }}
     >
       <Box
         sx={{

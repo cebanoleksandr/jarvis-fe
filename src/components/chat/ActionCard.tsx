@@ -352,6 +352,7 @@ export function ActionCard({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 1,
           pt: '5px',
           borderTop: `1px solid ${alpha(colors.outline, 0.2)}`,
@@ -363,7 +364,7 @@ export function ActionCard({
             disabled={busy || executing}
             sx={{
               gap: 1,
-              px: 3,
+              px: { xs: 2, sm: 3 },
               py: '10px',
               borderRadius: `${radius.md}px`,
               bgcolor: CYAN,
@@ -390,7 +391,7 @@ export function ActionCard({
               disabled={busy || executing}
               sx={{
                 gap: '6px',
-                px: '17px',
+                px: { xs: '13px', sm: '17px' },
                 py: '11px',
                 borderRadius: `${radius.md}px`,
                 bgcolor: colors.surfaceContainer,
@@ -416,8 +417,9 @@ export function ActionCard({
           disabled={busy || executing}
           sx={{
             gap: 0.5,
-            px: 2,
+            px: { xs: 1.5, sm: 2 },
             py: 1,
+            ml: 'auto',
             borderRadius: '8px',
             color: colors.textSecondary,
             fontWeight: 500,

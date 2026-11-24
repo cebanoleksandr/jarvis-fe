@@ -53,7 +53,7 @@ export function ChatComposer({
       sx={{
         position: 'relative',
         px: { xs: 2, sm: 3 },
-        pb: 2,
+        pb: 'calc(16px + env(safe-area-inset-bottom))',
         // Fade the messages out under the composer.
         '&::before': {
           content: '""',

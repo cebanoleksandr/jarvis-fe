@@ -198,6 +198,8 @@ export function ActionTimeline({ args }: { args: EventArgs }) {
                   sx={{
                     ...mono,
                     position: 'absolute',
+                    // Every other hour on phones, so labels don't collide.
+                    display: { xs: i % 2 ? 'none' : 'inline', sm: 'inline' },
                     left: pct(m),
                     transform:
                       i === 0

@@ -299,10 +299,18 @@ function MemoryForm({
         )}
       </Box>
 
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, pt: 2 }}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: 1,
+          pt: 2,
+        }}
+      >
         <Box
           sx={{
-            flex: 1,
+            flex: { xs: '1 1 100%', sm: 1 },
             fontFamily: fonts.mono,
             fontSize: 10,
             color: colors.textMuted,
@@ -310,7 +318,12 @@ function MemoryForm({
         >
           {t('memory.form.footer')}
         </Box>
-        <Button variant="outlined" onClick={onClose} disabled={saving}>
+        <Button
+          variant="outlined"
+          onClick={onClose}
+          disabled={saving}
+          sx={{ ml: 'auto' }}
+        >
           {t('edit.cancel')}
         </Button>
         <Button

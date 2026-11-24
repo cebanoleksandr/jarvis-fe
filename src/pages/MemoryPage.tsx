@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
@@ -43,6 +44,24 @@ export default function MemoryPage() {
       }),
     }),
   };
+
+  // On phones the tab strip scrolls sideways: keep the open tab in view,
+  // also after the count badges load and widen the tabs before it.
+  const tablist = useRef<HTMLDivElement>(null);
+  const badgesReady = Boolean(memories) && Boolean(connection);
+  useEffect(() => {
+    const list = tablist.current;
+    const el = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!list || !el) return;
+    const box = list.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (r.left < box.left || r.right > box.right)
+      list.scrollBy({
+        left:
+          r.left < box.left ? r.left - box.left - 16 : r.right - box.right + 16,
+        behavior: 'smooth',
+      });
+  }, [tab, badgesReady]);
 
   const select = (next: Tab) =>
     setParams(
@@ -116,6 +135,7 @@ export default function MemoryPage() {
             </Box>
 
             <Box
+              ref={tablist}
               role="tablist"
               aria-label={t('pageTitle.memory')}
               sx={{

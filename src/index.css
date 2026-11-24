@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+/*
+ * iOS Safari zooms into any focused field whose text is under 16px and does
+ * not zoom back out. Only iOS gets the bump; other platforms keep the design.
+ */
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+}
