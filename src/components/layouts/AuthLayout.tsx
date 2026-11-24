@@ -10,7 +10,7 @@ import { useCurrentUser } from '../../queries';
 import { colors, fonts, palette } from '../../theme';
 import { LanguageSwitcher } from '../business/LanguageSwitcher';
 import { SystemStatus } from '../business/SystemStatus';
-import { StatusDot } from '../ui/StatusDot';
+import { AppLogo } from '../ui/AppLogo';
 import { FullScreenLoader } from './MainLayout';
 
 const CYAN = palette.primary.base;
@@ -66,8 +66,8 @@ export default function AuthLayout() {
       >
         <Box sx={innerSx}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-            <Box sx={{ mr: 0.5, display: 'flex' }}>
-              <StatusDot color={colors.accentText} size={8} glow />
+            <Box sx={{ mr: 0.75, display: 'flex' }}>
+              <AppLogo size={28} />
             </Box>
             <Box
               component="span"
@@ -138,6 +138,7 @@ export default function AuthLayout() {
       >
         <Box sx={innerSx}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <AppLogo size={16} />
             <Box
               component="span"
               sx={{

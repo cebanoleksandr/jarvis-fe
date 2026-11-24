@@ -28,6 +28,7 @@ import {
   useMemories,
 } from '../../queries';
 import { colors, fonts, palette } from '../../theme';
+import { AppLogo } from '../ui/AppLogo';
 import { Kbd } from '../ui/Kbd';
 import { UserAvatar } from '../ui/UserAvatar';
 import LogoutPopup from '../popups/LogoutPopup';
@@ -160,6 +161,9 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           <Box
             component="span"
             sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.25,
               fontWeight: 600,
               fontSize: 18,
               lineHeight: '26px',
@@ -167,27 +171,8 @@ export function Sidebar({ onNavigate }: SidebarProps) {
               color: colors.text,
             }}
           >
+            <AppLogo size={28} />
             {APP_NAME}
-          </Box>
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              px: '9px',
-              py: '3px',
-              borderRadius: 9999,
-              bgcolor: alpha(CYAN, 0.1),
-              border: `1px solid ${alpha(CYAN, 0.2)}`,
-            }}
-          >
-            <StatusDot color={CYAN} glow />
-            <Box
-              component="span"
-              sx={{ ...monoLabel, color: colors.accentText }}
-            >
-              {`${APP_VERSION} // ACTIVE`}
-            </Box>
           </Box>
         </Box>
 
@@ -225,7 +210,6 @@ export function Sidebar({ onNavigate }: SidebarProps) {
               {t('sidebar.newChat')}
             </Box>
           </Box>
-          <Kbd>{isMac ? '⌘K' : 'Ctrl K'}</Kbd>
         </ButtonBase>
 
         {/* Primary navigation */}
