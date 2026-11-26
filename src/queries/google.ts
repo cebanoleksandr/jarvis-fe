@@ -60,4 +60,5 @@ export function useDisconnectGoogle() {
 export function refreshGoogleData() {
   void queryClient.invalidateQueries({ queryKey: queryKeys.calendar });
   void queryClient.invalidateQueries({ queryKey: ['tasks'] });
+  void queryClient.invalidateQueries({ queryKey: ['trello', 'due'] });
 }

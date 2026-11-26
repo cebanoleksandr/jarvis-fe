@@ -13,7 +13,11 @@ import { NotificationsTab } from '../components/memory/NotificationsTab';
 import { PrivacyTab } from '../components/memory/PrivacyTab';
 import { ProfileTab } from '../components/memory/ProfileTab';
 import { fade, smooth } from '../components/ui/motion';
-import { useGoogleConnection, useMemories } from '../queries';
+import {
+  useGoogleConnection,
+  useMemories,
+  useTrelloConnection,
+} from '../queries';
 import { colors, fonts, radius } from '../theme';
 
 const TABS = [
@@ -33,6 +37,7 @@ export default function MemoryPage() {
   const tab: Tab = TABS.includes(raw as Tab) ? (raw as Tab) : 'memory';
   const { data: memories } = useMemories();
   const { data: connection } = useGoogleConnection();
+  const { data: trello } = useTrelloConnection();
 
   const badge: Partial<Record<Tab, string>> = {
     ...(memories && { memory: String(memories.length) }),
@@ -40,7 +45,8 @@ export default function MemoryPage() {
       connections: t('connections.active', {
         count:
           Number(connection.services.calendar) +
-          Number(connection.services.tasks),
+          Number(connection.services.tasks) +
+          Number(!!trello?.connected),
       }),
     }),
   };

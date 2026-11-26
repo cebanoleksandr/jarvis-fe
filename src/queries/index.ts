@@ -38,3 +38,10 @@ export {
   useDisconnectGoogle,
 } from './google';
 export { useExportAccount, useDeleteAccount } from './account';
+export {
+  useConnectTrello,
+  useDisconnectTrello,
+  useStartTrello,
+  useTrelloConnection,
+  useTrelloDueCards,
+} from './trello';

@@ -119,7 +119,8 @@
     "undo": "Отменить действие",
     "undone": "Отменено",
     "undoFailed": "Не удалось отменить: {{message}}",
-    "reauth": "Войдите через Google ещё раз, чтобы продолжить."
+    "reauth": "Войдите через Google ещё раз, чтобы продолжить.",
+    "openInTrello": "Открыть в Trello"
   },
   "field": {
     "title": "Название",
@@ -137,7 +138,10 @@
     "event": "Событие",
     "task": "Задача",
     "status": "Статус",
-    "noDue": "Без срока"
+    "noDue": "Без срока",
+    "card": "Карточка",
+    "list": "Список",
+    "comment": "Комментарий"
   },
   "taskState": {
     "open": "Открыта",
@@ -177,7 +181,12 @@
     "delete_event": "Удалить событие из календаря",
     "update_task": "Изменить задачу",
     "complete_task": "Выполнить задачу",
-    "delete_task": "Удалить задачу"
+    "delete_task": "Удалить задачу",
+    "create_trello_card": "Создать карточку в Trello",
+    "update_trello_card": "Изменить карточку в Trello",
+    "complete_trello_card": "Выполнить карточку в Trello",
+    "archive_trello_card": "Архивировать карточку в Trello",
+    "comment_trello_card": "Комментарий к карточке в Trello"
   },
   "reminder": {
     "default": "Как в календаре",
@@ -588,5 +597,21 @@
     "matches_few": "{{count}} совпадения",
     "matches_many": "{{count}} совпадений",
     "matches_other": "{{count}} совпадения"
+  },
+  "trello": {
+    "connecting": "Подключаем Trello…",
+    "connected": "Trello подключён",
+    "denied": "Доступ на trello.com не был выдан.",
+    "connectFailed": "Не удалось подключить Trello. Попробуйте ещё раз.",
+    "notConnected": "Trello не подключён",
+    "backToConnections": "К подключениям",
+    "unavailable": "Не настроено на сервере (TRELLO_API_KEY)",
+    "notSetUp": "Не настроено",
+    "on": "@{{username}} · чтение и изменение карточек",
+    "confirmTitle": "Отключить Trello?",
+    "confirmText": "Ассистент больше не будет видеть и менять ваши доски. Токен доступа будет отозван в Trello.",
+    "reauth": "Подключите Trello заново, чтобы продолжить.",
+    "connect": "Подключить",
+    "disconnect": "Отключить"
   }
 }

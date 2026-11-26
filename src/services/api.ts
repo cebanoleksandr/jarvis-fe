@@ -39,6 +39,11 @@ export class ApiError extends Error {
   get isGoogleReauthRequired(): boolean {
     return this.code === 'google_reauth_required';
   }
+
+  /** Trello is not connected or its token was revoked: connect it again. */
+  get isTrelloReauthRequired(): boolean {
+    return this.code === 'trello_reauth_required';
+  }
 }
 
 /** Builds an ApiError from a NestJS error body (`{ message, errors?, code? }`). */

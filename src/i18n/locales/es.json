@@ -116,7 +116,8 @@
     "undo": "Deshacer",
     "undone": "Deshecho",
     "undoFailed": "No se pudo deshacer: {{message}}",
-    "reauth": "Vuelve a iniciar sesión con Google para continuar."
+    "reauth": "Vuelve a iniciar sesión con Google para continuar.",
+    "openInTrello": "Abrir en Trello"
   },
   "field": {
     "title": "Título",
@@ -134,7 +135,10 @@
     "event": "Evento",
     "task": "Tarea",
     "status": "Estado",
-    "noDue": "Sin fecha límite"
+    "noDue": "Sin fecha límite",
+    "card": "Tarjeta",
+    "list": "Lista",
+    "comment": "Comentario"
   },
   "taskState": {
     "open": "Abierta",
@@ -172,7 +176,12 @@
     "delete_event": "Eliminar evento del calendario",
     "update_task": "Cambiar tarea",
     "complete_task": "Completar tarea",
-    "delete_task": "Eliminar tarea"
+    "delete_task": "Eliminar tarea",
+    "create_trello_card": "Crear tarjeta en Trello",
+    "update_trello_card": "Cambiar tarjeta de Trello",
+    "complete_trello_card": "Completar tarjeta de Trello",
+    "archive_trello_card": "Archivar tarjeta de Trello",
+    "comment_trello_card": "Comentar tarjeta de Trello"
   },
   "reminder": {
     "default": "Predeterminado del calendario",
@@ -567,5 +576,21 @@
     "matches_one": "{{count}} coincidencia",
     "matches_many": "{{count}} coincidencias",
     "matches_other": "{{count}} coincidencias"
+  },
+  "trello": {
+    "connecting": "Conectando Trello…",
+    "connected": "Trello conectado",
+    "denied": "No se concedió el acceso en trello.com.",
+    "connectFailed": "No se pudo conectar Trello. Inténtalo de nuevo.",
+    "notConnected": "Trello no está conectado",
+    "backToConnections": "Volver a conexiones",
+    "unavailable": "No configurado en el servidor (TRELLO_API_KEY)",
+    "notSetUp": "No configurado",
+    "on": "@{{username}} · leer y cambiar tarjetas",
+    "confirmTitle": "¿Desconectar Trello?",
+    "confirmText": "El asistente ya no verá ni cambiará tus tableros. El token de acceso se revoca en Trello.",
+    "reauth": "Vuelve a conectar Trello para continuar.",
+    "connect": "Conectar",
+    "disconnect": "Desconectar"
   }
 }

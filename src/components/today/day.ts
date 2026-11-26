@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import type { TFunction } from 'i18next';
 
-import type { CalendarEvent, Goal, GoogleTask } from '../../services';
+import type {
+  CalendarEvent,
+  Goal,
+  GoogleTask,
+  TrelloCard,
+} from '../../services';
 import { dayKey } from '../chat/format';
 
 /** Planning window used for free slots when the calendar is empty around it. */
@@ -163,7 +168,7 @@ export function planDay(
   };
 }
 
-export type PrioritySource = 'google' | 'goal';
+export type PrioritySource = 'google' | 'goal' | 'trello';
 
 export interface Priority {
   id: string;
@@ -175,6 +180,8 @@ export interface Priority {
   overdue: boolean;
   /** Top-level goal a goal task belongs to. */
   goalTitle?: string;
+  /** Trello: `Board / List`. */
+  place?: string;
   link?: string;
 }
 
@@ -187,8 +194,25 @@ export function collectPriorities(
   goals: Goal[],
   today: string,
   timeZone?: string,
+  /** Open Trello cards due today or earlier (the server filters them). */
+  trelloCards: TrelloCard[] = [],
 ): { list: Priority[]; undated: number } {
   const list: Priority[] = [];
+
+  for (const c of trelloCards) {
+    const due = c.due?.slice(0, 10);
+    if (!due || due > today || c.dueComplete) continue;
+    list.push({
+      id: `trello-${c.id}`,
+      source: 'trello',
+      title: c.name,
+      due,
+      done: false,
+      overdue: due < today,
+      place: `${c.board.name} / ${c.list.name}`,
+      link: c.link,
+    });
+  }
 
   for (const t of tasks) {
     const done = t.status === 'completed';

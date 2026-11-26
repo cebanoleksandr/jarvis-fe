@@ -10,8 +10,15 @@ import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
+import ViewKanbanOutlinedIcon from '@mui/icons-material/ViewKanbanOutlined';
 
-import { useDisconnectGoogle, useGoogleConnection } from '../../queries';
+import {
+  useDisconnectGoogle,
+  useDisconnectTrello,
+  useGoogleConnection,
+  useStartTrello,
+  useTrelloConnection,
+} from '../../queries';
 import { authService } from '../../services';
 import { setAlertAC } from '../../store/alertSlice';
 import { useAppDispatch } from '../../store/hooks';
@@ -21,8 +28,8 @@ import { StatusDot } from '../ui/StatusDot';
 import { card, sectionTitle } from './styles';
 
 /**
- * Google services the assistant can use. Calendar and Tasks share one
- * Google grant, so disconnecting revokes both.
+ * Services the assistant can use. Calendar and Tasks share one Google grant,
+ * so disconnecting revokes both; Trello is connected separately.
  */
 export function ConnectionsCard({ compact = false }: { compact?: boolean }) {
   const { t, i18n } = useTranslation();
@@ -31,9 +38,12 @@ export function ConnectionsCard({ compact = false }: { compact?: boolean }) {
   const disconnect = useDisconnectGoogle();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
+  const trello = useTrelloConnection();
   const data = connection.data;
   const active = data
-    ? Number(data.services.calendar) + Number(data.services.tasks)
+    ? Number(data.services.calendar) +
+      Number(data.services.tasks) +
+      Number(!!trello.data?.connected)
     : 0;
   const since =
     data?.connectedAt &&
@@ -107,6 +117,7 @@ export function ConnectionsCard({ compact = false }: { compact?: boolean }) {
               data?.services.tasks ? 'connections.tasksOn' : 'connections.off',
             )}
           />
+          <TrelloRow />
           <ServiceRow
             icon={<EmailOutlinedIcon fontSize="small" />}
             name="Gmail"
@@ -194,18 +205,115 @@ export function ConnectionsCard({ compact = false }: { compact?: boolean }) {
   );
 }
 
+/** Trello has its own grant: connect and disconnect right in the row. */
+function TrelloRow() {
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
+  const { data } = useTrelloConnection();
+  const start = useStartTrello();
+  const disconnect = useDisconnectTrello();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  if (!data) return null;
+
+  if (!data.available)
+    return (
+      <ServiceRow
+        icon={<ViewKanbanOutlinedIcon fontSize="small" />}
+        name="Trello"
+        soon
+        tag={t('trello.notSetUp')}
+        detail={t('trello.unavailable')}
+      />
+    );
+
+  return (
+    <>
+      <ServiceRow
+        icon={<ViewKanbanOutlinedIcon fontSize="small" />}
+        name="Trello"
+        on={data.connected}
+        detail={
+          data.connected
+            ? t('trello.on', { username: data.username })
+            : t('connections.off')
+        }
+        action={
+          data.connected ? (
+            <Button
+              size="small"
+              color="error"
+              variant="text"
+              onClick={() => setConfirmOpen(true)}
+            >
+              {t('trello.disconnect')}
+            </Button>
+          ) : (
+            <Button
+              size="small"
+              variant="outlined"
+              disabled={start.isPending}
+              onClick={() =>
+                start.mutate(undefined, {
+                  onError: () =>
+                    dispatch(
+                      setAlertAC({
+                        text: 'trello.connectFailed',
+                        mode: 'error',
+                      }),
+                    ),
+                })
+              }
+            >
+              {t('trello.connect')}
+            </Button>
+          )
+        }
+      />
+      <ConfirmPopup
+        isVisible={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        onConfirm={() =>
+          disconnect.mutate(undefined, {
+            onSuccess: () => setConfirmOpen(false),
+            onError: () => {
+              setConfirmOpen(false);
+              dispatch(
+                setAlertAC({
+                  text: 'connections.disconnectFailed',
+                  mode: 'error',
+                }),
+              );
+            },
+          })
+        }
+        pending={disconnect.isPending}
+        title={t('trello.confirmTitle')}
+        text={t('trello.confirmText')}
+        confirmLabel={t('trello.disconnect')}
+        danger
+      />
+    </>
+  );
+}
+
 function ServiceRow({
   icon,
   name,
   detail,
   on = false,
   soon = false,
+  action,
+  tag,
 }: {
   icon: ReactNode;
   name: string;
   detail: string;
   on?: boolean;
   soon?: boolean;
+  /** A button at the end of the row. */
+  action?: ReactNode;
+  /** Label of the muted chip on rows that cannot be used yet. */
+  tag?: string;
 }) {
   const { t } = useTranslation();
   return (
@@ -271,9 +379,10 @@ function ServiceRow({
             whiteSpace: 'nowrap',
           }}
         >
-          {t('connections.soon')}
+          {tag ?? t('connections.soon')}
         </Box>
       )}
+      {action}
     </Box>
   );
 }

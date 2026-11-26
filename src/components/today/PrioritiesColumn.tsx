@@ -15,6 +15,7 @@ import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
+import ViewKanbanOutlinedIcon from '@mui/icons-material/ViewKanbanOutlined';
 
 import { colors, fonts, radius } from '../../theme';
 import { expand } from '../ui/motion';
@@ -32,7 +33,7 @@ interface PrioritiesColumnProps {
   busy?: boolean;
 }
 
-/** What is due today, from Google Tasks and from the user's goals. */
+/** What is due today, from Google Tasks, Trello and the user's goals. */
 export function PrioritiesColumn({
   items,
   undated,
@@ -202,7 +203,8 @@ function PriorityCard({
           sx={{ p: 0.5, alignSelf: 'flex-start' }}
         />
       ) : (
-        // Google Tasks are read-only here: show the state, edit in Google.
+        // Google Tasks and Trello cards are read-only here: change them in
+        // their app or through the assistant.
         <Box
           sx={{ p: 0.5, display: 'flex', alignSelf: 'flex-start' }}
           aria-hidden
@@ -234,6 +236,11 @@ function PriorityCard({
               <>
                 <FlagOutlinedIcon sx={{ fontSize: 11 }} />
                 {item.goalTitle}
+              </>
+            ) : item.source === 'trello' ? (
+              <>
+                <ViewKanbanOutlinedIcon sx={{ fontSize: 11 }} />
+                {item.place}
               </>
             ) : (
               t('today.googleTasks')
@@ -285,7 +292,9 @@ function PriorityCard({
                 startIcon={<OpenInNewIcon sx={{ fontSize: 14 }} />}
                 sx={{ color: colors.textSecondary }}
               >
-                {t('action.openInTasks')}
+                {item.source === 'trello'
+                  ? t('action.openInTrello')
+                  : t('action.openInTasks')}
               </Button>
             )}
           </Box>

@@ -41,6 +41,7 @@ import {
   taskChange,
 } from './actionArgs';
 import { formatTime } from './format';
+import { describeTrelloAction, TRELLO_MUTATING_TOOLS } from './trelloActions';
 
 const CYAN = palette.primary.base;
 
@@ -51,6 +52,7 @@ const UNDOABLE_TOOLS = new Set([
   'create_task',
   'update_task',
   'delete_task',
+  ...TRELLO_MUTATING_TOOLS,
 ]);
 
 const mono = {
@@ -364,7 +366,9 @@ function describe(
     };
   }
 
-  const changed = describeChange(action, t, language);
+  const changed =
+    describeChange(action, t, language) ??
+    describeTrelloAction(action, t, language);
   if (changed) return changed;
 
   const details =
@@ -694,9 +698,11 @@ function ResolvedAction({
   const undoError =
     undo.error instanceof ApiError && undo.error.isGoogleReauthRequired
       ? t('action.reauth')
-      : undo.error
-        ? t('action.undoFailed', { message: undo.error.message })
-        : null;
+      : undo.error instanceof ApiError && undo.error.isTrelloReauthRequired
+        ? t('trello.reauth')
+        : undo.error
+          ? t('action.undoFailed', { message: undo.error.message })
+          : null;
 
   // create_* / update_* return a link to the item.
   const link =
@@ -806,9 +812,11 @@ function ResolvedAction({
                 '&:hover': { textDecoration: 'underline' },
               }}
             >
-              {action.tool.endsWith('_task')
-                ? t('action.openInTasks')
-                : t('action.viewInCalendar')}
+              {action.tool.includes('trello')
+                ? t('action.openInTrello')
+                : action.tool.endsWith('_task')
+                  ? t('action.openInTasks')
+                  : t('action.viewInCalendar')}
               <OpenInNewIcon sx={{ fontSize: 11 }} />
             </Box>
           )}

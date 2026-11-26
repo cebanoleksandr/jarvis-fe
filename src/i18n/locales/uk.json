@@ -119,7 +119,8 @@
     "undo": "Скасувати дію",
     "undone": "Скасовано",
     "undoFailed": "Не вдалося скасувати: {{message}}",
-    "reauth": "Увійдіть через Google ще раз, щоб продовжити."
+    "reauth": "Увійдіть через Google ще раз, щоб продовжити.",
+    "openInTrello": "Відкрити в Trello"
   },
   "field": {
     "title": "Назва",
@@ -137,7 +138,10 @@
     "event": "Подія",
     "task": "Задача",
     "status": "Статус",
-    "noDue": "Без терміну"
+    "noDue": "Без терміну",
+    "card": "Картка",
+    "list": "Список",
+    "comment": "Коментар"
   },
   "taskState": {
     "open": "Відкрита",
@@ -177,7 +181,12 @@
     "delete_event": "Видалити подію з календаря",
     "update_task": "Змінити задачу",
     "complete_task": "Виконати задачу",
-    "delete_task": "Видалити задачу"
+    "delete_task": "Видалити задачу",
+    "create_trello_card": "Створити картку в Trello",
+    "update_trello_card": "Змінити картку в Trello",
+    "complete_trello_card": "Виконати картку в Trello",
+    "archive_trello_card": "Архівувати картку в Trello",
+    "comment_trello_card": "Коментар до картки в Trello"
   },
   "reminder": {
     "default": "Як у календарі",
@@ -588,5 +597,21 @@
     "matches_few": "{{count}} збіги",
     "matches_many": "{{count}} збігів",
     "matches_other": "{{count}} збігу"
+  },
+  "trello": {
+    "connecting": "Підключаємо Trello…",
+    "connected": "Trello підключено",
+    "denied": "Доступ на trello.com не було надано.",
+    "connectFailed": "Не вдалося підключити Trello. Спробуйте ще раз.",
+    "notConnected": "Trello не підключено",
+    "backToConnections": "До підключень",
+    "unavailable": "Не налаштовано на сервері (TRELLO_API_KEY)",
+    "notSetUp": "Не налаштовано",
+    "on": "@{{username}} · читання та зміна карток",
+    "confirmTitle": "Відключити Trello?",
+    "confirmText": "Асистент більше не бачитиме й не змінюватиме ваші дошки. Токен доступу буде відкликано в Trello.",
+    "reauth": "Підключіть Trello знову, щоб продовжити.",
+    "connect": "Підключити",
+    "disconnect": "Відключити"
   }
 }

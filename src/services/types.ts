@@ -287,3 +287,30 @@ export interface Health {
   status: 'ok' | 'error';
   db: 'up' | 'down';
 }
+
+/** Trello link of the user; `available` is false when the server has no Trello key. */
+export interface TrelloConnection {
+  available: boolean;
+  connected: boolean;
+  username: string | null;
+  fullName: string | null;
+  connectedAt: string | null;
+}
+
+export interface TrelloCard {
+  id: string;
+  name: string;
+  description?: string;
+  /** Local wall-clock time in the user's zone, `YYYY-MM-DDTHH:MM`. */
+  due?: string;
+  dueComplete: boolean;
+  board: { id: string; name: string };
+  list: { id: string; name: string };
+  labels: string[];
+  link?: string;
+}
+
+export interface TrelloCardsResponse {
+  cards: TrelloCard[];
+  truncated: boolean;
+}

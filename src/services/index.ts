@@ -10,6 +10,7 @@ export { memoriesService } from './memories.service';
 export { notificationsService } from './notifications.service';
 export { pendingActionsService } from './pending-actions.service';
 export { profileService } from './profile.service';
+export { trelloService } from './trello.service';
 export {
   BRIEFING_KINDS,
   GOAL_STATUSES,

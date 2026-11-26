@@ -119,7 +119,8 @@
     "undo": "Cofnij",
     "undone": "Cofnięto",
     "undoFailed": "Nie udało się cofnąć: {{message}}",
-    "reauth": "Zaloguj się ponownie przez Google, aby kontynuować."
+    "reauth": "Zaloguj się ponownie przez Google, aby kontynuować.",
+    "openInTrello": "Otwórz w Trello"
   },
   "field": {
     "title": "Tytuł",
@@ -137,7 +138,10 @@
     "event": "Wydarzenie",
     "task": "Zadanie",
     "status": "Status",
-    "noDue": "Bez terminu"
+    "noDue": "Bez terminu",
+    "card": "Karta",
+    "list": "Lista",
+    "comment": "Komentarz"
   },
   "taskState": {
     "open": "Otwarte",
@@ -177,7 +181,12 @@
     "delete_event": "Usuń wydarzenie z kalendarza",
     "update_task": "Zmień zadanie",
     "complete_task": "Ukończ zadanie",
-    "delete_task": "Usuń zadanie"
+    "delete_task": "Usuń zadanie",
+    "create_trello_card": "Utwórz kartę w Trello",
+    "update_trello_card": "Zmień kartę w Trello",
+    "complete_trello_card": "Ukończ kartę w Trello",
+    "archive_trello_card": "Zarchiwizuj kartę w Trello",
+    "comment_trello_card": "Komentarz do karty w Trello"
   },
   "reminder": {
     "default": "Domyślne kalendarza",
@@ -588,5 +597,21 @@
     "matches_few": "{{count}} wyniki",
     "matches_many": "{{count}} wyników",
     "matches_other": "{{count}} wyniku"
+  },
+  "trello": {
+    "connecting": "Łączenie z Trello…",
+    "connected": "Trello połączone",
+    "denied": "Nie udzielono dostępu na trello.com.",
+    "connectFailed": "Nie udało się połączyć Trello. Spróbuj ponownie.",
+    "notConnected": "Trello nie jest połączone",
+    "backToConnections": "Wróć do połączeń",
+    "unavailable": "Nieskonfigurowane na serwerze (TRELLO_API_KEY)",
+    "notSetUp": "Nieskonfigurowane",
+    "on": "@{{username}} · odczyt i zmiana kart",
+    "confirmTitle": "Odłączyć Trello?",
+    "confirmText": "Asystent nie będzie już widział ani zmieniał Twoich tablic. Token dostępu zostanie unieważniony w Trello.",
+    "reauth": "Połącz Trello ponownie, aby kontynuować.",
+    "connect": "Połącz",
+    "disconnect": "Odłącz"
   }
 }

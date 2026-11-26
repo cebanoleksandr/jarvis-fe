@@ -3,6 +3,9 @@ export const queryKeys = {
   me: ['auth', 'me'] as const,
   profile: ['profile'] as const,
   conversations: ['conversations'] as const,
+  trello: ['trello'] as const,
+  trelloConnection: ['trello', 'connection'] as const,
+  trelloDue: (days: number) => ['trello', 'due', days] as const,
   chatSearch: (q: string) => ['conversations', 'search', q] as const,
   messages: (conversationId: string) =>
     ['conversations', conversationId, 'messages'] as const,

@@ -113,7 +113,8 @@
     "undo": "Undo",
     "undone": "Undone",
     "undoFailed": "Couldn't undo: {{message}}",
-    "reauth": "Sign in with Google again to continue."
+    "reauth": "Sign in with Google again to continue.",
+    "openInTrello": "Open in Trello"
   },
   "field": {
     "title": "Title",
@@ -131,7 +132,10 @@
     "event": "Event",
     "task": "Task",
     "status": "Status",
-    "noDue": "No due date"
+    "noDue": "No due date",
+    "card": "Card",
+    "list": "List",
+    "comment": "Comment"
   },
   "taskState": {
     "open": "Open",
@@ -167,7 +171,12 @@
     "delete_event": "Delete calendar event",
     "update_task": "Change task",
     "complete_task": "Complete task",
-    "delete_task": "Delete task"
+    "delete_task": "Delete task",
+    "create_trello_card": "Create Trello card",
+    "update_trello_card": "Change Trello card",
+    "complete_trello_card": "Complete Trello card",
+    "archive_trello_card": "Archive Trello card",
+    "comment_trello_card": "Comment on Trello card"
   },
   "reminder": {
     "default": "Calendar default",
@@ -546,5 +555,21 @@
     "shortcut": "Search chats (/)",
     "matches_one": "{{count}} match",
     "matches_other": "{{count}} matches"
+  },
+  "trello": {
+    "connecting": "Connecting Trello…",
+    "connected": "Trello connected",
+    "denied": "Access was not granted on trello.com.",
+    "connectFailed": "Couldn't connect Trello. Try again.",
+    "notConnected": "Trello is not connected",
+    "backToConnections": "Back to connections",
+    "unavailable": "Not set up on this server (TRELLO_API_KEY)",
+    "notSetUp": "Not set up",
+    "on": "@{{username}} · read & change cards",
+    "confirmTitle": "Disconnect Trello?",
+    "confirmText": "The assistant will no longer see or change your boards. The access token is revoked at Trello.",
+    "reauth": "Connect Trello again to continue.",
+    "connect": "Connect",
+    "disconnect": "Disconnect"
   }
 }

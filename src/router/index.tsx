@@ -13,6 +13,7 @@ import LoginPage from '../pages/LoginPage';
 import MemoryPage from '../pages/MemoryPage';
 import NotFoundPage from '../pages/NotFoundPage';
 import TodayPage from '../pages/TodayPage';
+import TrelloCallbackPage from '../pages/TrelloCallbackPage';
 
 // Auth guards live in the layouts (via useCurrentUser), so a 401 at any
 // moment sends the user to /login, not only on navigation.
@@ -45,6 +46,12 @@ export const routes: RouteObject[] = [
       {
         path: 'memory',
         Component: MemoryPage,
+        handle: { title: 'memory' } satisfies RouteHandle,
+      },
+      // trello.com returns here with the token in the URL fragment.
+      {
+        path: 'trello/callback',
+        Component: TrelloCallbackPage,
         handle: { title: 'memory' } satisfies RouteHandle,
       },
       // Unknown addresses render inside the app shell (signed-in users only;

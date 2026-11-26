@@ -37,6 +37,7 @@ import {
   useCurrentUser,
   useGoals,
   useRunBriefing,
+  useTrelloDueCards,
   useTasks,
   useUpdateGoal,
 } from '../queries';
@@ -58,6 +59,7 @@ export default function TodayPage() {
 
   const events = useCalendarEvents();
   const tasks = useTasks({ includeCompleted: true });
+  const trelloDue = useTrelloDueCards(0);
   const goals = useGoals();
   const conversations = useConversations();
   const runBriefing = useRunBriefing();
@@ -72,10 +74,17 @@ export default function TodayPage() {
   // Goal tasks still show when Google Tasks fails.
   const priorities = useMemo(() => {
     const googleTasks = tasks.data?.tasks ?? (tasks.isError ? [] : null);
+    // Trello cards join when they arrive; they never hold the list back.
     return googleTasks && goals.data
-      ? collectPriorities(googleTasks, goals.data, today, tz)
+      ? collectPriorities(
+          googleTasks,
+          goals.data,
+          today,
+          tz,
+          trelloDue.data?.cards,
+        )
       : null;
-  }, [tasks.data, tasks.isError, goals.data, today, tz]);
+  }, [tasks.data, tasks.isError, goals.data, today, tz, trelloDue.data]);
 
   const notes = useMemo(
     () =>
