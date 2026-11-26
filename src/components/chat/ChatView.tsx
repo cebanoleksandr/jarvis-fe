@@ -1,4 +1,11 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 
@@ -6,6 +13,7 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
+import { alpha, keyframes } from '@mui/material/styles';
 
 import {
   useChatStream,
@@ -16,7 +24,7 @@ import {
   usePendingActions,
 } from '../../queries';
 import { ApiError, type PendingAction } from '../../services';
-import { colors } from '../../theme';
+import { colors, radius } from '../../theme';
 import { ActionCard } from './ActionCard';
 import { ChatComposer } from './ChatComposer';
 import { ChatEmptyState } from './ChatEmptyState';
@@ -24,10 +32,18 @@ import { AssistantTurn, DaySeparator, LiveTurn, UserBubble } from './ChatTurns';
 import { dayKey } from './format';
 import { buildTurns } from './turns';
 
-/** Router state used to hand the first message over from the "new chat" screen. */
+/** Router state handed to a chat when navigating to it. */
 export interface ChatLocationState {
+  /** First message typed on the "new chat" screen. */
   initialMessage?: string;
+  /** From search: scroll to this message and flash it. */
+  focusMessageId?: string;
 }
+
+const flash = keyframes`
+  0%, 60% { background-color: ${alpha(colors.accent, 0.12)}; box-shadow: 0 0 0 1px ${alpha(colors.accent, 0.45)}; }
+  100% { background-color: transparent; box-shadow: 0 0 0 1px transparent; }
+`;
 
 const STICK_THRESHOLD = 120;
 
@@ -85,6 +101,27 @@ export function ChatView({ conversationId }: { conversationId: string }) {
   // Follow the conversation while the user is at the bottom.
   const scroller = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
+
+  // Opened from search: once the history is there, scroll to the found
+  // message and flash it. Keyed by the navigation, so searching the same
+  // chat again scrolls again.
+  const focusId = (location.state as ChatLocationState | null)?.focusMessageId;
+  const [flashed, setFlashed] = useState<{ id: string; key: string } | null>(
+    null,
+  );
+  const hasTurns = turns.length > 0;
+  useEffect(() => {
+    if (!focusId || !hasTurns) return;
+    const el = scroller.current?.querySelector<HTMLElement>(
+      `[data-message-ids~="${CSS.escape(focusId)}"]`,
+    );
+    if (!el) return;
+    stick.current = false;
+    el.scrollIntoView({ block: 'center' });
+    setFlashed({ id: focusId, key: location.key });
+    // Back/forward should not jump there again.
+    navigate(location.pathname, { replace: true, state: null });
+  }, [focusId, hasTurns, location.key, location.pathname, navigate]);
   useLayoutEffect(() => {
     const el = scroller.current;
     if (el && stick.current) el.scrollTop = el.scrollHeight;
@@ -185,17 +222,36 @@ export function ChatView({ conversationId }: { conversationId: string }) {
               {newDay && (
                 <DaySeparator at={turn.createdAt} timeZone={user?.timezone} />
               )}
-              {turn.kind === 'user' ? (
-                <UserBubble turn={turn} timeZone={user?.timezone} />
-              ) : (
-                <AssistantTurn
-                  turn={turn}
-                  timeZone={user?.timezone}
-                  renderAfter={(messageId) =>
-                    renderCards(byMessage.get(messageId) ?? [])
-                  }
-                />
-              )}
+              <Box
+                data-message-ids={
+                  turn.kind === 'user' ? turn.id : turn.messageIds.join(' ')
+                }
+                key={
+                  // Remount the flashed turn so the animation replays.
+                  flashed && turnHas(turn, flashed.id) ? flashed.key : 'turn'
+                }
+                sx={{
+                  borderRadius: `${radius.md}px`,
+                  m: -1,
+                  p: 1,
+                  animation:
+                    flashed && turnHas(turn, flashed.id)
+                      ? `${flash} 2.4s ease-out`
+                      : 'none',
+                }}
+              >
+                {turn.kind === 'user' ? (
+                  <UserBubble turn={turn} timeZone={user?.timezone} />
+                ) : (
+                  <AssistantTurn
+                    turn={turn}
+                    timeZone={user?.timezone}
+                    renderAfter={(messageId) =>
+                      renderCards(byMessage.get(messageId) ?? [])
+                    }
+                  />
+                )}
+              </Box>
             </Fragment>
           );
         })}
@@ -250,3 +306,6 @@ export function ChatView({ conversationId }: { conversationId: string }) {
     </Box>
   );
 }
+
+const turnHas = (turn: ReturnType<typeof buildTurns>[number], id: string) =>
+  turn.kind === 'user' ? turn.id === id : turn.messageIds.includes(id);

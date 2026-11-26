@@ -17,9 +17,10 @@ import ChatBubbleOutlineOutlinedIcon from '@mui/icons-material/ChatBubbleOutline
 import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import PsychologyOutlinedIcon from '@mui/icons-material/PsychologyOutlined';
+import SearchIcon from '@mui/icons-material/Search';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 
-import { APP_NAME, APP_VERSION } from '../../constants';
+import { APP_NAME } from '../../constants';
 import {
   useCreateConversation,
   useCurrentUser,
@@ -29,18 +30,16 @@ import {
 } from '../../queries';
 import { colors, fonts, palette } from '../../theme';
 import { AppLogo } from '../ui/AppLogo';
-import { Kbd } from '../ui/Kbd';
 import { UserAvatar } from '../ui/UserAvatar';
 import LogoutPopup from '../popups/LogoutPopup';
 import { Recents } from './Recents';
+import { useAppDispatch } from '../../store/hooks';
+import { openSearchAC } from '../../store/uiSlice';
 import { StatusDot } from '../ui/StatusDot';
 
 export const SIDEBAR_WIDTH = 260;
 
 const CYAN = palette.primary.base;
-const isMac =
-  typeof navigator !== 'undefined' &&
-  /Mac|iPhone|iPad/.test(navigator.platform);
 
 const monoLabel = {
   fontFamily: fonts.mono,
@@ -66,6 +65,7 @@ interface SidebarProps {
 export function Sidebar({ onNavigate }: SidebarProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const createConversation = useCreateConversation();
   const { data: goals } = useGoals();
   const { data: memories } = useMemories();
@@ -209,6 +209,39 @@ export function Sidebar({ onNavigate }: SidebarProps) {
             >
               {t('sidebar.newChat')}
             </Box>
+          </Box>
+        </ButtonBase>
+
+        {/* Search over chats; `/` opens it too. */}
+        <ButtonBase
+          onClick={() => {
+            onNavigate?.();
+            dispatch(openSearchAC());
+          }}
+          title={t('search.shortcut')}
+          sx={{
+            width: '100%',
+            justifyContent: 'flex-start',
+            gap: 1,
+            mt: -1,
+            px: '17px',
+            py: '9px',
+            borderRadius: '12px',
+            color: colors.textSecondary,
+            transition: 'color 150ms, background-color 150ms',
+            '&:hover': {
+              color: colors.text,
+              bgcolor: alpha(colors.surfaceContainerHigh, 0.6),
+            },
+            '&.Mui-focusVisible': { outline: `2px solid ${alpha(CYAN, 0.5)}` },
+          }}
+        >
+          <SearchIcon sx={{ fontSize: 14 }} />
+          <Box
+            component="span"
+            sx={{ fontWeight: 500, fontSize: 12, lineHeight: '16px' }}
+          >
+            {t('search.button')}
           </Box>
         </ButtonBase>
 

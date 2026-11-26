@@ -531,5 +531,20 @@
     "new": "New briefing",
     "open": "Open",
     "dismiss": "Dismiss"
+  },
+  "search": {
+    "button": "Search chats",
+    "placeholder": "Search chats and messages…",
+    "recent": "Recent",
+    "results": "Results",
+    "nothing": "Nothing found for “{{q}}”",
+    "tooShort_one": "Type at least {{count}} character",
+    "tooShort_other": "Type at least {{count}} characters",
+    "failed": "Search failed. Try again.",
+    "you": "You",
+    "close": "Close search",
+    "shortcut": "Search chats (/)",
+    "matches_one": "{{count}} match",
+    "matches_other": "{{count}} matches"
   }
 }

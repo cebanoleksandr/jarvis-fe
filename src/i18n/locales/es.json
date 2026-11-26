@@ -550,5 +550,22 @@
     "new": "Nuevo resumen",
     "open": "Abrir",
     "dismiss": "Cerrar"
+  },
+  "search": {
+    "button": "Buscar en chats",
+    "placeholder": "Buscar en chats y mensajes…",
+    "recent": "Recientes",
+    "results": "Resultados",
+    "nothing": "No se encontró nada para «{{q}}»",
+    "tooShort_one": "Escribe al menos {{count}} carácter",
+    "tooShort_many": "Escribe al menos {{count}} caracteres",
+    "tooShort_other": "Escribe al menos {{count}} caracteres",
+    "failed": "La búsqueda falló. Inténtalo de nuevo.",
+    "you": "Tú",
+    "close": "Cerrar búsqueda",
+    "shortcut": "Buscar en chats (/)",
+    "matches_one": "{{count}} coincidencia",
+    "matches_many": "{{count}} coincidencias",
+    "matches_other": "{{count}} coincidencias"
   }
 }

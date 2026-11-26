@@ -3,6 +3,7 @@ export const queryKeys = {
   me: ['auth', 'me'] as const,
   profile: ['profile'] as const,
   conversations: ['conversations'] as const,
+  chatSearch: (q: string) => ['conversations', 'search', q] as const,
   messages: (conversationId: string) =>
     ['conversations', conversationId, 'messages'] as const,
   pendingActions: (conversationId: string) =>

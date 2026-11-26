@@ -569,5 +569,24 @@
     "new": "Nowe podsumowanie",
     "open": "Otwórz",
     "dismiss": "Zamknij"
+  },
+  "search": {
+    "button": "Szukaj w czatach",
+    "placeholder": "Szukaj w czatach i wiadomościach…",
+    "recent": "Ostatnie",
+    "results": "Wyniki",
+    "nothing": "Nic nie znaleziono dla „{{q}}”",
+    "tooShort_one": "Wpisz co najmniej {{count}} znak",
+    "tooShort_few": "Wpisz co najmniej {{count}} znaki",
+    "tooShort_many": "Wpisz co najmniej {{count}} znaków",
+    "tooShort_other": "Wpisz co najmniej {{count}} znaku",
+    "failed": "Wyszukiwanie nie powiodło się. Spróbuj ponownie.",
+    "you": "Ty",
+    "close": "Zamknij wyszukiwanie",
+    "shortcut": "Szukaj w czatach (/)",
+    "matches_one": "{{count}} wynik",
+    "matches_few": "{{count}} wyniki",
+    "matches_many": "{{count}} wyników",
+    "matches_other": "{{count}} wyniku"
   }
 }

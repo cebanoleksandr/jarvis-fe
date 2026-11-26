@@ -95,6 +95,21 @@ export interface Conversation {
   updatedAt: string;
 }
 
+/** One conversation found by text search. */
+export interface ChatSearchHit {
+  conversation: Conversation;
+  /** Newest matching message; null when only the title matched. */
+  match: {
+    messageId: string;
+    role: MessageRole;
+    /** About 160 characters around the match, markdown stripped. */
+    snippet: string;
+    createdAt: string;
+  } | null;
+  /** How many messages in it match. */
+  matches: number;
+}
+
 export interface ConversationUpdate {
   title?: string;
   pinned?: boolean;

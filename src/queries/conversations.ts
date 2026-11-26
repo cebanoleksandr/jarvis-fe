@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 
 import {
   chatService,
@@ -20,6 +20,24 @@ export function useConversations() {
     queryKey: queryKeys.conversations,
     queryFn: chatService.listConversations,
     refetchInterval: 60_000,
+  });
+}
+
+/** Shortest query the backend searches for. */
+export const CHAT_SEARCH_MIN_LENGTH = 2;
+
+/**
+ * Text search over the user's chats. Keeps showing the previous results while
+ * the next query loads, so the list does not flicker between keystrokes.
+ */
+export function useChatSearch(q: string) {
+  const query = q.trim();
+  return useQuery({
+    queryKey: queryKeys.chatSearch(query),
+    queryFn: ({ signal }) => chatService.search(query, signal),
+    enabled: query.length >= CHAT_SEARCH_MIN_LENGTH,
+    placeholderData: keepPreviousData,
+    staleTime: 30_000,
   });
 }
 

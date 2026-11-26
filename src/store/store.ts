@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
 import alertSlice from './alertSlice';
+import uiSlice from './uiSlice';
 
 export const store = configureStore({
   reducer: {
     alert: alertSlice,
+    ui: uiSlice,
   }
 });
 

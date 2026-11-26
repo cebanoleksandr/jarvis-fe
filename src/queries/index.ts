@@ -12,6 +12,8 @@ export {
   useMessages,
   usePendingActions,
   useUndoAction,
+  useChatSearch,
+  CHAT_SEARCH_MIN_LENGTH,
 } from './conversations';
 export { useChatStream } from './chat-stream';
 export type { ChatStreamState, StreamToolCall } from './chat-stream';

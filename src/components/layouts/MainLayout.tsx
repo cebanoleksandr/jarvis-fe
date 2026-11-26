@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
@@ -14,6 +14,9 @@ import { Sidebar, SIDEBAR_WIDTH } from './Sidebar';
 import CustomAlert from '../ui/CustomAlert';
 import { BriefingNotifier } from '../business/BriefingNotifier';
 import { LanguageSync } from '../business/LanguageSync';
+import { SearchChatsDialog } from '../chat/SearchChatsDialog';
+import { useAppDispatch } from '../../store/hooks';
+import { openSearchAC } from '../../store/uiSlice';
 
 /**
  * App shell for signed-in pages: sidebar on the left, header and the page on
@@ -28,6 +31,24 @@ export default function MainLayout() {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const dispatch = useAppDispatch();
+
+  // `/` opens chat search from anywhere except while typing.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (
+        el?.closest('input, textarea, select, [contenteditable="true"]') ||
+        document.querySelector('.MuiDialog-root, .MuiPopover-root')
+      )
+        return;
+      e.preventDefault();
+      dispatch(openSearchAC());
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [dispatch]);
 
   if (isPending) return <FullScreenLoader />;
   // Also reached when any request gets a 401 mid-session.
@@ -61,6 +82,7 @@ export default function MainLayout() {
         </Box>
       </Box>
 
+      <SearchChatsDialog />
       <CustomAlert />
       <BriefingNotifier />
       <LanguageSync />
