@@ -10,10 +10,8 @@ import Skeleton from '@mui/material/Skeleton';
 import { alpha } from '@mui/material/styles';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import ViewKanbanOutlinedIcon from '@mui/icons-material/ViewKanbanOutlined';
 
@@ -27,8 +25,8 @@ interface PrioritiesColumnProps {
   undated: number;
   /** Shown above the list, e.g. when Google Tasks could not be loaded. */
   notice?: ReactNode;
-  /** Goal tasks can be ticked here; Google Tasks open in Google. */
-  onToggleGoalTask: (id: string, done: boolean) => void;
+  /** Ticks an item done or not in its own service (goal, Google Tasks, Trello). */
+  onToggle: (item: Priority, done: boolean) => void;
   onAsk: (prompt: string) => void;
   busy?: boolean;
 }
@@ -38,7 +36,7 @@ export function PrioritiesColumn({
   items,
   undated,
   notice,
-  onToggleGoalTask,
+  onToggle,
   onAsk,
   busy,
 }: PrioritiesColumnProps) {
@@ -93,11 +91,7 @@ export function PrioritiesColumn({
               transition={{ layout: { duration: 0.35 } }}
             >
               <Box sx={{ pb: 1.25 }}>
-                <PriorityCard
-                  item={p}
-                  onToggle={onToggleGoalTask}
-                  onAsk={onAsk}
-                />
+                <PriorityCard item={p} onToggle={onToggle} onAsk={onAsk} />
               </Box>
             </motion.div>
           ))}
@@ -171,7 +165,7 @@ function PriorityCard({
   onAsk,
 }: {
   item: Priority;
-  onToggle: (id: string, done: boolean) => void;
+  onToggle: (item: Priority, done: boolean) => void;
   onAsk: (prompt: string) => void;
 }) {
   const { t } = useTranslation();
@@ -194,30 +188,13 @@ function PriorityCard({
         transition: 'background-color 300ms, border-color 300ms',
       }}
     >
-      {item.source === 'goal' ? (
-        <Checkbox
-          size="small"
-          checked={item.done}
-          onChange={(e) => onToggle(item.id, e.target.checked)}
-          slotProps={{ input: { 'aria-label': item.title } }}
-          sx={{ p: 0.5, alignSelf: 'flex-start' }}
-        />
-      ) : (
-        // Google Tasks and Trello cards are read-only here: change them in
-        // their app or through the assistant.
-        <Box
-          sx={{ p: 0.5, display: 'flex', alignSelf: 'flex-start' }}
-          aria-hidden
-        >
-          {item.done ? (
-            <CheckCircleIcon sx={{ fontSize: 20, color: colors.success }} />
-          ) : (
-            <RadioButtonUncheckedIcon
-              sx={{ fontSize: 20, color: colors.textSecondary }}
-            />
-          )}
-        </Box>
-      )}
+      <Checkbox
+        size="small"
+        checked={item.done}
+        onChange={(e) => onToggle(item, e.target.checked)}
+        slotProps={{ input: { 'aria-label': item.title } }}
+        sx={{ p: 0.5, alignSelf: 'flex-start' }}
+      />
       <Box
         sx={{
           flex: 1,

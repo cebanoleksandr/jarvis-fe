@@ -354,6 +354,7 @@
     "priorities": "Today's priorities",
     "completedOf": "{{done}} of {{total}} done",
     "noPriorities": "Nothing is due today.",
+    "toggleFailed": "Couldn't update the item. Please try again.",
     "undated_one": "+ {{count}} open task without a due date",
     "undated_other": "+ {{count}} open tasks without a due date",
     "planDay": "Plan my day",

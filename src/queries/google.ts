@@ -4,8 +4,9 @@ import {
   googleService,
   type DateRange,
   type GoogleConnection,
+  type TasksResponse,
 } from '../services';
-import { queryClient } from './query-client';
+import { patchCache, queryClient, rollback } from './query-client';
 import { queryKeys } from './keys';
 
 /**
@@ -30,6 +31,29 @@ export function useTasks(options: { includeCompleted?: boolean } = {}) {
     queryKey: queryKeys.tasks(includeCompleted),
     queryFn: () => googleService.tasks(includeCompleted),
     staleTime: 60_000,
+  });
+}
+
+/** Completes or reopens a task, updating today's checklist right away. */
+export function useSetTaskDone() {
+  return useMutation({
+    mutationFn: ({ id, done }: { id: string; done: boolean }) =>
+      googleService.setTaskDone(id, done),
+    onMutate: ({ id, done }) =>
+      patchCache<TasksResponse>(queryKeys.tasks(true), (old) => ({
+        ...old,
+        tasks: old.tasks.map((t) =>
+          t.id === id
+            ? {
+                ...t,
+                status: done ? 'completed' : 'needsAction',
+                completedAt: done ? new Date().toISOString() : undefined,
+              }
+            : t,
+        ),
+      })),
+    onError: (_err, _vars, snapshot) => rollback(snapshot),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['tasks'] }),
   });
 }
 

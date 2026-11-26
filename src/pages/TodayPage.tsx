@@ -37,6 +37,8 @@ import {
   useCurrentUser,
   useGoals,
   useRunBriefing,
+  useSetTaskDone,
+  useSetTrelloCardDone,
   useTrelloDueCards,
   useTasks,
   useUpdateGoal,
@@ -59,11 +61,14 @@ export default function TodayPage() {
 
   const events = useCalendarEvents();
   const tasks = useTasks({ includeCompleted: true });
-  const trelloDue = useTrelloDueCards(0);
+  // Cards ticked today stay listed as done, like Google Tasks and goals.
+  const trelloDue = useTrelloDueCards(0, { includeDoneToday: true });
   const goals = useGoals();
   const conversations = useConversations();
   const runBriefing = useRunBriefing();
   const updateGoal = useUpdateGoal();
+  const setTaskDone = useSetTaskDone();
+  const setCardDone = useSetTrelloCardDone();
   const { start: ask, isPending: asking } = useStartChat();
 
   const plan = useMemo(
@@ -346,20 +351,21 @@ export default function TodayPage() {
                 notice={googleNotice(tasks.error, () => void tasks.refetch())}
                 busy={asking}
                 onAsk={(p) => void ask(p)}
-                onToggleGoalTask={(id, done) =>
-                  updateGoal.mutate(
-                    { id, patch: { status: done ? 'done' : 'active' } },
-                    {
-                      onError: () =>
-                        dispatch(
-                          setAlertAC({
-                            text: 'goals.saveFailed',
-                            mode: 'error',
-                          }),
-                        ),
-                    },
-                  )
-                }
+                onToggle={(item, done) => {
+                  const onError = () =>
+                    dispatch(
+                      setAlertAC({ text: 'today.toggleFailed', mode: 'error' }),
+                    );
+                  const id = item.sourceId;
+                  if (item.source === 'goal')
+                    updateGoal.mutate(
+                      { id, patch: { status: done ? 'done' : 'active' } },
+                      { onError },
+                    );
+                  else if (item.source === 'google')
+                    setTaskDone.mutate({ id, done }, { onError });
+                  else setCardDone.mutate({ id, done }, { onError });
+                }}
               />,
               <AssistantNotes
                 key="notes"

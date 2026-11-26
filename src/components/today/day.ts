@@ -171,8 +171,11 @@ export function planDay(
 export type PrioritySource = 'google' | 'goal' | 'trello';
 
 export interface Priority {
+  /** Unique across sources, for React keys. */
   id: string;
   source: PrioritySource;
+  /** Id in its own service: Google task, Trello card or goal. */
+  sourceId: string;
   title: string;
   /** `YYYY-MM-DD` */
   due?: string;
@@ -194,21 +197,26 @@ export function collectPriorities(
   goals: Goal[],
   today: string,
   timeZone?: string,
-  /** Open Trello cards due today or earlier (the server filters them). */
+  /**
+   * Trello cards due today or earlier that are open or were ticked done
+   * today (the server filters them; cards in "Done" lists never come).
+   */
   trelloCards: TrelloCard[] = [],
 ): { list: Priority[]; undated: number } {
   const list: Priority[] = [];
 
   for (const c of trelloCards) {
     const due = c.due?.slice(0, 10);
-    if (!due || due > today || c.dueComplete) continue;
+    if (!due || due > today) continue;
+    const done = c.dueComplete;
     list.push({
       id: `trello-${c.id}`,
       source: 'trello',
+      sourceId: c.id,
       title: c.name,
       due,
-      done: false,
-      overdue: due < today,
+      done,
+      overdue: !done && due < today,
       place: `${c.board.name} / ${c.list.name}`,
       link: c.link,
     });
@@ -222,6 +230,7 @@ export function collectPriorities(
     list.push({
       id: `google-${t.id}`,
       source: 'google',
+      sourceId: t.id,
       title: t.title,
       due: t.due,
       done,
@@ -250,6 +259,7 @@ export function collectPriorities(
     list.push({
       id: g.id,
       source: 'goal',
+      sourceId: g.id,
       title: g.title,
       due: g.deadline,
       done,

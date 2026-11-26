@@ -5,7 +5,8 @@ export const queryKeys = {
   conversations: ['conversations'] as const,
   trello: ['trello'] as const,
   trelloConnection: ['trello', 'connection'] as const,
-  trelloDue: (days: number) => ['trello', 'due', days] as const,
+  trelloDue: (days: number, includeDoneToday = false) =>
+    ['trello', 'due', days, { includeDoneToday }] as const,
   chatSearch: (q: string) => ['conversations', 'search', q] as const,
   messages: (conversationId: string) =>
     ['conversations', conversationId, 'messages'] as const,

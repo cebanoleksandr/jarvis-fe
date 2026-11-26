@@ -369,6 +369,7 @@
     "priorities": "Prioridades de hoy",
     "completedOf": "{{done}} de {{total}} hechas",
     "noPriorities": "Hoy no vence nada.",
+    "toggleFailed": "No se pudo marcar el elemento. Inténtalo de nuevo.",
     "undated_one": "+ {{count}} tarea abierta sin fecha",
     "undated_many": "+ {{count}} tareas abiertas sin fecha",
     "undated_other": "+ {{count}} tareas abiertas sin fecha",

@@ -384,6 +384,7 @@
     "priorities": "Priorytety na dziś",
     "completedOf": "Gotowe {{done}} z {{total}}",
     "noPriorities": "Na dziś nic nie zaplanowano.",
+    "toggleFailed": "Nie udało się oznaczyć pozycji. Spróbuj ponownie.",
     "undated_one": "+ {{count}} otwarte zadanie bez terminu",
     "undated_few": "+ {{count}} otwarte zadania bez terminu",
     "undated_many": "+ {{count}} otwartych zadań bez terminu",

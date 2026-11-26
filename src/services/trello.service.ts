@@ -2,9 +2,10 @@ import { api } from './api';
 import type { TrelloCardsResponse, TrelloConnection } from './types';
 
 /**
- * The Trello connection and read-only cards. Changes to Trello go through the
- * assistant and its confirmation cards. Card requests reject with ApiError 409
- * (`isTrelloReauthRequired`) when Trello must be connected again.
+ * The Trello connection and its cards. Changes to Trello go through the
+ * assistant and its confirmation cards, except ticking a card done on Today.
+ * Card requests reject with ApiError 409 (`isTrelloReauthRequired`) when
+ * Trello must be connected again.
  */
 export const trelloService = {
   async connection(): Promise<TrelloConnection> {
@@ -29,12 +30,24 @@ export const trelloService = {
     await api.delete('/trello/connection');
   },
 
-  /** Open cards due by the end of today + `days`, overdue included. */
-  async dueCards(days = 0): Promise<TrelloCardsResponse> {
+  /**
+   * Open cards due by the end of today + `days`, overdue included; cards in
+   * a "Done"-like list count as finished. `includeDoneToday` adds the cards
+   * ticked done today (`dueComplete: true`).
+   */
+  async dueCards(
+    days = 0,
+    includeDoneToday = false,
+  ): Promise<TrelloCardsResponse> {
     return (
       await api.get<TrelloCardsResponse>('/trello/cards/due', {
-        params: { days },
+        params: includeDoneToday ? { days, includeDoneToday } : { days },
       })
     ).data;
+  },
+
+  /** Ticks the card's due date done, or clears the tick. */
+  async setCardDone(id: string, done: boolean): Promise<void> {
+    await api.patch(`/trello/cards/${id}`, { done });
   },
 };

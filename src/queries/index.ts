@@ -34,6 +34,7 @@ export { useHealth } from './health';
 export {
   useCalendarEvents,
   useTasks,
+  useSetTaskDone,
   useGoogleConnection,
   useDisconnectGoogle,
 } from './google';
@@ -44,4 +45,5 @@ export {
   useStartTrello,
   useTrelloConnection,
   useTrelloDueCards,
+  useSetTrelloCardDone,
 } from './trello';

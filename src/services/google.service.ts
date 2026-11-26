@@ -7,8 +7,8 @@ import type {
 } from './types';
 
 /**
- * Read-only Calendar and Tasks data plus the connection itself. Creating
- * events and tasks goes through the assistant and its confirmation cards.
+ * Calendar and Tasks data plus the connection itself. Changes go through the
+ * assistant and its confirmation cards, except ticking a task done on Today.
  *
  * Calendar and Tasks reject with ApiError 409 (`isGoogleReauthRequired`) when
  * the user must sign in with Google again, 502 on other Google failures.
@@ -30,6 +30,11 @@ export const googleService = {
         params: includeCompleted ? { includeCompleted: true } : undefined,
       })
     ).data;
+  },
+
+  /** Completes a task of the default list, or opens it again. */
+  async setTaskDone(id: string, done: boolean): Promise<void> {
+    await api.patch(`/tasks/${id}`, { done });
   },
 
   async connection(): Promise<GoogleConnection> {
