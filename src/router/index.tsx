@@ -12,6 +12,7 @@ import GoalsPage from '../pages/GoalsPage';
 import LoginPage from '../pages/LoginPage';
 import MemoryPage from '../pages/MemoryPage';
 import NotFoundPage from '../pages/NotFoundPage';
+import PrivacyPage from '../pages/PrivacyPage';
 import TodayPage from '../pages/TodayPage';
 import TrelloCallbackPage from '../pages/TrelloCallbackPage';
 
@@ -66,6 +67,11 @@ export const routes: RouteObject[] = [
   {
     Component: AuthLayout,
     children: [{ path: 'login', Component: LoginPage }],
+  },
+  // Public: open without signing in (Google verification links here).
+  {
+    element: <AuthLayout guestOnly={false} />,
+    children: [{ path: 'privacy', Component: PrivacyPage }],
   },
 ];
 

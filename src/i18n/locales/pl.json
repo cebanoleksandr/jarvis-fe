@@ -549,8 +549,8 @@
     "stored": {
       "profile": "Twój profil, cele i notatki pamięci.",
       "chats": "Czaty z asystentem i zatwierdzone przez Ciebie działania.",
-      "tokens": "Tokeny dostępu Google, zaszyfrowane. Nie trafiają do eksportu.",
-      "google": "Dane Kalendarza i Zadań są odczytywane na żądanie i nie są zapisywane."
+      "tokens": "Tokeny dostępu Google i Trello, zaszyfrowane. Nie trafiają do eksportu.",
+      "google": "Dane Kalendarza, Zadań i Trello są odczytywane na żądanie; w czacie zostaje tylko to, czego asystent w nim użył."
     },
     "exportTitle": "Eksport danych",
     "exportText": "Plik JSON ze wszystkim powyżej oprócz tokenów.",
@@ -562,7 +562,8 @@
     "confirmTitle": "Usunąć konto?",
     "confirmText": "Wpisz {{email}}, aby potwierdzić. Wszystkie dane zostaną usunięte.",
     "typeEmail": "Twój e-mail",
-    "deleteFailed": "Nie udało się usunąć konta."
+    "deleteFailed": "Nie udało się usunąć konta.",
+    "policyLink": "Pełna polityka prywatności"
   },
   "notFound": {
     "title": "Nie znaleziono strony",
@@ -613,5 +614,10 @@
     "reauth": "Połącz Trello ponownie, aby kontynuować.",
     "connect": "Połącz",
     "disconnect": "Odłącz"
+  },
+  "privacyPage": {
+    "back": "Wróć do aplikacji",
+    "signIn": "Zaloguj się",
+    "placeholder": "Jeszcze nie ustawiono"
   }
 }

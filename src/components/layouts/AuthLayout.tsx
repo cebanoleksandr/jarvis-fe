@@ -33,13 +33,21 @@ const innerSx = {
   gap: 2,
 } as const;
 
+interface AuthLayoutProps {
+  /**
+   * Public pages (the privacy policy) set this to false: they open for
+   * everyone, signed in or not, in a wide column instead of the login card.
+   */
+  guestOnly?: boolean;
+}
+
 /** Sign-in shell: brand header, ambient HUD background, centered card slot, legal footer. */
-export default function AuthLayout() {
+export default function AuthLayout({ guestOnly = true }: AuthLayoutProps) {
   const { t } = useTranslation();
   const { data: user, isPending } = useCurrentUser();
 
-  if (isPending) return <FullScreenLoader />;
-  if (user) return <Navigate to="/chat" replace />;
+  if (guestOnly && isPending) return <FullScreenLoader />;
+  if (guestOnly && user) return <Navigate to="/chat" replace />;
 
   return (
     <Box
@@ -115,13 +123,13 @@ export default function AuthLayout() {
           zIndex: 1,
           flex: 1,
           display: 'flex',
-          alignItems: 'center',
+          alignItems: guestOnly ? 'center' : 'flex-start',
           justifyContent: 'center',
-          px: 3,
-          py: 4,
+          px: guestOnly ? 3 : 0,
+          py: guestOnly ? 4 : 0,
         }}
       >
-        <Box sx={{ width: '100%', maxWidth: 480 }}>
+        <Box sx={{ width: '100%', maxWidth: guestOnly ? 480 : 'none' }}>
           <Outlet />
         </Box>
       </Box>
@@ -182,10 +190,7 @@ export default function AuthLayout() {
               gap: 2,
             }}
           >
-            {[
-              { to: '/privacy', label: t('footer.privacy') },
-              { to: '/terms', label: t('footer.terms') },
-            ].map((link) => (
+            {[{ to: '/privacy', label: t('footer.privacy') }].map((link) => (
               <Box
                 key={link.to}
                 component={RouterLink}

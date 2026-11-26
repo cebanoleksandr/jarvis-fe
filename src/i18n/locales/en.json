@@ -511,8 +511,8 @@
     "stored": {
       "profile": "Your profile, goals and memory notes.",
       "chats": "Chats with the assistant and the actions you approved.",
-      "tokens": "Google access tokens, encrypted. They are never included in exports.",
-      "google": "Calendar and Tasks data is read on demand and not stored."
+      "tokens": "Google and Trello access tokens, encrypted. They are never included in exports.",
+      "google": "Calendar, Tasks and Trello data is read on demand; only what the assistant used in a chat stays in that chat."
     },
     "exportTitle": "Export your data",
     "exportText": "A JSON file with everything above except the tokens.",
@@ -524,7 +524,8 @@
     "confirmTitle": "Delete your account?",
     "confirmText": "Type {{email}} to confirm. All your data will be erased.",
     "typeEmail": "Your email",
-    "deleteFailed": "Couldn't delete the account."
+    "deleteFailed": "Couldn't delete the account.",
+    "policyLink": "Read the full privacy policy"
   },
   "notFound": {
     "title": "Page not found",
@@ -571,5 +572,10 @@
     "reauth": "Connect Trello again to continue.",
     "connect": "Connect",
     "disconnect": "Disconnect"
+  },
+  "privacyPage": {
+    "back": "Back to the app",
+    "signIn": "Sign in",
+    "placeholder": "Not set yet"
   }
 }

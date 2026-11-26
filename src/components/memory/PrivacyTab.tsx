@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -56,6 +56,20 @@ export function PrivacyTab() {
             {(['profile', 'chats', 'tokens', 'google'] as const).map((k) => (
               <li key={k}>{t(`privacy.stored.${k}`)}</li>
             ))}
+          </Box>
+          <Box
+            component={RouterLink}
+            to="/privacy"
+            sx={{
+              display: 'inline-block',
+              mt: 1.5,
+              fontSize: 13,
+              color: colors.accentText,
+              textDecoration: 'none',
+              '&:hover': { textDecoration: 'underline' },
+            }}
+          >
+            {t('privacy.policyLink')} →
           </Box>
         </Box>
       </Box>
