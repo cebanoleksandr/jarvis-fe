@@ -8,8 +8,9 @@ export const APP_VERSION = 'v0.1';
  * public release; until then the policy shows visible placeholders.
  */
 export const LEGAL = {
-  operator: import.meta.env.VITE_OPERATOR_NAME as string | undefined,
-  contactEmail: import.meta.env.VITE_PRIVACY_EMAIL as string | undefined,
+  // `||`: an empty Docker build arg arrives as '' and must count as unset.
+  operator: (import.meta.env.VITE_OPERATOR_NAME as string) || undefined,
+  contactEmail: (import.meta.env.VITE_PRIVACY_EMAIL as string) || undefined,
   /** The model provider replies come from (backend LLM_PROVIDER). */
   llmProvider:
     (import.meta.env.VITE_LLM_PROVIDER_NAME as string | undefined) ??
