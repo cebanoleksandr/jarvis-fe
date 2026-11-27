@@ -6,7 +6,6 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
 import CircularProgress from '@mui/material/CircularProgress';
-import { alpha } from '@mui/material/styles';
 import {
   AnimatePresence,
   LayoutGroup,
@@ -40,7 +39,7 @@ import {
 } from '../queries';
 import { setAlertAC } from '../store/alertSlice';
 import { useAppDispatch } from '../store/hooks';
-import { colors, fonts, radius } from '../theme';
+import { alpha, colors, fonts, radius } from '../theme';
 
 type FormState = {
   kind: GoalKind;

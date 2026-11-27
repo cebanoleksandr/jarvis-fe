@@ -5,7 +5,6 @@ import type { TFunction } from 'i18next';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import CircularProgress from '@mui/material/CircularProgress';
-import { alpha } from '@mui/material/styles';
 import CheckIcon from '@mui/icons-material/Check';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import CloseIcon from '@mui/icons-material/Close';
@@ -22,7 +21,7 @@ import TuneOutlinedIcon from '@mui/icons-material/TuneOutlined';
 import { useCurrentUser, useUndoAction } from '../../queries';
 import { ApiError } from '../../services';
 import type { PendingAction } from '../../services';
-import { colors, fonts, palette, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 import { StatusDot } from '../ui/StatusDot';
 import { ActionEditPopup } from './ActionEditPopup';
 import { ActionTimeline } from './ActionTimeline';
@@ -43,7 +42,7 @@ import {
 import { formatTime } from './format';
 import { describeTrelloAction, TRELLO_MUTATING_TOOLS } from './trelloActions';
 
-const CYAN = palette.primary.base;
+const CYAN = colors.accent;
 
 const UNDOABLE_TOOLS = new Set([
   'create_event',
@@ -437,7 +436,7 @@ export function ActionCard({
         backdropFilter: 'blur(24px)',
         border: `1px solid ${alpha(colors.outline, 0.4)}`,
         borderLeft: `4px solid ${colors.warning}`,
-        boxShadow: '0 8px 32px -4px rgba(0,0,0,0.6)',
+        boxShadow: `0 8px 32px -4px ${alpha(colors.shadow, 0.6)}`,
       }}
     >
       <Box

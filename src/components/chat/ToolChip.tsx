@@ -2,12 +2,11 @@ import { useTranslation } from 'react-i18next';
 
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
-import { alpha } from '@mui/material/styles';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlined';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 
-import { colors, fonts } from '../../theme';
+import { alpha, colors, fonts } from '../../theme';
 import type { ToolStatus } from './turns';
 
 const STATUS_COLOR: Record<ToolStatus, string> = {

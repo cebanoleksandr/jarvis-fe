@@ -3,10 +3,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import { alpha } from '@mui/material/styles';
 import PsychologyOutlinedIcon from '@mui/icons-material/PsychologyOutlined';
 
-import { colors, radius } from '../../theme';
+import { alpha, colors, radius } from '../../theme';
 import { rise } from '../ui/motion';
 import { type Note, TONE } from './notes';
 import { Panel } from './Panel';

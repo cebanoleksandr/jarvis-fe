@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Skeleton from '@mui/material/Skeleton';
-import { alpha } from '@mui/material/styles';
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
@@ -22,7 +21,7 @@ import {
 import { authService } from '../../services';
 import { setAlertAC } from '../../store/alertSlice';
 import { useAppDispatch } from '../../store/hooks';
-import { colors, fonts, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 import ConfirmPopup from '../popups/ConfirmPopup';
 import { StatusDot } from '../ui/StatusDot';
 import { card, sectionTitle } from './styles';

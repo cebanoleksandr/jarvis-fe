@@ -6,7 +6,7 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import CircularProgress from '@mui/material/CircularProgress';
-import { alpha, keyframes } from '@mui/material/styles';
+import { keyframes } from '@mui/material/styles';
 
 import arrowForwardIcon from '../assets/login/arrow-forward.svg';
 import calendarIcon from '../assets/login/calendar.svg';
@@ -17,9 +17,9 @@ import taskCheckIcon from '../assets/login/task-check.svg';
 import { StatusDot } from '../components/ui/StatusDot';
 import { APP_VERSION } from '../constants';
 import { authService } from '../services';
-import { colors, fonts, palette, radius } from '../theme';
+import { alpha, colors, fonts, radius } from '../theme';
 
-const CYAN = palette.primary.base;
+const CYAN = colors.accent;
 /** Google button fill from the Figma card; not part of the token scales. */
 const GOOGLE_BUTTON_BG = '#353940';
 
@@ -83,7 +83,7 @@ export default function LoginPage() {
           border: `1px solid ${colors.borderGlass}`,
           bgcolor: alpha(colors.surface, 0.65),
           backdropFilter: 'blur(24px)',
-          boxShadow: `0 8px 40px -6px rgba(0,0,0,0.7), 0 0 24px -4px ${alpha(CYAN, 0.12)}`,
+          boxShadow: `0 8px 40px -6px ${alpha(colors.shadow, 0.7)}, 0 0 24px -4px ${alpha(CYAN, 0.12)}`,
         }}
       >
         <Box
@@ -152,7 +152,7 @@ export default function LoginPage() {
               gap: 1,
               p: '17px',
               borderRadius: `${radius.md}px`,
-              border: `1px solid ${alpha('#FFFFFF', 0.06)}`,
+              border: `1px solid ${colors.borderGlass}`,
               bgcolor: alpha(colors.surfaceContainerLow, 0.7),
               backdropFilter: 'blur(12px)',
             }}
@@ -380,7 +380,7 @@ function GoogleButton({
         borderRadius: `${radius.md}px`,
         border: `1px solid ${alpha('#FFFFFF', 0.1)}`,
         bgcolor: alpha(GOOGLE_BUTTON_BG, 0.7),
-        boxShadow: '0 2px 12px 0 rgba(0,0,0,0.3)',
+        boxShadow: `0 2px 12px 0 ${alpha(colors.shadow, 0.3)}`,
         fontFamily: fonts.sans,
         fontWeight: 500,
         fontSize: 14,
@@ -397,6 +397,12 @@ function GoogleButton({
         },
         '&.Mui-disabled': { color: colors.textStrong, opacity: 0.8 },
         '&:hover .arrow': { transform: 'translateX(2px)' },
+        // Google's light button: white with a gray edge.
+        '[data-theme="light"] &': {
+          bgcolor: '#FFFFFF',
+          borderColor: colors.borderStrong,
+          '&:hover': { bgcolor: '#FFFFFF', borderColor: alpha(CYAN, 0.6) },
+        },
       }}
     >
       <Box
@@ -409,7 +415,7 @@ function GoogleButton({
           justifyContent: 'center',
           borderRadius: '50%',
           bgcolor: '#FFFFFF',
-          filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.05))',
+          filter: `drop-shadow(0 1px 1px ${alpha(colors.shadow, 0.05)})`,
         }}
       >
         <img src={googleGIcon} alt="" />

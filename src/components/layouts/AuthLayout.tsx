@@ -2,18 +2,18 @@ import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, Navigate, Outlet } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
 
 import verticalDivider from '../../assets/auth-vertical-divider.png';
 import { APP_NAME, APP_VERSION } from '../../constants';
 import { useCurrentUser } from '../../queries';
-import { colors, fonts, palette } from '../../theme';
+import { alpha, colors, fonts } from '../../theme';
 import { LanguageSwitcher } from '../business/LanguageSwitcher';
+import { ThemeSwitcher } from '../business/ThemeSwitcher';
 import { SystemStatus } from '../business/SystemStatus';
 import { AppLogo } from '../ui/AppLogo';
 import { FullScreenLoader } from './MainLayout';
 
-const CYAN = palette.primary.base;
+const CYAN = colors.accent;
 const hairline = alpha(colors.outline, 0.15);
 
 const barSx = {
@@ -111,7 +111,10 @@ export default function AuthLayout({ guestOnly = true }: AuthLayoutProps) {
           </Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             <SystemStatus />
-            <LanguageSwitcher />
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <ThemeSwitcher />
+              <LanguageSwitcher />
+            </Box>
           </Box>
         </Box>
       </Box>
@@ -256,7 +259,7 @@ function AmbientBackground() {
           inset: 0,
           opacity: 0.7,
           backgroundImage:
-            'linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(180deg, rgba(255,255,255,0.02) 1px, transparent 1px)',
+            `linear-gradient(90deg, ${colors.grid} 1px, transparent 1px), linear-gradient(180deg, ${colors.grid} 1px, transparent 1px)`,
           backgroundSize: '48px 48px',
         }}
       />

@@ -131,7 +131,7 @@ const en: PolicyContent = {
       title: 'Cookies and browser storage',
       blocks: [
         {
-          p: 'We use one cookie: the session cookie that keeps you signed in for up to {{sessionDays}} days. Your browser storage remembers your interface language. There are no analytics, advertising or tracking cookies.',
+          p: 'We use one cookie: the session cookie that keeps you signed in for up to {{sessionDays}} days. Your browser storage remembers your interface language and theme. There are no analytics, advertising or tracking cookies.',
         },
       ],
     },

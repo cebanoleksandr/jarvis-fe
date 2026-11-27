@@ -7,7 +7,6 @@ import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import LinearProgress from '@mui/material/LinearProgress';
 import Skeleton from '@mui/material/Skeleton';
-import { alpha } from '@mui/material/styles';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
 import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
@@ -15,7 +14,7 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import ViewKanbanOutlinedIcon from '@mui/icons-material/ViewKanbanOutlined';
 
-import { colors, fonts, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 import { expand } from '../ui/motion';
 import type { Priority } from './day';
 import { Panel, Pill } from './Panel';

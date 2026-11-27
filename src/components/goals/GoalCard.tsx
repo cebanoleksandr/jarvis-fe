@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
 import Checkbox from '@mui/material/Checkbox';
 import IconButton from '@mui/material/IconButton';
-import { alpha } from '@mui/material/styles';
 import { AnimatePresence, motion } from 'framer-motion';
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
@@ -18,7 +17,7 @@ import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutlined';
 import ReplayIcon from '@mui/icons-material/Replay';
 
 import type { GoalStatus } from '../../services';
-import { colors, fonts, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 import { dayKey } from '../chat/format';
 import type { GoalKind } from './GoalFormPopup';
 import { InlineAdd } from './InlineAdd';

@@ -7,7 +7,6 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { alpha } from '@mui/material/styles';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import WbSunnyOutlinedIcon from '@mui/icons-material/WbSunnyOutlined';
 
@@ -46,7 +45,7 @@ import {
 import { ApiError, authService } from '../services';
 import { setAlertAC } from '../store/alertSlice';
 import { useAppDispatch } from '../store/hooks';
-import { colors, fonts, radius } from '../theme';
+import { alpha, colors, fonts, radius } from '../theme';
 
 /** Today's agenda: schedule, what is due, the assistant's observations. */
 export default function TodayPage() {

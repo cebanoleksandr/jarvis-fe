@@ -6,7 +6,6 @@ import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
-import { alpha } from '@mui/material/styles';
 import { AnimatePresence, motion } from 'framer-motion';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
@@ -15,7 +14,7 @@ import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import ReportProblemOutlinedIcon from '@mui/icons-material/ReportProblemOutlined';
 import TimelineOutlinedIcon from '@mui/icons-material/TimelineOutlined';
 
-import { colors, fonts, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 import { StatusDot } from '../ui/StatusDot';
 import { useStartChat } from '../chat/useStartChat';
 import { fade, rise } from '../ui/motion';

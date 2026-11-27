@@ -5,7 +5,6 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
-import { alpha } from '@mui/material/styles';
 import DeleteForeverOutlinedIcon from '@mui/icons-material/DeleteForeverOutlined';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
@@ -13,7 +12,7 @@ import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { useDeleteAccount, useExportAccount, useProfile } from '../../queries';
 import { setAlertAC } from '../../store/alertSlice';
 import { useAppDispatch } from '../../store/hooks';
-import { colors, radius } from '../../theme';
+import { alpha, colors, radius } from '../../theme';
 import ConfirmPopup from '../popups/ConfirmPopup';
 import { card, sectionTitle } from './styles';
 

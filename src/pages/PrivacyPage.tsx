@@ -3,12 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 import { APP_NAME, LEGAL } from '../constants';
 import { useCurrentUser } from '../queries';
-import { colors, fonts, radius } from '../theme';
+import { alpha, colors, fonts, radius } from '../theme';
 import en from './privacy/en';
 import es from './privacy/es';
 import pl from './privacy/pl';

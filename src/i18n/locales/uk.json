@@ -54,6 +54,12 @@
   "language": {
     "label": "Мова"
   },
+  "theme": {
+    "label": "Тема",
+    "system": "Як у системі",
+    "light": "Світла",
+    "dark": "Темна"
+  },
   "footer": {
     "privacy": "Конфіденційність",
     "terms": "Умови"

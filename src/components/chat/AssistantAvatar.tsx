@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 
 import Box from '@mui/material/Box';
-import { alpha, keyframes } from '@mui/material/styles';
+import { keyframes } from '@mui/material/styles';
 
-import { colors, palette } from '../../theme';
+import { alpha, colors } from '../../theme';
 
-const CYAN = palette.primary.base;
+const CYAN = colors.accent;
 const pulse = keyframes`
   0%, 100% { box-shadow: 0 0 16px -2px ${alpha(CYAN, 0.25)}; }
   50% { box-shadow: 0 0 20px 0 ${alpha(CYAN, 0.55)}; }

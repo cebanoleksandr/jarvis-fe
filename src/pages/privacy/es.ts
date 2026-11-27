@@ -133,7 +133,7 @@ const es: PolicyContent = {
       title: 'Cookies y almacenamiento del navegador',
       blocks: [
         {
-          p: 'Usamos una sola cookie: la de sesión, que mantiene tu sesión iniciada hasta {{sessionDays}} días. El almacenamiento del navegador recuerda el idioma de la interfaz. No hay cookies de analítica, publicidad ni seguimiento.',
+          p: 'Usamos una sola cookie: la de sesión, que mantiene tu sesión iniciada hasta {{sessionDays}} días. El almacenamiento del navegador recuerda el idioma y el tema de la interfaz. No hay cookies de analítica, publicidad ni seguimiento.',
         },
       ],
     },

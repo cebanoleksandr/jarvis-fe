@@ -1,6 +1,5 @@
-import { alpha } from '@mui/material/styles';
 
-import { colors, radius } from '../../theme';
+import { alpha, colors, radius } from '../../theme';
 
 /** Glass card used across the Memory & Settings tabs. */
 export const card = {

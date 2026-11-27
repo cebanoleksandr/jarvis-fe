@@ -51,6 +51,12 @@
   "language": {
     "label": "Idioma"
   },
+  "theme": {
+    "label": "Tema",
+    "system": "Del sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
   "footer": {
     "privacy": "Privacidad",
     "terms": "Términos"

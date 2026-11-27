@@ -14,13 +14,12 @@ import CircularProgress from '@mui/material/CircularProgress';
 import IconButton from '@mui/material/IconButton';
 import Skeleton from '@mui/material/Skeleton';
 import TextField from '@mui/material/TextField';
-import { alpha } from '@mui/material/styles';
 import AddIcon from '@mui/icons-material/Add';
 import CloseIcon from '@mui/icons-material/Close';
 
 import { useProfile, useUpdateProfile } from '../../queries';
 import type { Profile } from '../../services';
-import { colors } from '../../theme';
+import { alpha, colors } from '../../theme';
 import { card, sectionTitle } from './styles';
 
 // Limits mirror the backend schema.

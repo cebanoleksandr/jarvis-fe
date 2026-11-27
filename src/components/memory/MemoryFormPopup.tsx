@@ -9,7 +9,6 @@ import ButtonBase from '@mui/material/ButtonBase';
 import CircularProgress from '@mui/material/CircularProgress';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
-import { alpha } from '@mui/material/styles';
 import CloseIcon from '@mui/icons-material/Close';
 import PsychologyOutlinedIcon from '@mui/icons-material/PsychologyOutlined';
 import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined';
@@ -20,7 +19,7 @@ import {
   type MemoryCategory,
   type MemoryInput,
 } from '../../services';
-import { colors, fonts, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 import BasePopup from '../popups/BasePopup';
 import { CATEGORY_META } from './categories';
 

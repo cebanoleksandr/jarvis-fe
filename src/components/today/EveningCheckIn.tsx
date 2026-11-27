@@ -6,7 +6,6 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
-import { alpha } from '@mui/material/styles';
 import BedtimeOutlinedIcon from '@mui/icons-material/BedtimeOutlined';
 
 import {
@@ -15,7 +14,7 @@ import {
 } from '../../queries';
 import { setAlertAC } from '../../store/alertSlice';
 import { useAppDispatch } from '../../store/hooks';
-import { colors, radius } from '../../theme';
+import { alpha, colors, radius } from '../../theme';
 import { formatMinutes } from './day';
 import { monoLabel } from './styles';
 

@@ -1,9 +1,8 @@
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
 import { useEffect } from 'react';
 
-import { colors, fonts } from '../../theme';
+import { alpha, colors, fonts } from '../../theme';
 
 /** Circular progress with the percentage in the middle. */
 export function ProgressRing({
@@ -42,7 +41,7 @@ export function ProgressRing({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke={alpha(colors.outline, 0.5)}
+          style={{ stroke: alpha(colors.outline, 0.5) }}
           strokeWidth={stroke}
         />
         <motion.circle
@@ -50,14 +49,18 @@ export function ProgressRing({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke={color}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}
           initial={{ strokeDashoffset: c }}
-          animate={{ strokeDashoffset: c * (1 - value), stroke: color }}
+          animate={{ strokeDashoffset: c * (1 - value) }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          style={{ filter: `drop-shadow(0 0 4px ${alpha(color, 0.5)})` }}
+          // CSS, not attributes: colors are CSS variables.
+          style={{
+            stroke: color,
+            transition: 'stroke 300ms',
+            filter: `drop-shadow(0 0 4px ${alpha(color, 0.5)})`,
+          }}
         />
       </svg>
       <Box

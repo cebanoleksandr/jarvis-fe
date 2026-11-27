@@ -54,6 +54,12 @@
   "language": {
     "label": "Język"
   },
+  "theme": {
+    "label": "Motyw",
+    "system": "Systemowy",
+    "light": "Jasny",
+    "dark": "Ciemny"
+  },
   "footer": {
     "privacy": "Prywatność",
     "terms": "Regulamin"

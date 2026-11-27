@@ -7,7 +7,6 @@ import MenuItem from '@mui/material/MenuItem';
 import Skeleton from '@mui/material/Skeleton';
 import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
-import { alpha } from '@mui/material/styles';
 import BedtimeOutlinedIcon from '@mui/icons-material/BedtimeOutlined';
 import EventRepeatOutlinedIcon from '@mui/icons-material/EventRepeatOutlined';
 import WbSunnyOutlinedIcon from '@mui/icons-material/WbSunnyOutlined';
@@ -21,7 +20,7 @@ import {
 import type { BriefingKind, NotificationSettingsUpdate } from '../../services';
 import { setAlertAC } from '../../store/alertSlice';
 import { useAppDispatch } from '../../store/hooks';
-import { colors, radius } from '../../theme';
+import { alpha, colors, radius } from '../../theme';
 import { card } from './styles';
 
 /** Morning briefing, evening check-in and weekly review schedule. */

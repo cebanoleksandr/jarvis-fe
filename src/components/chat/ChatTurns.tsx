@@ -2,12 +2,12 @@ import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Box from '@mui/material/Box';
-import { alpha, keyframes } from '@mui/material/styles';
+import { keyframes } from '@mui/material/styles';
 import DoneIcon from '@mui/icons-material/Done';
 
 import type { StreamToolCall } from '../../queries';
 import { APP_NAME } from '../../constants';
-import { colors, fonts } from '../../theme';
+import { alpha, colors, fonts } from '../../theme';
 import { AssistantAvatar } from './AssistantAvatar';
 import { dayKey, formatTime } from './format';
 import { Markdown } from './Markdown';

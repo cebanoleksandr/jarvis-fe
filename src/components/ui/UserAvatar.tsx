@@ -1,9 +1,8 @@
 import { useState } from 'react';
 
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
 
-import { colors, fonts, palette } from '../../theme';
+import { alpha, colors, fonts } from '../../theme';
 
 function initials(name: string | null, email: string) {
   const source = name?.trim() || email;
@@ -36,7 +35,7 @@ export function UserAvatar({ name, email, src, size = 32 }: UserAvatarProps) {
         overflow: 'hidden',
         borderRadius: '8px',
         bgcolor: colors.surfaceContainerHigh,
-        border: `1px solid ${alpha(palette.primary.base, 0.3)}`,
+        border: `1px solid ${alpha(colors.accent, 0.3)}`,
         fontFamily: fonts.mono,
         fontWeight: 600,
         fontSize: size * 0.34,

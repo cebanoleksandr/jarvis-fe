@@ -3,15 +3,15 @@ import { useMatch, useMatches } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
-import { alpha } from '@mui/material/styles';
 import MenuIcon from '@mui/icons-material/Menu';
 
 import { APP_NAME } from '../../constants';
 import { useConversations, useCurrentUser } from '../../queries';
 import { conversationTitle } from '../chat/conversationTitle';
-import { colors } from '../../theme';
+import { alpha, colors } from '../../theme';
 import type en from '../../i18n/locales/en.json';
 import { LanguageSwitcher } from '../business/LanguageSwitcher';
+import { ThemeSwitcher } from '../business/ThemeSwitcher';
 import { SystemStatus } from '../business/SystemStatus';
 
 export const HEADER_HEIGHT = 56;
@@ -111,7 +111,10 @@ export function Header({ onMenuClick }: HeaderProps) {
 
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
         <SystemStatus />
-        <LanguageSwitcher />
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <ThemeSwitcher />
+          <LanguageSwitcher />
+        </Box>
       </Box>
     </Box>
   );

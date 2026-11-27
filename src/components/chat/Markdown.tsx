@@ -2,9 +2,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
 
-import { colors, fonts } from '../../theme';
+import { alpha, colors, fonts } from '../../theme';
 
 /**
  * Assistant text. Raw HTML in the model output is not rendered (react-markdown

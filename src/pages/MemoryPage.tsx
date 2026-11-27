@@ -5,7 +5,6 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
-import { alpha } from '@mui/material/styles';
 
 import { ConnectionsCard } from '../components/memory/ConnectionsCard';
 import { MemoryTab } from '../components/memory/MemoryTab';
@@ -18,7 +17,7 @@ import {
   useMemories,
   useTrelloConnection,
 } from '../queries';
-import { colors, fonts, radius } from '../theme';
+import { alpha, colors, fonts, radius } from '../theme';
 
 const TABS = [
   'profile',

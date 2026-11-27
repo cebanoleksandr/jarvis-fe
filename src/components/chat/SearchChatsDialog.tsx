@@ -9,7 +9,7 @@ import Dialog from '@mui/material/Dialog';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { alpha, useTheme } from '@mui/material/styles';
+import { useTheme } from '@mui/material/styles';
 import ChatBubbleOutlineOutlinedIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import SearchIcon from '@mui/icons-material/Search';
@@ -24,7 +24,7 @@ import {
 import type { ChatSearchHit, Conversation } from '../../services';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { closeSearchAC } from '../../store/uiSlice';
-import { colors, fonts, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 import { BriefingIcon } from './BriefingIcon';
 import type { ChatLocationState } from './ChatView';
 import { conversationTitle } from './conversationTitle';

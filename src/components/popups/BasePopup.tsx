@@ -1,9 +1,8 @@
 import { useEffect, type FC, type ReactNode } from 'react';
 import ReactDOM from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { alpha } from '@mui/material/styles';
 
-import { colors, palette, radius } from '../../theme';
+import { alpha, colors, radius } from '../../theme';
 
 interface IProps {
   isVisible: boolean;
@@ -55,7 +54,7 @@ const BasePopup: FC<IProps> = ({ isVisible, onClose, children }) => {
               backdropFilter: 'blur(24px)',
               border: `1px solid ${colors.borderGlass}`,
               borderRadius: radius.md,
-              boxShadow: `0 8px 40px -6px rgba(0,0,0,0.7), 0 0 24px -4px ${alpha(palette.primary.base, 0.12)}`,
+              boxShadow: `0 8px 40px -6px ${alpha(colors.shadow, 0.7)}, 0 0 24px -4px ${alpha(colors.accent, 0.12)}`,
               color: colors.text,
             }}
             initial={{ opacity: 0, scale: 0.5, y: -100 }}

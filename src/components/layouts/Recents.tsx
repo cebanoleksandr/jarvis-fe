@@ -9,7 +9,6 @@ import InputBase from '@mui/material/InputBase';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { alpha } from '@mui/material/styles';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
@@ -25,7 +24,7 @@ import {
 import { ApiError, type Conversation } from '../../services';
 import { setAlertAC } from '../../store/alertSlice';
 import { useAppDispatch } from '../../store/hooks';
-import { colors, fonts } from '../../theme';
+import { alpha, colors, fonts } from '../../theme';
 import { BriefingIcon } from '../chat/BriefingIcon';
 import { conversationTitle, isUnreadBriefing } from '../chat/conversationTitle';
 import ConfirmPopup from '../popups/ConfirmPopup';

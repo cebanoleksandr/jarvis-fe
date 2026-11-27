@@ -1,4 +1,4 @@
-import { alpha, createTheme } from '@mui/material/styles';
+import { alpha as muiAlpha, createTheme } from '@mui/material/styles';
 
 /**
  * Design tokens from the Jarvis style board (Figma).
@@ -69,41 +69,149 @@ export const palette = {
   },
 } as const;
 
-/** Semantic colors: use these in components, not the raw scales. */
-export const colors = {
+type Tokens = {
   /** Page background. */
-  background: palette.neutral.base,
+  background: string;
   /** Cards and panels, from lowest to highest elevation (values from Figma). */
-  surface: '#10141A',
-  surfaceContainerLow: '#181C22',
-  surfaceContainer: '#1C2026',
-  surfaceContainerHigh: '#262A31',
-  /** Hairlines: the Figma outline color #3C494C at various opacities. */
-  outline: '#3C494C',
-  border: alpha('#3C494C', 0.3),
-  borderStrong: alpha('#3C494C', 0.6),
+  surface: string;
+  surfaceContainerLow: string;
+  surfaceContainer: string;
+  surfaceContainerHigh: string;
+  /** Hairlines: mostly used at an opacity, e.g. alpha(outline, 0.3). */
+  outline: string;
+  border: string;
+  borderStrong: string;
   /** Glass panel edge. */
-  borderGlass: alpha('#FFFFFF', 0.08),
-
+  borderGlass: string;
   /** Headings. */
-  textStrong: '#E6EDF3',
+  textStrong: string;
   /** Body text. */
-  text: '#DFE2EB',
+  text: string;
   /** Secondary text, labels, inactive nav. */
-  textSecondary: '#BBC9CD',
-  textMuted: '#8B98A9',
+  textSecondary: string;
+  textMuted: string;
   /** Cyan used for active nav, links and accent text. */
-  accentText: palette.primary[80],
-  success: '#34D399',
+  accentText: string;
+  success: string;
   /** Text on top of bright fills (primary, secondary, tertiary, inverted). */
-  textOnAccent: palette.neutral[10],
-
-  accent: palette.primary.base,
+  textOnAccent: string;
+  /** Cyan for fills, borders, glows and icons. */
+  accent: string;
   /** Warnings and actions waiting for confirmation. */
-  warning: palette.secondary.base,
-  tertiary: palette.tertiary.base,
-  error: palette.error.main,
-  inverted: palette.neutral[90],
+  warning: string;
+  tertiary: string;
+  error: string;
+  inverted: string;
+  /** Drop shadows: use with alpha(); the light theme keeps them soft. */
+  shadow: string;
+  /** Faint lines on decorative backgrounds (the auth grid). */
+  grid: string;
+  /** Outlined button edge, input edge on hover, empty progress track. */
+  control: string;
+  controlHover: string;
+  track: string;
+};
+
+/** Token values per color scheme. Components use `colors`, never these. */
+export const tokens: Record<'dark' | 'light', Tokens> = {
+  dark: {
+    background: palette.neutral.base,
+    surface: '#10141A',
+    surfaceContainerLow: '#181C22',
+    surfaceContainer: '#1C2026',
+    surfaceContainerHigh: '#262A31',
+    outline: '#3C494C',
+    border: muiAlpha('#3C494C', 0.3),
+    borderStrong: muiAlpha('#3C494C', 0.6),
+    borderGlass: muiAlpha('#FFFFFF', 0.08),
+    textStrong: '#E6EDF3',
+    text: '#DFE2EB',
+    textSecondary: '#BBC9CD',
+    textMuted: '#8B98A9',
+    accentText: palette.primary[80],
+    success: '#34D399',
+    textOnAccent: palette.neutral[10],
+    accent: palette.primary.base,
+    warning: palette.secondary.base,
+    tertiary: palette.tertiary.base,
+    error: palette.error.main,
+    inverted: palette.neutral[90],
+    shadow: '#000000',
+    grid: muiAlpha('#FFFFFF', 0.02),
+    control: palette.neutral[60],
+    controlHover: palette.neutral[50],
+    track: palette.neutral[20],
+  },
+  light: {
+    background: '#F3F5F8',
+    surface: '#FFFFFF',
+    surfaceContainerLow: '#F8FAFC',
+    surfaceContainer: '#FFFFFF',
+    surfaceContainerHigh: '#EEF1F5',
+    outline: '#6E7D82',
+    border: muiAlpha('#6E7D82', 0.3),
+    borderStrong: muiAlpha('#6E7D82', 0.5),
+    borderGlass: muiAlpha('#0F172A', 0.08),
+    textStrong: '#0B1220',
+    text: '#1B2430',
+    textSecondary: '#46545C',
+    textMuted: '#6A7684',
+    accentText: palette.primary[40],
+    success: '#047857',
+    textOnAccent: palette.primary[10],
+    accent: '#06B6D4',
+    warning: '#D97706',
+    tertiary: palette.tertiary[60],
+    error: '#BA1A1A',
+    inverted: palette.neutral[20],
+    shadow: muiAlpha('#0F172A', 0.3),
+    grid: muiAlpha('#0F172A', 0.04),
+    control: '#A3AFB4',
+    controlHover: '#7D8B90',
+    track: '#E1E6EB',
+  },
+};
+
+const cssVar = (key: string) =>
+  `--jv-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
+
+/**
+ * Semantic colors: use these in components, not the raw scales. Each one is
+ * a CSS variable, so the same styles work in both color schemes.
+ */
+export const colors = Object.fromEntries(
+  Object.keys(tokens.dark).map((k) => [k, `var(${cssVar(k)})`]),
+) as Tokens;
+
+/** The variables behind `colors`, keyed by the html data-theme attribute. */
+export const tokenStyles = {
+  ':root, [data-theme="dark"]': Object.fromEntries(
+    Object.entries(tokens.dark).map(([k, v]) => [cssVar(k), v]),
+  ),
+  '[data-theme="light"]': Object.fromEntries(
+    Object.entries(tokens.light).map(([k, v]) => [cssVar(k), v]),
+  ),
+};
+
+/**
+ * MUI's alpha() for any color, including `colors.*` variables (which it
+ * cannot parse): those are mixed with transparent in the browser.
+ */
+export function alpha(color: string, value: number): string {
+  if (color.startsWith('var(')) {
+    const pct = Math.round(Math.min(1, Math.max(0, value)) * 1000) / 10;
+    return `color-mix(in srgb, ${color} ${pct}%, transparent)`;
+  }
+  return muiAlpha(color, value);
+}
+
+/** localStorage key of the chosen mode: 'light' | 'dark' | 'system'. */
+export const THEME_MODE_KEY = 'jarvis-theme';
+
+/** Browser chrome color (mobile address bar) per scheme. */
+export const themeColor = {
+  dark: tokens.dark.background,
+  light: tokens.light.background,
 } as const;
 
 export const fonts = {
@@ -155,54 +263,65 @@ declare module '@mui/material/Button' {
   }
 }
 
-export const theme = createTheme({
-  palette: {
-    mode: 'dark',
+const schemePalette = (mode: 'dark' | 'light') => {
+  const t = tokens[mode];
+  const dark = mode === 'dark';
+  return {
     primary: {
-      main: palette.primary.base,
-      light: palette.primary[80],
-      dark: palette.primary[60],
-      contrastText: colors.textOnAccent,
+      main: dark ? palette.primary.base : palette.primary[60],
+      light: dark ? palette.primary[80] : palette.primary.base,
+      dark: dark ? palette.primary[60] : palette.primary[40],
+      contrastText: t.textOnAccent,
     },
     secondary: {
-      main: palette.secondary.base,
+      main: t.warning,
       light: palette.secondary[80],
       dark: palette.secondary[60],
-      contrastText: colors.textOnAccent,
+      contrastText: palette.neutral[10],
     },
     tertiary: {
-      main: palette.tertiary.base,
+      main: t.tertiary,
       light: palette.tertiary[90],
       dark: palette.tertiary[70],
-      contrastText: colors.textOnAccent,
+      contrastText: palette.neutral[10],
     },
     neutral: {
-      main: palette.neutral[90],
-      light: palette.neutral[100],
-      dark: palette.neutral[80],
-      contrastText: colors.textOnAccent,
+      main: t.inverted,
+      light: dark ? palette.neutral[100] : palette.neutral[30],
+      dark: dark ? palette.neutral[80] : palette.neutral[10],
+      contrastText: dark ? palette.neutral[10] : palette.neutral[100],
     },
-    warning: {
-      main: palette.secondary.base,
-      contrastText: colors.textOnAccent,
-    },
-    error: {
-      main: palette.error.main,
-      dark: palette.error.container,
-      contrastText: palette.error.on,
-    },
+    warning: { main: t.warning, contrastText: palette.neutral[10] },
+    error: dark
+      ? {
+          main: palette.error.main,
+          dark: palette.error.container,
+          contrastText: palette.error.on,
+        }
+      : { main: t.error, contrastText: '#FFFFFF' },
+    success: { main: t.success },
     background: {
-      default: colors.background,
-      paper: colors.surfaceContainer,
-      surface: colors.surface,
-      surfaceHigh: colors.surfaceContainerHigh,
+      default: t.background,
+      paper: t.surfaceContainer,
+      surface: t.surface,
+      surfaceHigh: t.surfaceContainerHigh,
     },
-    text: {
-      primary: colors.text,
-      secondary: colors.textSecondary,
-    },
-    divider: colors.border,
+    text: { primary: t.text, secondary: t.textSecondary },
+    divider: t.border,
+  };
+};
+
+/**
+ * Both color schemes as CSS variables, switched by `data-theme` on <html>
+ * (set before React loads by the script in index.html, then by MUI).
+ */
+export const themeOptions = {
+  cssVariables: { colorSchemeSelector: 'data-theme', cssVarPrefix: 'mui' },
+  colorSchemes: {
+    dark: { palette: schemePalette('dark') },
+    light: { palette: schemePalette('light') },
   },
+  defaultColorScheme: 'dark',
 
   shape: { borderRadius: radius.md },
 
@@ -246,6 +365,7 @@ export const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
+        ...tokenStyles,
         body: { backgroundColor: colors.background, color: colors.text },
       },
     },
@@ -264,7 +384,7 @@ export const theme = createTheme({
       defaultProps: { disableElevation: true },
       styleOverrides: {
         root: { borderRadius: radius.sm, paddingInline: 16 },
-        outlined: { borderColor: palette.neutral[60], color: colors.text },
+        outlined: { borderColor: colors.control, color: colors.text },
       },
     },
     MuiIconButton: {
@@ -279,7 +399,7 @@ export const theme = createTheme({
             borderColor: colors.borderStrong,
           },
           '&:hover .MuiOutlinedInput-notchedOutline': {
-            borderColor: palette.neutral[50],
+            borderColor: colors.controlHover,
           },
         },
       },
@@ -289,7 +409,7 @@ export const theme = createTheme({
         root: {
           height: 6,
           borderRadius: radius.full,
-          backgroundColor: palette.neutral[20],
+          backgroundColor: colors.track,
         },
         bar: { borderRadius: radius.full },
       },
@@ -309,4 +429,6 @@ export const theme = createTheme({
       },
     },
   },
-});
+} satisfies Parameters<typeof createTheme>[0];
+
+export const theme = createTheme(themeOptions);

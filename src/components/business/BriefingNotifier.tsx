@@ -6,12 +6,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
-import { alpha } from '@mui/material/styles';
 import CloseIcon from '@mui/icons-material/Close';
 
 import { useConversations, useCurrentUser } from '../../queries';
 import type { Conversation } from '../../services';
-import { colors, fonts, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 import { BriefingIcon } from '../chat/BriefingIcon';
 import { conversationTitle, isUnreadBriefing } from '../chat/conversationTitle';
 
@@ -88,7 +87,7 @@ export function BriefingNotifier() {
                 bgcolor: alpha(colors.surfaceContainerLow, 0.95),
                 backdropFilter: 'blur(16px)',
                 border: `1px solid ${alpha(colors.accent, 0.4)}`,
-                boxShadow: `0 16px 40px -12px rgba(0,0,0,0.6), 0 0 24px -8px ${alpha(colors.accent, 0.4)}`,
+                boxShadow: `0 16px 40px -12px ${alpha(colors.shadow, 0.6)}, 0 0 24px -8px ${alpha(colors.accent, 0.4)}`,
               }}
             >
               <Box

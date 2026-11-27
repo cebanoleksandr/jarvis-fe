@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 
 import Box from '@mui/material/Box';
-import { alpha } from '@mui/material/styles';
 
-import { colors, fonts, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 
 /** Glass column with a title row, used by the three Today columns. */
 export function Panel({

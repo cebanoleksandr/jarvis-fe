@@ -9,7 +9,6 @@ import IconButton from '@mui/material/IconButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { alpha } from '@mui/material/styles';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import AddIcon from '@mui/icons-material/Add';
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
@@ -28,7 +27,7 @@ import {
   useGoals,
   useMemories,
 } from '../../queries';
-import { colors, fonts, palette } from '../../theme';
+import { alpha, colors, fonts } from '../../theme';
 import { AppLogo } from '../ui/AppLogo';
 import { UserAvatar } from '../ui/UserAvatar';
 import LogoutPopup from '../popups/LogoutPopup';
@@ -39,7 +38,7 @@ import { StatusDot } from '../ui/StatusDot';
 
 export const SIDEBAR_WIDTH = 260;
 
-const CYAN = palette.primary.base;
+const CYAN = colors.accent;
 
 const monoLabel = {
   fontFamily: fonts.mono,

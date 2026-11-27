@@ -4,7 +4,6 @@ import { motion, MotionConfig } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import { alpha } from '@mui/material/styles';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import ChatBubbleOutlineOutlinedIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
@@ -12,7 +11,7 @@ import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import PsychologyOutlinedIcon from '@mui/icons-material/PsychologyOutlined';
 
 import { smooth } from '../components/ui/motion';
-import { colors, fonts, radius } from '../theme';
+import { alpha, colors, fonts, radius } from '../theme';
 
 const LINKS = [
   { to: '/chat', key: 'chat', Icon: ChatBubbleOutlineOutlinedIcon },
@@ -76,7 +75,7 @@ export default function NotFoundPage() {
                 cy={74}
                 r={70}
                 fill="none"
-                stroke={alpha(colors.accent, 0.45)}
+                style={{ stroke: alpha(colors.accent, 0.45) }}
                 strokeWidth={1.5}
                 strokeDasharray="60 14 6 14"
                 strokeLinecap="round"

@@ -4,13 +4,12 @@ import { useTranslation } from 'react-i18next';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
-import { alpha } from '@mui/material/styles';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import StopIcon from '@mui/icons-material/Stop';
 
-import { colors, fonts, palette, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 
-const CYAN = palette.primary.base;
+const CYAN = colors.accent;
 
 interface ChatComposerProps {
   onSend: (text: string) => void;
@@ -77,7 +76,7 @@ export function ChatComposer({
             bgcolor: alpha(colors.surfaceContainerLow, 0.9),
             backdropFilter: 'blur(24px)',
             border: `1px solid ${alpha(colors.outline, 0.4)}`,
-            boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)',
+            boxShadow: `0 25px 50px -12px ${alpha(colors.shadow, 0.25)}`,
             transition: 'border-color 150ms',
             '&:focus-within': { borderColor: alpha(CYAN, 0.4) },
           }}

@@ -133,7 +133,7 @@ const pl: PolicyContent = {
       title: 'Pliki cookie i pamięć przeglądarki',
       blocks: [
         {
-          p: 'Używamy jednego pliku cookie: sesyjnego, który utrzymuje Cię zalogowanym do {{sessionDays}} dni. Pamięć przeglądarki zapamiętuje język interfejsu. Nie ma analitycznych, reklamowych ani śledzących plików cookie.',
+          p: 'Używamy jednego pliku cookie: sesyjnego, który utrzymuje Cię zalogowanym do {{sessionDays}} dni. Pamięć przeglądarki zapamiętuje język i motyw interfejsu. Nie ma analitycznych, reklamowych ani śledzących plików cookie.',
         },
       ],
     },

@@ -3,10 +3,9 @@ import { useState } from 'react';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import InputBase from '@mui/material/InputBase';
-import { alpha } from '@mui/material/styles';
 import AddIcon from '@mui/icons-material/Add';
 
-import { colors, radius } from '../../theme';
+import { alpha, colors, radius } from '../../theme';
 
 /**
  * "+ Add task" that turns into a text field. Enter adds and keeps the field

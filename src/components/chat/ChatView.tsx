@@ -13,7 +13,7 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import { alpha, keyframes } from '@mui/material/styles';
+import { keyframes } from '@mui/material/styles';
 
 import {
   useChatStream,
@@ -24,7 +24,7 @@ import {
   usePendingActions,
 } from '../../queries';
 import { ApiError, type PendingAction } from '../../services';
-import { colors, radius } from '../../theme';
+import { alpha, colors, radius } from '../../theme';
 import { ActionCard } from './ActionCard';
 import { ChatComposer } from './ChatComposer';
 import { ChatEmptyState } from './ChatEmptyState';

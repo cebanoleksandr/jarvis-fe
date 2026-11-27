@@ -6,12 +6,11 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { alpha } from '@mui/material/styles';
 import CheckIcon from '@mui/icons-material/Check';
 import LanguageOutlinedIcon from '@mui/icons-material/LanguageOutlined';
 
 import { currentLanguage, LANGUAGES } from '../../i18n';
-import { colors, fonts, palette } from '../../theme';
+import { alpha, colors, fonts } from '../../theme';
 
 /** Compact globe + code button with a menu of languages in their own names. */
 export function LanguageSwitcher() {
@@ -45,10 +44,10 @@ export function LanguageSwitcher() {
           transition: 'border-color 150ms, color 150ms',
           '&:hover': {
             color: colors.text,
-            borderColor: alpha(palette.primary.base, 0.3),
+            borderColor: alpha(colors.accent, 0.3),
           },
           '&.Mui-focusVisible': {
-            outline: `2px solid ${alpha(palette.primary.base, 0.5)}`,
+            outline: `2px solid ${alpha(colors.accent, 0.5)}`,
           },
         }}
       >

@@ -2,13 +2,12 @@ import { useTranslation } from 'react-i18next';
 
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
-import { alpha } from '@mui/material/styles';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 
 import { useCalendarEvents } from '../../queries';
 import type { CalendarEvent } from '../../services';
-import { colors, fonts, palette, radius } from '../../theme';
+import { alpha, colors, fonts, radius } from '../../theme';
 import {
   type EventArgs,
   formatClock,
@@ -17,7 +16,7 @@ import {
   toMinutes,
 } from './actionArgs';
 
-const CYAN = palette.primary.base;
+const CYAN = colors.accent;
 const DAY = 24 * 60;
 const MIN_SPAN = 6 * 60;
 
